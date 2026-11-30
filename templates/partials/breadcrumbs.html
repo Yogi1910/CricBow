@@ -1,0 +1,15 @@
+{% if breadcrumbs %}
+<nav class="cb-crumbs" aria-label="Breadcrumb">
+  <ol class="cb-crumbs__list">
+    {% for crumb in breadcrumbs %}
+    <li class="cb-crumbs__item">
+      {% if crumb.url and not loop.last %}
+      <a class="cb-crumbs__link" href="{{ crumb.url }}">{{ crumb.name }}</a>
+      {% else %}
+      <span class="cb-crumbs__current" {% if loop.last %}aria-current="page"{% endif %}>{{ crumb.name }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

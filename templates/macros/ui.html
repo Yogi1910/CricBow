@@ -1,0 +1,78 @@
+{# Shared UI macros — import with: {% from "macros/ui.html" import btn, page_intro %} #}
+
+{% macro btn(href, label, variant="primary") -%}
+<a class="cb-btn cb-btn--{{ variant }}" href="{{ href }}">{{ label }}</a>
+{%- endmacro %}
+
+{% macro page_intro(title, lede=None) -%}
+<header class="cb-page-intro">
+  <h1 class="cb-page-intro__title">{{ title }}</h1>
+  {% if lede %}<p class="cb-page-intro__lede">{{ lede }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro player_chart_figure(chart, player_name, featured=false) -%}
+{% set interactive = featured and chart.interactive %}
+<figure
+  class="player-chart{% if featured %} player-chart--featured{% endif %}{% if interactive or not chart.ready %} is-loading{% endif %}"
+  data-chart-key="{{ chart.key }}"
+  data-chart-ready="{{ '1' if (interactive or chart.ready) else '0' }}"
+  {% if interactive %}data-interactive="1"{% endif %}
+>
+  {% if featured %}
+  <div class="player-chart__eyebrow">Season form</div>
+  {% endif %}
+  {% if interactive %}
+  <div class="player-chart__plotly" data-plotly-mount aria-label="{{ chart.caption }} for {{ player_name }}"></div>
+  {% if chart.png_ready %}
+  <noscript>
+    <img
+      src="{{ url_for('static', filename='graph_images/' + chart.file) }}"
+      alt="{{ chart.caption }} for {{ player_name }}"
+    >
+  </noscript>
+  {% endif %}
+  {% elif chart.ready %}
+  <img
+    src="{{ url_for('static', filename='graph_images/' + chart.file) }}"
+    alt="{{ chart.caption }} for {{ player_name }}"
+    loading="{{ 'eager' if featured else 'lazy' }}"
+    decoding="async"
+    {% if featured %}fetchpriority="high"{% endif %}
+  >
+  {% else %}
+  <div class="player-chart__skeleton" aria-hidden="true"></div>
+  {% endif %}
+  <figcaption>
+    <span class="player-chart__title">{{ chart.caption }}</span>
+    {% if chart.insight %}
+    <span class="player-chart__insight">{{ chart.insight }}</span>
+    {% endif %}
+  </figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro team_chart_figure(chart, team_name, featured=false) -%}
+<figure class="team-chart{% if featured %} team-chart--featured{% endif %}{% if not chart.ready %} is-empty{% endif %}">
+  {% if featured %}
+  <div class="team-chart__eyebrow">Season form</div>
+  {% endif %}
+  {% if chart.ready %}
+  <img
+    src="{{ url_for('static', filename='graph_images_team/' + chart.file) }}"
+    alt="{{ chart.caption }} for {{ team_name }}"
+    loading="{{ 'eager' if featured else 'lazy' }}"
+    decoding="async"
+    {% if featured %}fetchpriority="high"{% endif %}
+  >
+  {% else %}
+  <div class="team-chart__skeleton">Chart not built yet</div>
+  {% endif %}
+  <figcaption>
+    <span class="team-chart__title">{{ chart.caption }}</span>
+    {% if chart.insight %}
+    <span class="team-chart__insight">{{ chart.insight }}</span>
+    {% endif %}
+  </figcaption>
+</figure>
+{%- endmacro %}

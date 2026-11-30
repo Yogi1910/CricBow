@@ -1,28 +1,26 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Get all ribbon blocks
-    const ribbonBlocks = document.querySelectorAll('.ribbon-block');
+/* Shared shell behaviours */
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector(".cb-nav");
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const links = document.querySelector("[data-nav-links]");
+  if (!nav || !toggle || !links) return;
 
-    // Retrieve the selected block from local storage
-    const selectedBlockIndex = localStorage.getItem('selectedBlockIndex');
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
 
-    // Add click event listeners to each block
-    ribbonBlocks.forEach((block, index) => {
-        block.addEventListener('click', () => {
-            // Remove 'selected' class from all blocks
-            ribbonBlocks.forEach((b) => {
-                b.classList.remove('selected');
-            });
+  toggle.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("is-open"));
+  });
 
-            // Add 'selected' class to the clicked block
-            block.classList.add('selected');
+  links.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
 
-            // Store the selected block's index in local storage
-            localStorage.setItem('selectedBlockIndex', index.toString());
-        });
-
-        // Set the initial selected state based on local storage
-        if (index.toString() === selectedBlockIndex) {
-            block.classList.add('selected');
-        }
-    });
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(min-width: 801px)").matches) {
+      setOpen(false);
+    }
+  });
 });

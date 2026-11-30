@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block body_class %}cb-page-error{% endblock %}
+
+{% block content %}
+<section class="cb-error">
+  <p class="cb-error__code">{{ error_code }}</p>
+  <h1 class="cb-error__title">{{ error_title }}</h1>
+  <p class="cb-error__message">{{ error_message }}</p>
+  <p class="cb-error__actions">
+    <a class="cb-btn cb-btn--primary" href="{{ url_for('home') }}">Back home</a>
+    <a class="cb-btn cb-btn--ghost" href="{{ url_for('player') }}">Browse players</a>
+  </p>
+</section>
+{% endblock %}

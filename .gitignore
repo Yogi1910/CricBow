@@ -104,11 +104,26 @@ Desktop.ini
 # Logs
 *.log
 
-# Large data files
-*.csv
-*.json
+# Large dumps / archives (not app runtime files)
 *.zip
 *.tar.gz
+
+# Cricsheet raw dumps (re-download monthly; do not commit)
+data/raw/
+data/ipl_yaml/
+*.yaml
+
+# Ignore generic CSV/JSON elsewhere, but always ship runtime datasets
+*.csv
+*.json
+!data/processed/
+!data/processed/**
+!static/records_data/
+!static/records_data/**
+
+# Keep folder placeholders if present
+!data/raw/**/.gitkeep
+!data/processed/.gitkeep
 
 # Virtual environment and pip files
 .venv/
@@ -130,3 +145,6 @@ __pycache__/
 # Temporary files
 *.tmp
 *.temp 
+# Local scratch (screenshots / throwaway scripts)
+.shots/
+*.bundle

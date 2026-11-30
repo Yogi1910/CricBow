@@ -1,0 +1,1412 @@
+bowling_team,bowler,batting_team,striker
+Royal Challengers Bangalore,TS Mills,Sunrisers Hyderabad,DA Warner
+Royal Challengers Bangalore,A Choudhary,Sunrisers Hyderabad,S Dhawan
+Royal Challengers Bangalore,YS Chahal,Sunrisers Hyderabad,MC Henriques
+Royal Challengers Bangalore,S Aravind,Sunrisers Hyderabad,Yuvraj Singh
+Royal Challengers Bangalore,SR Watson,Sunrisers Hyderabad,DJ Hooda
+Royal Challengers Bangalore,TM Head,Sunrisers Hyderabad,BCJ Cutting
+Royal Challengers Bangalore,STR Binny,Royal Challengers Bangalore,CH Gayle
+Sunrisers Hyderabad,A Nehra,Royal Challengers Bangalore,Mandeep Singh
+Sunrisers Hyderabad,B Kumar,Royal Challengers Bangalore,TM Head
+Sunrisers Hyderabad,BCJ Cutting,Royal Challengers Bangalore,KM Jadhav
+Sunrisers Hyderabad,Rashid Khan,Royal Challengers Bangalore,SR Watson
+Sunrisers Hyderabad,DJ Hooda,Royal Challengers Bangalore,Sachin Baby
+Sunrisers Hyderabad,MC Henriques,Royal Challengers Bangalore,STR Binny
+Sunrisers Hyderabad,Bipul Sharma,Royal Challengers Bangalore,S Aravind
+Rising Pune Supergiant,AB Dinda,Royal Challengers Bangalore,YS Chahal
+Rising Pune Supergiant,DL Chahar,Royal Challengers Bangalore,TS Mills
+Rising Pune Supergiant,BA Stokes,Royal Challengers Bangalore,A Choudhary
+Rising Pune Supergiant,Imran Tahir,Mumbai Indians,PA Patel
+Rising Pune Supergiant,A Zampa,Mumbai Indians,JC Buttler
+Rising Pune Supergiant,R Bhatia,Mumbai Indians,RG Sharma
+Mumbai Indians,TG Southee,Mumbai Indians,N Rana
+Mumbai Indians,HH Pandya,Mumbai Indians,AT Rayudu
+Mumbai Indians,MJ McClenaghan,Mumbai Indians,KH Pandya
+Mumbai Indians,JJ Bumrah,Mumbai Indians,KA Pollard
+Mumbai Indians,KH Pandya,Mumbai Indians,HH Pandya
+Mumbai Indians,KA Pollard,Mumbai Indians,TG Southee
+Kolkata Knight Riders,TA Boult,Rising Pune Supergiant,AM Rahane
+Kolkata Knight Riders,PP Chawla,Rising Pune Supergiant,MA Agarwal
+Kolkata Knight Riders,SP Narine,Rising Pune Supergiant,SPD Smith
+Kolkata Knight Riders,CR Woakes,Rising Pune Supergiant,BA Stokes
+Kolkata Knight Riders,Kuldeep Yadav,Rising Pune Supergiant,MS Dhoni
+Kolkata Knight Riders,YK Pathan,Gujarat Lions,JJ Roy
+Gujarat Lions,P Kumar,Gujarat Lions,BB McCullum
+Gujarat Lions,DS Kulkarni,Gujarat Lions,SK Raina
+Gujarat Lions,MS Gony,Gujarat Lions,AJ Finch
+Gujarat Lions,S Kaushik,Gujarat Lions,KD Karthik
+Gujarat Lions,DR Smith,Kolkata Knight Riders,G Gambhir
+Gujarat Lions,SB Jakati,Kolkata Knight Riders,CA Lynn
+Punjab Kings,Sandeep Sharma,Rising Pune Supergiant,MK Tiwary
+Punjab Kings,MM Sharma,Rising Pune Supergiant,DT Christian
+Punjab Kings,AR Patel,Punjab Kings,HM Amla
+Punjab Kings,T Natarajan,Punjab Kings,M Vohra
+Punjab Kings,MP Stoinis,Punjab Kings,WP Saha
+Punjab Kings,Swapnil Singh,Punjab Kings,AR Patel
+Rising Pune Supergiant,DT Christian,Punjab Kings,GJ Maxwell
+Rising Pune Supergiant,RD Chahar,Punjab Kings,DA Miller
+Delhi Capitals,Z Khan,Royal Challengers Bangalore,Vishnu Vinod
+Delhi Capitals,CH Morris,Royal Challengers Bangalore,Iqbal Abdulla
+Delhi Capitals,PJ Cummins,Royal Challengers Bangalore,P Negi
+Delhi Capitals,S Nadeem,Delhi Capitals,AP Tare
+Delhi Capitals,A Mishra,Delhi Capitals,SW Billings
+Delhi Capitals,CR Brathwaite,Delhi Capitals,KK Nair
+Royal Challengers Bangalore,B Stanlake,Delhi Capitals,SV Samson
+Royal Challengers Bangalore,Iqbal Abdulla,Delhi Capitals,RR Pant
+Royal Challengers Bangalore,P Negi,Delhi Capitals,CH Morris
+Gujarat Lions,SK Raina,Delhi Capitals,CR Brathwaite
+Gujarat Lions,Tejas Baroka,Delhi Capitals,PJ Cummins
+Gujarat Lions,Basil Thampi,Delhi Capitals,A Mishra
+Mumbai Indians,SL Malinga,Delhi Capitals,S Nadeem
+Mumbai Indians,Harbhajan Singh,Delhi Capitals,Z Khan
+Kolkata Knight Riders,AS Rajpoot,Gujarat Lions,DR Smith
+Punjab Kings,VR Aaron,Gujarat Lions,DS Kulkarni
+Delhi Capitals,CJ Anderson,Gujarat Lions,P Kumar
+Sunrisers Hyderabad,Mustafizur Rahman,Gujarat Lions,Basil Thampi
+Kolkata Knight Riders,UT Yadav,Kolkata Knight Riders,RV Uthappa
+Kolkata Knight Riders,C de Grandhomme,Kolkata Knight Riders,MK Pandey
+Punjab Kings,I Sharma,Kolkata Knight Riders,YK Pathan
+Punjab Kings,GJ Maxwell,Kolkata Knight Riders,SA Yadav
+Royal Challengers Bangalore,S Badree,Kolkata Knight Riders,CR Woakes
+Gujarat Lions,AJ Tye,Kolkata Knight Riders,SP Narine
+Gujarat Lions,RA Jadeja,Mumbai Indians,Harbhajan Singh
+Rising Pune Supergiant,Ankit Sharma,Royal Challengers Bangalore,AB de Villiers
+Rising Pune Supergiant,LH Ferguson,Delhi Capitals,CJ Anderson
+Rising Pune Supergiant,SN Thakur,Rising Pune Supergiant,F du Plessis
+Punjab Kings,KC Cariappa,Rising Pune Supergiant,RA Tripathi
+Gujarat Lions,MM Patel,Rising Pune Supergiant,R Bhatia
+Royal Challengers Bangalore,AF Milne,Rising Pune Supergiant,DL Chahar
+Rising Pune Supergiant,JD Unadkat,Rising Pune Supergiant,A Zampa
+Kolkata Knight Riders,NM Coulter-Nile,Rising Pune Supergiant,AB Dinda
+Delhi Capitals,Mohammed Shami,Rising Pune Supergiant,Imran Tahir
+Delhi Capitals,AD Mathews,Sunrisers Hyderabad,NV Ojha
+Sunrisers Hyderabad,BB Sran,Sunrisers Hyderabad,V Shankar
+Sunrisers Hyderabad,S Kaul,Sunrisers Hyderabad,Rashid Khan
+Sunrisers Hyderabad,Mohammad Nabi,Sunrisers Hyderabad,B Kumar
+Delhi Capitals,J Yadav,Punjab Kings,MP Stoinis
+Sunrisers Hyderabad,Mohammed Siraj,Punjab Kings,MM Sharma
+Sunrisers Hyderabad,Yuvraj Singh,Punjab Kings,VR Aaron
+Gujarat Lions,JP Faulkner,Royal Challengers Bangalore,V Kohli
+Kolkata Knight Riders,Shakib Al Hasan,Mumbai Indians,MJ McClenaghan
+Delhi Capitals,K Rabada,Rising Pune Supergiant,Ankit Sharma
+Mumbai Indians,MG Johnson,Rising Pune Supergiant,SN Thakur
+Rising Pune Supergiant,Washington Sundar,Rising Pune Supergiant,RD Chahar
+Gujarat Lions,SS Agarwal,Rising Pune Supergiant,LH Ferguson
+Gujarat Lions,NB Singh,Kolkata Knight Riders,C de Grandhomme
+Mumbai Indians,KV Sharma,Sunrisers Hyderabad,Bipul Sharma
+Rising Pune Supergiant,RA Tripathi,Delhi Capitals,SS Iyer
+Gujarat Lions,Ankit Soni,Punjab Kings,EJG Morgan
+Punjab Kings,Anureet Singh,Punjab Kings,KC Cariappa
+Gujarat Lions,IK Pathan,Punjab Kings,Sandeep Sharma
+Gujarat Lions,PJ Sangwan,Gujarat Lions,Ishan Kishan
+Delhi Capitals,MN Samuels,Rising Pune Supergiant,JD Unadkat
+Punjab Kings,MJ Henry,Royal Challengers Bangalore,AF Milne
+Punjab Kings,R Tewatia,Royal Challengers Bangalore,S Badree
+Mumbai Indians,R Vinay Kumar,Delhi Capitals,AD Mathews
+Royal Challengers Bangalore,Avesh Khan,Delhi Capitals,Mohammed Shami
+Royal Challengers Bangalore,HV Patel,Sunrisers Hyderabad,Mohammad Nabi
+Sunrisers Hyderabad,CJ Jordan,Punjab Kings,I Sharma
+Chennai Super Kings,DL Chahar,Gujarat Lions,RA Jadeja
+Chennai Super Kings,SR Watson,Gujarat Lions,AJ Tye
+Chennai Super Kings,Harbhajan Singh,Sunrisers Hyderabad,KS Williamson
+Chennai Super Kings,RA Jadeja,Punjab Kings,SE Marsh
+Chennai Super Kings,MA Wood,Kolkata Knight Riders,Shakib Al Hasan
+Chennai Super Kings,Imran Tahir,Gujarat Lions,JP Faulkner
+Chennai Super Kings,DJ Bravo,Mumbai Indians,MG Johnson
+Mumbai Indians,Mustafizur Rahman,Delhi Capitals,K Rabada
+Mumbai Indians,M Markande,Gujarat Lions,AD Nath
+Punjab Kings,R Ashwin,Kolkata Knight Riders,NM Coulter-Nile
+Punjab Kings,Mujeeb Ur Rahman,Kolkata Knight Riders,Kuldeep Yadav
+Punjab Kings,AJ Tye,Kolkata Knight Riders,UT Yadav
+Delhi Capitals,TA Boult,Rising Pune Supergiant,Washington Sundar
+Delhi Capitals,DT Christian,Mumbai Indians,KV Sharma
+Delhi Capitals,R Tewatia,Kolkata Knight Riders,DM Bravo
+Kolkata Knight Riders,R Vinay Kumar,Delhi Capitals,AR Bawne
+Kolkata Knight Riders,MG Johnson,Kolkata Knight Riders,SP Jackson
+Kolkata Knight Riders,AD Russell,Punjab Kings,MJ Guptill
+Kolkata Knight Riders,N Rana,Punjab Kings,Anureet Singh
+Royal Challengers Bangalore,CR Woakes,Gujarat Lions,IK Pathan
+Royal Challengers Bangalore,Washington Sundar,Gujarat Lions,Ankit Soni
+Royal Challengers Bangalore,UT Yadav,Mumbai Indians,JJ Bumrah
+Royal Challengers Bangalore,K Khejroliya,Mumbai Indians,SL Malinga
+Sunrisers Hyderabad,B Stanlake,Gujarat Lions,PJ Sangwan
+Sunrisers Hyderabad,Shakib Al Hasan,Sunrisers Hyderabad,S Kaul
+Rajasthan Royals,DS Kulkarni,Mumbai Indians,LMP Simmons
+Rajasthan Royals,JD Unadkat,Delhi Capitals,MN Samuels
+Rajasthan Royals,K Gowtham,Punjab Kings,Swapnil Singh
+Rajasthan Royals,B Laughlin,Punjab Kings,R Tewatia
+Rajasthan Royals,S Gopal,Gujarat Lions,MM Patel
+Rajasthan Royals,BA Stokes,Mumbai Indians,SS Tiwary
+Rajasthan Royals,DJM Short,Kolkata Knight Riders,TA Boult
+Chennai Super Kings,SN Thakur,Sunrisers Hyderabad,CJ Jordan
+Kolkata Knight Riders,TK Curran,Kolkata Knight Riders,IR Jaggi
+Sunrisers Hyderabad,Sandeep Sharma,Kolkata Knight Riders,PP Chawla
+Mumbai Indians,PJ Sangwan,Kolkata Knight Riders,AS Rajpoot
+Mumbai Indians,BCJ Cutting,Mumbai Indians,E Lewis
+Delhi Capitals,GJ Maxwell,Mumbai Indians,Ishan Kishan
+Mumbai Indians,A Dananjaya,Mumbai Indians,SA Yadav
+Kolkata Knight Riders,Shivam Mavi,Chennai Super Kings,SR Watson
+Punjab Kings,BB Sran,Chennai Super Kings,AT Rayudu
+Punjab Kings,Yuvraj Singh,Chennai Super Kings,SK Raina
+Delhi Capitals,V Shankar,Chennai Super Kings,MS Dhoni
+Royal Challengers Bangalore,Mohammed Siraj,Chennai Super Kings,KM Jadhav
+Royal Challengers Bangalore,CJ Anderson,Chennai Super Kings,RA Jadeja
+Rajasthan Royals,STR Binny,Chennai Super Kings,DJ Bravo
+Chennai Super Kings,KV Sharma,Chennai Super Kings,DL Chahar
+Punjab Kings,AS Rajpoot,Chennai Super Kings,Harbhajan Singh
+Delhi Capitals,HV Patel,Chennai Super Kings,MA Wood
+Rajasthan Royals,JC Archer,Chennai Super Kings,Imran Tahir
+Delhi Capitals,Avesh Khan,Delhi Capitals,C Munro
+Delhi Capitals,LE Plunkett,Delhi Capitals,G Gambhir
+Sunrisers Hyderabad,Basil Thampi,Delhi Capitals,V Shankar
+Punjab Kings,MK Tiwary,Delhi Capitals,R Tewatia
+Rajasthan Royals,IS Sodhi,Delhi Capitals,DT Christian
+Rajasthan Royals,MK Lomror,Punjab Kings,KL Rahul
+Sunrisers Hyderabad,YK Pathan,Punjab Kings,MA Agarwal
+Royal Challengers Bangalore,TG Southee,Punjab Kings,Yuvraj Singh
+Royal Challengers Bangalore,M Ashwin,Punjab Kings,KK Nair
+Chennai Super Kings,L Ngidi,Royal Challengers Bangalore,BB McCullum
+Chennai Super Kings,KM Asif,Royal Challengers Bangalore,Q de Kock
+Mumbai Indians,JP Duminy,Royal Challengers Bangalore,SN Khan
+Royal Challengers Bangalore,C de Grandhomme,Royal Challengers Bangalore,CR Woakes
+Chennai Super Kings,DJ Willey,Kolkata Knight Riders,N Rana
+Kolkata Knight Riders,M Prasidh Krishna,Kolkata Knight Riders,KD Karthik
+Rajasthan Royals,Anureet Singh,Kolkata Knight Riders,RK Singh
+Royal Challengers Bangalore,MM Ali,Kolkata Knight Riders,AD Russell
+Rajasthan Royals,Ankit Sharma,Kolkata Knight Riders,R Vinay Kumar
+Kolkata Knight Riders,JPR Scantlebury-Searles,Rajasthan Royals,AM Rahane
+Delhi Capitals,S Lamichhane,Rajasthan Royals,DJM Short
+Delhi Capitals,CJ Dala,Rajasthan Royals,SV Samson
+Sunrisers Hyderabad,CR Brathwaite,Rajasthan Royals,BA Stokes
+Sunrisers Hyderabad,KK Ahmed,Rajasthan Royals,RA Tripathi
+Chennai Super Kings,SK Raina,Rajasthan Royals,JC Buttler
+Royal Challengers Bangalore,Navdeep Saini,Rajasthan Royals,K Gowtham
+Royal Challengers Bangalore,S Dube,Rajasthan Royals,S Gopal
+Kolkata Knight Riders,LH Ferguson,Rajasthan Royals,DS Kulkarni
+Mumbai Indians,Rasikh Salam,Rajasthan Royals,JD Unadkat
+Delhi Capitals,I Sharma,Rajasthan Royals,B Laughlin
+Delhi Capitals,KMA Paul,Sunrisers Hyderabad,WP Saha
+Delhi Capitals,AR Patel,Kolkata Knight Riders,TK Curran
+Punjab Kings,SM Curran,Chennai Super Kings,SW Billings
+Punjab Kings,Mohammed Shami,Delhi Capitals,GJ Maxwell
+Punjab Kings,CV Varun,Mumbai Indians,BCJ Cutting
+Punjab Kings,GC Viljoen,Mumbai Indians,PJ Sangwan
+Punjab Kings,Mandeep Singh,Mumbai Indians,M Markande
+Sunrisers Hyderabad,S Nadeem,Sunrisers Hyderabad,MK Pandey
+Sunrisers Hyderabad,V Shankar,Sunrisers Hyderabad,Shakib Al Hasan
+Punjab Kings,M Ashwin,Sunrisers Hyderabad,YK Pathan
+Royal Challengers Bangalore,P Ray Barman,Sunrisers Hyderabad,Sandeep Sharma
+Chennai Super Kings,MJ Santner,Sunrisers Hyderabad,B Stanlake
+Delhi Capitals,GH Vihari,Punjab Kings,AJ Finch
+Rajasthan Royals,VR Aaron,Punjab Kings,R Ashwin
+Royal Challengers Bangalore,MP Stoinis,Punjab Kings,AJ Tye
+Chennai Super Kings,MM Sharma,Punjab Kings,Mujeeb Ur Rahman
+Mumbai Indians,JP Behrendorff,Royal Challengers Bangalore,Washington Sundar
+Mumbai Indians,RD Chahar,Mumbai Indians,A Dananjaya
+Chennai Super Kings,SC Kuggeleijn,Delhi Capitals,JJ Roy
+Mumbai Indians,AS Joseph,Kolkata Knight Riders,Shubman Gill
+Kolkata Knight Riders,HF Gurney,Kolkata Knight Riders,Shivam Mavi
+Rajasthan Royals,S Midhun,Kolkata Knight Riders,MG Johnson
+Rajasthan Royals,R Parag,Punjab Kings,CH Gayle
+Kolkata Knight Riders,CR Brathwaite,Chennai Super Kings,M Vijay
+Rajasthan Royals,LS Livingstone,Delhi Capitals,TA Boult
+Punjab Kings,SN Khan,Royal Challengers Bangalore,CJ Anderson
+Sunrisers Hyderabad,Abhishek Sharma,Royal Challengers Bangalore,UT Yadav
+Punjab Kings,Arshdeep Singh,Royal Challengers Bangalore,Mohammed Siraj
+Mumbai Indians,J Yadav,Rajasthan Royals,H Klaasen
+Royal Challengers Bangalore,DW Steyn,Rajasthan Royals,STR Binny
+Delhi Capitals,SE Rutherford,Royal Challengers Bangalore,M Vohra
+Punjab Kings,Harpreet Brar,Chennai Super Kings,F du Plessis
+Kolkata Knight Riders,Y Prithvi Raj,Sunrisers Hyderabad,RK Bhui
+Kolkata Knight Riders,KC Cariappa,Rajasthan Royals,JC Archer
+Rajasthan Royals,O Thomas,Punjab Kings,BB Sran
+Mumbai Indians,AS Roy,Delhi Capitals,PP Shaw
+Mumbai Indians,BB Sran,Delhi Capitals,LE Plunkett
+Kolkata Knight Riders,S Sandeep Warrier,Sunrisers Hyderabad,Basil Thampi
+Delhi Capitals,J Suchith,Mumbai Indians,Mustafizur Rahman
+Chennai Super Kings,SM Curran,Royal Challengers Bangalore,C de Grandhomme
+Chennai Super Kings,PP Chawla,Punjab Kings,MK Tiwary
+Mumbai Indians,TA Boult,Punjab Kings,AS Rajpoot
+Mumbai Indians,JL Pattinson,Sunrisers Hyderabad,AD Hales
+Punjab Kings,SS Cottrell,Rajasthan Royals,MK Lomror
+Punjab Kings,CJ Jordan,Royal Challengers Bangalore,TG Southee
+Punjab Kings,K Gowtham,Mumbai Indians,JP Duminy
+Punjab Kings,Ravi Bishnoi,Royal Challengers Bangalore,PA Patel
+Delhi Capitals,A Nortje,Royal Challengers Bangalore,M Ashwin
+Delhi Capitals,MM Sharma,Chennai Super Kings,DR Shorey
+Delhi Capitals,R Ashwin,Delhi Capitals,NV Ojha
+Delhi Capitals,MP Stoinis,Royal Challengers Bangalore,MM Ali
+Royal Challengers Bangalore,CH Morris,Punjab Kings,AD Nath
+Royal Challengers Bangalore,I Udana,Kolkata Knight Riders,M Prasidh Krishna
+Kolkata Knight Riders,PJ Cummins,Delhi Capitals,HV Patel
+Kolkata Knight Riders,CV Varun,Rajasthan Royals,P Chopra
+Sunrisers Hyderabad,JO Holder,Kolkata Knight Riders,JPR Scantlebury-Searles
+Sunrisers Hyderabad,T Natarajan,Delhi Capitals,Abhishek Sharma
+Mumbai Indians,DS Kulkarni,Rajasthan Royals,IS Sodhi
+Mumbai Indians,NM Coulter-Nile,Rajasthan Royals,Anureet Singh
+Rajasthan Royals,TK Curran,Sunrisers Hyderabad,SP Goswami
+Rajasthan Royals,R Tewatia,Sunrisers Hyderabad,CR Brathwaite
+Delhi Capitals,TU Deshpande,Chennai Super Kings,SN Thakur
+Kolkata Knight Riders,KL Nagarkoti,Royal Challengers Bangalore,SO Hetmyer
+Rajasthan Royals,Kartik Tyagi,Royal Challengers Bangalore,S Dube
+Rajasthan Royals,AJ Tye,Royal Challengers Bangalore,Navdeep Saini
+Punjab Kings,JDS Neesham,Sunrisers Hyderabad,JM Bairstow
+Rajasthan Royals,AS Rajpoot,Delhi Capitals,S Dhawan
+Delhi Capitals,DR Sams,Delhi Capitals,CA Ingram
+Royal Challengers Bangalore,Shahbaz Ahmed,Delhi Capitals,KMA Paul
+Punjab Kings,CH Gayle,Delhi Capitals,AR Patel
+Royal Challengers Bangalore,A Zampa,Mumbai Indians,Q de Kock
+Sunrisers Hyderabad,Abdul Samad,Mumbai Indians,Yuvraj Singh
+Punjab Kings,DJ Hooda,Mumbai Indians,Rasikh Salam
+Chennai Super Kings,JR Hazlewood,Punjab Kings,SN Khan
+Sunrisers Hyderabad,DA Warner,Punjab Kings,N Pooran
+Kolkata Knight Riders,CJ Green,Punjab Kings,Mandeep Singh
+Sunrisers Hyderabad,MR Marsh,Rajasthan Royals,SPD Smith
+Delhi Capitals,P Dubey,Kolkata Knight Riders,NS Naik
+Sunrisers Hyderabad,KS Williamson,Delhi Capitals,GH Vihari
+Chennai Super Kings,Monu Kumar,Royal Challengers Bangalore,P Ray Barman
+Royal Challengers Bangalore,KA Jamieson,Punjab Kings,SM Curran
+Royal Challengers Bangalore,DT Christian,Punjab Kings,GC Viljoen
+Mumbai Indians,M Jansen,Punjab Kings,M Ashwin
+Delhi Capitals,CR Woakes,Punjab Kings,Mohammed Shami
+Delhi Capitals,TK Curran,Delhi Capitals,Avesh Khan
+Chennai Super Kings,MM Ali,Delhi Capitals,S Lamichhane
+Kolkata Knight Riders,Harbhajan Singh,Royal Challengers Bangalore,MP Stoinis
+Rajasthan Royals,C Sakariya,Chennai Super Kings,MM Sharma
+Rajasthan Royals,Mustafizur Rahman,Mumbai Indians,RD Chahar
+Rajasthan Royals,CH Morris,Royal Challengers Bangalore,AD Nath
+Rajasthan Royals,S Dube,Kolkata Knight Riders,HF Gurney
+Punjab Kings,JA Richardson,Mumbai Indians,SD Lad
+Punjab Kings,RP Meredith,Mumbai Indians,AS Joseph
+Mumbai Indians,RG Sharma,Rajasthan Royals,R Parag
+Sunrisers Hyderabad,Mujeeb Ur Rahman,Chennai Super Kings,MJ Santner
+Mumbai Indians,AF Milne,Kolkata Knight Riders,JL Denly
+Royal Challengers Bangalore,GJ Maxwell,Kolkata Knight Riders,CR Brathwaite
+Delhi Capitals,LI Meriwala,Rajasthan Royals,LS Livingstone
+Delhi Capitals,Lalit Yadav,Sunrisers Hyderabad,Abhishek Sharma
+Punjab Kings,Jalaj S Saxena,Sunrisers Hyderabad,KK Ahmed
+Punjab Kings,FA Allen,Rajasthan Royals,AJ Turner
+Punjab Kings,MC Henriques,Punjab Kings,Harpreet Brar
+Royal Challengers Bangalore,KW Richardson,Delhi Capitals,SE Rutherford
+Sunrisers Hyderabad,J Suchith,Kolkata Knight Riders,Y Prithvi Raj
+Royal Challengers Bangalore,DR Sams,Kolkata Knight Riders,KC Cariappa
+Mumbai Indians,JDS Neesham,Royal Challengers Bangalore,H Klaasen
+Royal Challengers Bangalore,PWH de Silva,Royal Challengers Bangalore,Gurkeerat Singh
+Sunrisers Hyderabad,Umran Malik,Mumbai Indians,BB Sran
+Mumbai Indians,PP Chawla,Punjab Kings,P Simran Singh
+Rajasthan Royals,Akash Singh,Delhi Capitals,J Suchith
+Rajasthan Royals,M Markande,Sunrisers Hyderabad,MJ Guptill
+Rajasthan Royals,GD Phillips,Rajasthan Royals,VR Aaron
+Punjab Kings,AK Markram,Delhi Capitals,I Sharma
+Royal Challengers Bangalore,GHS Garton,Mumbai Indians,JL Pattinson
+Kolkata Knight Riders,TG Southee,Mumbai Indians,TA Boult
+Kolkata Knight Riders,VR Iyer,Chennai Super Kings,SM Curran
+Rajasthan Royals,K Yadav,Delhi Capitals,SO Hetmyer
+Rajasthan Royals,T Shamsi,Delhi Capitals,MP Stoinis
+Punjab Kings,NT Ellis,Delhi Capitals,R Ashwin
+Delhi Capitals,RV Patel,Delhi Capitals,A Nortje
+Punjab Kings,IC Porel,Punjab Kings,K Gowtham
+Punjab Kings,AU Rashid,Punjab Kings,CJ Jordan
+Chennai Super Kings,TU Deshpande,Kolkata Knight Riders,RA Tripathi
+Chennai Super Kings,AF Milne,Kolkata Knight Riders,T Banton
+Chennai Super Kings,S Dube,Kolkata Knight Riders,EJG Morgan
+Delhi Capitals,SN Thakur,Kolkata Knight Riders,PJ Cummins
+Delhi Capitals,KK Ahmed,Kolkata Knight Riders,LH Ferguson
+Delhi Capitals,KL Nagarkoti,Royal Challengers Bangalore,D Padikkal
+Delhi Capitals,Kuldeep Yadav,Royal Challengers Bangalore,AJ Finch
+Mumbai Indians,DR Sams,Mumbai Indians,NM Coulter-Nile
+Mumbai Indians,Basil Thampi,Mumbai Indians,DS Kulkarni
+Mumbai Indians,M Ashwin,Rajasthan Royals,YBK Jaiswal
+Mumbai Indians,TS Mills,Rajasthan Royals,RV Uthappa
+Punjab Kings,OF Smith,Rajasthan Royals,R Tewatia
+Punjab Kings,RD Chahar,Rajasthan Royals,TK Curran
+Punjab Kings,LS Livingstone,Chennai Super Kings,RD Gaikwad
+Royal Challengers Bangalore,DJ Willey,Delhi Capitals,AM Rahane
+Royal Challengers Bangalore,Akash Deep,Delhi Capitals,TU Deshpande
+Gujarat Titans,Mohammed Shami,Punjab Kings,DJ Hooda
+Gujarat Titans,VR Aaron,Sunrisers Hyderabad,Abdul Samad
+Gujarat Titans,LH Ferguson,Sunrisers Hyderabad,JO Holder
+Gujarat Titans,HH Pandya,Sunrisers Hyderabad,PK Garg
+Gujarat Titans,Rashid Khan,Royal Challengers Bangalore,JR Philippe
+Lucknow Super Giants,PVD Chameera,Royal Challengers Bangalore,CH Morris
+Lucknow Super Giants,Avesh Khan,Rajasthan Royals,AJ Tye
+Lucknow Super Giants,Mohsin Khan,Rajasthan Royals,Kartik Tyagi
+Lucknow Super Giants,Ravi Bishnoi,Kolkata Knight Riders,KL Nagarkoti
+Lucknow Super Giants,KH Pandya,Kolkata Knight Riders,CV Varun
+Lucknow Super Giants,DJ Hooda,Royal Challengers Bangalore,I Udana
+Sunrisers Hyderabad,R Shepherd,Punjab Kings,JDS Neesham
+Sunrisers Hyderabad,Washington Sundar,Punjab Kings,Ravi Bishnoi
+Rajasthan Royals,TA Boult,Rajasthan Royals,AS Rajpoot
+Rajasthan Royals,M Prasidh Krishna,Royal Challengers Bangalore,Shahbaz Ahmed
+Rajasthan Royals,NM Coulter-Nile,Delhi Capitals,AT Carey
+Rajasthan Royals,R Ashwin,Royal Challengers Bangalore,DW Steyn
+Rajasthan Royals,YS Chahal,Chennai Super Kings,N Jagadeesan
+Lucknow Super Giants,AJ Tye,Sunrisers Hyderabad,S Nadeem
+Chennai Super Kings,Mukesh Choudhary,Sunrisers Hyderabad,T Natarajan
+Chennai Super Kings,D Pretorius,Sunrisers Hyderabad,MR Marsh
+Punjab Kings,K Rabada,Delhi Capitals,P Dubey
+Rajasthan Royals,Navdeep Saini,Punjab Kings,SS Cottrell
+Delhi Capitals,Mustafizur Rahman,Punjab Kings,Arshdeep Singh
+Gujarat Titans,V Shankar,Delhi Capitals,DR Sams
+Gujarat Titans,R Tewatia,Mumbai Indians,CA Lynn
+Chennai Super Kings,CJ Jordan,Mumbai Indians,M Jansen
+Punjab Kings,VG Arora,Royal Challengers Bangalore,RM Patidar
+Lucknow Super Giants,JO Holder,Royal Challengers Bangalore,GJ Maxwell
+Rajasthan Royals,YBK Jaiswal,Royal Challengers Bangalore,DT Christian
+Kolkata Knight Riders,Rasikh Salam,Royal Challengers Bangalore,KA Jamieson
+Mumbai Indians,Tilak Varma,Royal Challengers Bangalore,HV Patel
+Lucknow Super Giants,K Gowtham,Chennai Super Kings,MM Ali
+Gujarat Titans,DG Nalkande,Punjab Kings,M Shahrukh Khan
+Sunrisers Hyderabad,M Jansen,Punjab Kings,JA Richardson
+Sunrisers Hyderabad,AK Markram,Rajasthan Royals,M Vohra
+Chennai Super Kings,M Theekshana,Rajasthan Royals,S Dube
+Mumbai Indians,JD Unadkat,Rajasthan Royals,CH Morris
+Mumbai Indians,D Brevis,Kolkata Knight Riders,Harbhajan Singh
+Delhi Capitals,R Powell,Delhi Capitals,Lalit Yadav
+Rajasthan Royals,KR Sen,Delhi Capitals,TK Curran
+Royal Challengers Bangalore,JR Hazlewood,Delhi Capitals,CR Woakes
+Rajasthan Royals,JDS Neesham,Rajasthan Royals,DA Miller
+Gujarat Titans,Yash Dayal,Sunrisers Hyderabad,Virat Singh
+Sunrisers Hyderabad,Shashank Singh,Sunrisers Hyderabad,Mujeeb Ur Rahman
+Kolkata Knight Riders,Aman Hakim Khan,Delhi Capitals,SPD Smith
+Mumbai Indians,FA Allen,Rajasthan Royals,Mustafizur Rahman
+Lucknow Super Giants,MP Stoinis,Mumbai Indians,J Yadav
+Gujarat Titans,AS Joseph,Punjab Kings,MC Henriques
+Rajasthan Royals,OC McCoy,Punjab Kings,FA Allen
+Mumbai Indians,RP Meredith,Rajasthan Royals,C Sakariya
+Mumbai Indians,HR Shokeen,Sunrisers Hyderabad,KM Jadhav
+Lucknow Super Giants,A Badoni,Sunrisers Hyderabad,J Suchith
+Punjab Kings,R Dhawan,Royal Challengers Bangalore,DR Sams
+Rajasthan Royals,DJ Mitchell,Mumbai Indians,JDS Neesham
+Delhi Capitals,C Sakariya,Punjab Kings,DJ Malan
+Kolkata Knight Riders,Harshit Rana,Royal Challengers Bangalore,KS Bharat
+Kolkata Knight Riders,SS Iyer,Royal Challengers Bangalore,PWH de Silva
+Gujarat Titans,PJ Sangwan,Kolkata Knight Riders,VR Iyer
+Mumbai Indians,K Kartikeya,Mumbai Indians,PP Chawla
+Chennai Super Kings,Simarjeet Singh,Sunrisers Hyderabad,JJ Roy
+Kolkata Knight Riders,AS Roy,Rajasthan Royals,E Lewis
+Sunrisers Hyderabad,SA Abbott,Rajasthan Royals,GD Phillips
+Sunrisers Hyderabad,Kartik Tyagi,Royal Challengers Bangalore,GHS Garton
+Sunrisers Hyderabad,S Gopal,Punjab Kings,AK Markram
+Delhi Capitals,MR Marsh,Kolkata Knight Riders,TG Southee
+Sunrisers Hyderabad,Fazalhaq Farooqi,Rajasthan Royals,K Yadav
+Royal Challengers Bangalore,MK Lomror,Chennai Super Kings,RV Uthappa
+Gujarat Titans,R Sai Kishore,Mumbai Indians,AF Milne
+Mumbai Indians,Ramandeep Singh,Rajasthan Royals,T Shamsi
+Chennai Super Kings,PH Solanki,Punjab Kings,NT Ellis
+Chennai Super Kings,M Pathirana,Delhi Capitals,RV Patel
+Mumbai Indians,R Sanjay Yadav,Kolkata Knight Riders,TL Seifert
+Royal Challengers Bangalore,S Kaul,Mumbai Indians,Anmolpreet Singh
+Gujarat Titans,J Little,Rajasthan Royals,Anuj Rawat
+Chennai Super Kings,RS Hangargekar,Royal Challengers Bangalore,TH David
+Kolkata Knight Riders,SN Thakur,Chennai Super Kings,DP Conway
+Punjab Kings,Sikandar Raza,Chennai Super Kings,S Dube
+Delhi Capitals,Mukesh Kumar,Kolkata Knight Riders,AM Rahane
+Lucknow Super Giants,KR Mayers,Kolkata Knight Riders,SS Iyer
+Lucknow Super Giants,JD Unadkat,Kolkata Knight Riders,SW Billings
+Lucknow Super Giants,MA Wood,Mumbai Indians,Tilak Varma
+Sunrisers Hyderabad,AU Rashid,Mumbai Indians,TH David
+Rajasthan Royals,KM Asif,Mumbai Indians,DR Sams
+Rajasthan Royals,JO Holder,Delhi Capitals,TL Seifert
+Rajasthan Royals,NA Saini,Delhi Capitals,Mandeep Singh
+Royal Challengers Bangalore,RJW Topley,Delhi Capitals,R Powell
+Royal Challengers Bangalore,KV Sharma,Delhi Capitals,SN Thakur
+Royal Challengers Bangalore,MG Bracewell,Royal Challengers Bangalore,F du Plessis
+Mumbai Indians,Arshad Khan,Royal Challengers Bangalore,Anuj Rawat
+Mumbai Indians,JC Archer,Royal Challengers Bangalore,KD Karthik
+Mumbai Indians,C Green,Punjab Kings,S Dhawan
+Lucknow Super Giants,Yash Thakur,Punjab Kings,PBB Rajapaksa
+Chennai Super Kings,BA Stokes,Punjab Kings,LS Livingstone
+Kolkata Knight Riders,Suyash Sharma,Punjab Kings,RA Bawa
+Lucknow Super Giants,A Mishra,Punjab Kings,OF Smith
+Rajasthan Royals,Sandeep Sharma,Lucknow Super Giants,KL Rahul
+Rajasthan Royals,M Ashwin,Lucknow Super Giants,E Lewis
+Chennai Super Kings,SSB Magala,Lucknow Super Giants,Q de Kock
+Sunrisers Hyderabad,M Markande,Lucknow Super Giants,MK Pandey
+Punjab Kings,Mohit Rathee,Lucknow Super Giants,DJ Hooda
+Royal Challengers Bangalore,WD Parnell,Lucknow Super Giants,A Badoni
+Chennai Super Kings,Akash Singh,Lucknow Super Giants,KH Pandya
+Rajasthan Royals,A Zampa,Lucknow Super Giants,PVD Chameera
+Gujarat Titans,MM Sharma,Gujarat Titans,Shubman Gill
+Punjab Kings,MW Short,Gujarat Titans,V Shankar
+Royal Challengers Bangalore,Vijaykumar Vyshak,Gujarat Titans,MS Wade
+Lucknow Super Giants,Yudhvir Singh,Gujarat Titans,HH Pandya
+Mumbai Indians,Arjun Tendulkar,Gujarat Titans,DA Miller
+Mumbai Indians,D Jansen,Gujarat Titans,R Tewatia
+Gujarat Titans,Noor Ahmad,Gujarat Titans,A Manohar
+Lucknow Super Giants,Naveen-ul-Haq,Rajasthan Royals,D Padikkal
+Kolkata Knight Riders,K Khejroliya,Rajasthan Royals,SO Hetmyer
+Sunrisers Hyderabad,Mayank Dagar,Rajasthan Royals,NM Coulter-Nile
+Gujarat Titans,J Yadav,Sunrisers Hyderabad,RA Tripathi
+Kolkata Knight Riders,D Wiese,Sunrisers Hyderabad,N Pooran
+Kolkata Knight Riders,VG Arora,Sunrisers Hyderabad,AK Markram
+Punjab Kings,Gurnoor Brar,Sunrisers Hyderabad,R Shepherd
+Sunrisers Hyderabad,AJ Hosein,Sunrisers Hyderabad,Washington Sundar
+Mumbai Indians,Akash Madhwal,Royal Challengers Bangalore,SE Rutherford
+Mumbai Indians,R Goyal,Royal Challengers Bangalore,DJ Willey
+Mumbai Indians,T Stubbs,Chennai Super Kings,D Pretorius
+Lucknow Super Giants,Swapnil Singh,Punjab Kings,RD Chahar
+Sunrisers Hyderabad,Vivrant Sharma,Punjab Kings,K Rabada
+Mumbai Indians,CJ Jordan,Rajasthan Royals,R Ashwin
+Rajasthan Royals,JE Root,Rajasthan Royals,Navdeep Saini
+Sunrisers Hyderabad,GD Phillips,Rajasthan Royals,TA Boult
+Sunrisers Hyderabad,Nithish Kumar Reddy,Mumbai Indians,M Ashwin
+Royal Challengers Bangalore,H Sharma,Gujarat Titans,Rashid Khan
+Chennai Super Kings,Mustafizur Rahman,Delhi Capitals,Kuldeep Yadav
+Royal Challengers Bangalore,Yash Dayal,Delhi Capitals,KK Ahmed
+Royal Challengers Bangalore,AS Joseph,Delhi Capitals,Mustafizur Rahman
+Royal Challengers Bangalore,Mayank Dagar,Punjab Kings,JM Sharma
+Royal Challengers Bangalore,C Green,Punjab Kings,VG Arora
+Punjab Kings,HV Patel,Chennai Super Kings,CJ Jordan
+Delhi Capitals,Sumit Kumar,Chennai Super Kings,Mukesh Choudhary
+Sunrisers Hyderabad,PJ Cummins,Lucknow Super Giants,JO Holder
+Sunrisers Hyderabad,Shahbaz Ahmed,Sunrisers Hyderabad,Umran Malik
+Kolkata Knight Riders,MA Starc,Mumbai Indians,D Brevis
+Rajasthan Royals,N Burger,Delhi Capitals,DA Warner
+Rajasthan Royals,Avesh Khan,Delhi Capitals,SN Khan
+Mumbai Indians,L Wood,Punjab Kings,JM Bairstow
+Mumbai Indians,SZ Mulani,Gujarat Titans,B Sai Sudharsan
+Mumbai Indians,Naman Dhir,Mumbai Indians,Ramandeep Singh
+Mumbai Indians,G Coetzee,Mumbai Indians,JD Unadkat
+Gujarat Titans,Azmatullah Omarzai,Kolkata Knight Riders,Rasikh Salam
+Gujarat Titans,UT Yadav,Rajasthan Royals,HE van der Dussen
+Gujarat Titans,SH Johnson,Lucknow Super Giants,K Gowtham
+Chennai Super Kings,DJ Mitchell,Lucknow Super Giants,MP Stoinis
+Mumbai Indians,KT Maphaka,Lucknow Super Giants,Avesh Khan
+Sunrisers Hyderabad,JD Unadkat,Royal Challengers Bangalore,SS Prabhudessai
+Lucknow Super Giants,M Siddharth,Royal Challengers Bangalore,Akash Deep
+Lucknow Super Giants,MP Yadav,Royal Challengers Bangalore,JR Hazlewood
+Delhi Capitals,Rasikh Salam,Mumbai Indians,TS Mills
+Chennai Super Kings,R Ravindra,Rajasthan Royals,JDS Neesham
+Delhi Capitals,JA Richardson,Rajasthan Royals,M Prasidh Krishna
+Mumbai Indians,R Shepherd,Rajasthan Royals,YS Chahal
+Mumbai Indians,Mohammad Nabi,Rajasthan Royals,KR Sen
+Rajasthan Royals,KA Maharaj,Kolkata Knight Riders,AJ Finch
+Mumbai Indians,S Gopal,Kolkata Knight Riders,Aman Hakim Khan
+Royal Challengers Bangalore,WG Jacks,Mumbai Indians,FA Allen
+Lucknow Super Giants,Arshad Khan,Delhi Capitals,MR Marsh
+Lucknow Super Giants,S Joseph,Gujarat Titans,WP Saha
+Lucknow Super Giants,Arshad Khan (2),Gujarat Titans,AS Joseph
+Royal Challengers Bangalore,LH Ferguson,Rajasthan Royals,KK Nair
+Delhi Capitals,T Stubbs,Lucknow Super Giants,Ravi Bishnoi
+Gujarat Titans,S Sandeep Warrier,Mumbai Indians,HR Shokeen
+Lucknow Super Giants,MJ Henry,Gujarat Titans,LH Ferguson
+Gujarat Titans,M Shahrukh Khan,Gujarat Titans,Yash Dayal
+Mumbai Indians,N Thushara,Rajasthan Royals,DJ Mitchell
+Royal Challengers Bangalore,Swapnil Singh,Sunrisers Hyderabad,Shashank Singh
+Kolkata Knight Riders,PVD Chameera,Sunrisers Hyderabad,M Jansen
+Kolkata Knight Riders,Ramandeep Singh,Kolkata Knight Riders,B Indrajith
+Delhi Capitals,LB Williams,Kolkata Knight Riders,Harshit Rana
+Chennai Super Kings,RJ Gleeson,Lucknow Super Giants,Mohsin Khan
+Gujarat Titans,MJ Suthar,Punjab Kings,R Dhawan
+Mumbai Indians,A Kamboj,Royal Challengers Bangalore,MK Lomror
+Sunrisers Hyderabad,V Viyaskanth,Gujarat Titans,PJ Sangwan
+Punjab Kings,V Kaverappa,Chennai Super Kings,Simarjeet Singh
+Gujarat Titans,Kartik Tyagi,Chennai Super Kings,M Theekshana
+Delhi Capitals,Gulbadin Naib,Sunrisers Hyderabad,SA Abbott
+Mumbai Indians,N Wadhera,Sunrisers Hyderabad,S Gopal
+Punjab Kings,Shashank Singh,Sunrisers Hyderabad,Kartik Tyagi
+Punjab Kings,Atharva Taide,Kolkata Knight Riders,AS Roy
+Sunrisers Hyderabad,TM Head,Sunrisers Hyderabad,Fazalhaq Farooqi
+Royal Challengers Bangalore,Rasikh Salam,Delhi Capitals,KS Bharat
+Royal Challengers Bangalore,KH Pandya,Mumbai Indians,K Kartikeya
+Royal Challengers Bangalore,Suyash Sharma,Mumbai Indians,RP Meredith
+Royal Challengers Bangalore,LS Livingstone,Lucknow Super Giants,KS Sharma
+Kolkata Knight Riders,SH Johnson,Mumbai Indians,T Stubbs
+Rajasthan Royals,Fazalhaq Farooqi,Mumbai Indians,R Sanjay Yadav
+Rajasthan Royals,M Theekshana,Kolkata Knight Riders,A Tomar
+Rajasthan Royals,N Rana,Punjab Kings,PN Mankad
+Rajasthan Royals,TU Deshpande,Lucknow Super Giants,M Vohra
+Sunrisers Hyderabad,Mohammed Shami,Rajasthan Royals,OC McCoy
+Sunrisers Hyderabad,Simarjeet Singh,Chennai Super Kings,BA Stokes
+Sunrisers Hyderabad,A Zampa,Punjab Kings,Sikandar Raza
+Sunrisers Hyderabad,HV Patel,Kolkata Knight Riders,Mandeep Singh
+Chennai Super Kings,KK Ahmed,Kolkata Knight Riders,Rahmanullah Gurbaz
+Chennai Super Kings,NT Ellis,Kolkata Knight Riders,SN Thakur
+Chennai Super Kings,R Ashwin,Lucknow Super Giants,KR Mayers
+Chennai Super Kings,Noor Ahmad,Lucknow Super Giants,N Pooran
+Mumbai Indians,DL Chahar,Delhi Capitals,RR Rossouw
+Mumbai Indians,PVSN Raju,Delhi Capitals,Aman Hakim Khan
+Mumbai Indians,MJ Santner,Delhi Capitals,C Sakariya
+Mumbai Indians,WG Jacks,Delhi Capitals,Mukesh Kumar
+Mumbai Indians,V Puthur,Sunrisers Hyderabad,HC Brook
+Delhi Capitals,MA Starc,Sunrisers Hyderabad,MA Agarwal
+Delhi Capitals,V Nigam,Sunrisers Hyderabad,GD Phillips
+Lucknow Super Giants,SN Thakur,Sunrisers Hyderabad,AU Rashid
+Lucknow Super Giants,DS Rathi,Mumbai Indians,C Green
+Lucknow Super Giants,Prince Yadav,Mumbai Indians,N Wadhera
+Lucknow Super Giants,Shahbaz Ahmed,Mumbai Indians,Arshad Khan
+Gujarat Titans,Mohammed Siraj,Lucknow Super Giants,MA Wood
+Gujarat Titans,K Rabada,Delhi Capitals,Abishek Porel
+Gujarat Titans,Arshad Khan,Rajasthan Royals,Dhruv Jurel
+Gujarat Titans,M Prasidh Krishna,Rajasthan Royals,JO Holder
+Punjab Kings,Azmatullah Omarzai,Royal Challengers Bangalore,MG Bracewell
+Punjab Kings,M Jansen,Royal Challengers Bangalore,KV Sharma
+Punjab Kings,YS Chahal,Sunrisers Hyderabad,Anmolpreet Singh
+Punjab Kings,Vijaykumar Vyshak,Lucknow Super Giants,R Shepherd
+Kolkata Knight Riders,MM Ali,Delhi Capitals,MK Pandey
+Rajasthan Royals,PWH de Silva,Chennai Super Kings,AM Rahane
+Sunrisers Hyderabad,Ishan Kishan,Kolkata Knight Riders,N Jagadeesan
+Royal Challengers Bangalore,B Kumar,Punjab Kings,MW Short
+Mumbai Indians,Mujeeb Ur Rahman,Punjab Kings,Mohit Rathee
+Gujarat Titans,I Sharma,Lucknow Super Giants,JD Unadkat
+Sunrisers Hyderabad,Zeeshan Ansari,Delhi Capitals,YV Dhull
+Sunrisers Hyderabad,PWA Mulder,Rajasthan Royals,A Zampa
+Chennai Super Kings,J Overton,Sunrisers Hyderabad,H Klaasen
+Rajasthan Royals,K Kartikeya,Lucknow Super Giants,Yudhvir Singh
+Mumbai Indians,Ashwani Kumar,Punjab Kings,Atharva Taide
+Punjab Kings,LH Ferguson,Punjab Kings,Harpreet Singh
+Lucknow Super Giants,Abdul Samad,Royal Challengers Bangalore,WD Parnell
+Sunrisers Hyderabad,PHKD Mendis,Sunrisers Hyderabad,M Markande
+Lucknow Super Giants,Akash Deep,Kolkata Knight Riders,JJ Roy
+Rajasthan Royals,Yudhvir Singh,Kolkata Knight Riders,Liton Das
+Punjab Kings,Yash Thakur,Delhi Capitals,PD Salt
+Gujarat Titans,K Khejroliya,Mumbai Indians,JC Archer
+Chennai Super Kings,A Kamboj,Royal Challengers Bangalore,Vijaykumar Vyshak
+Lucknow Super Giants,AK Markram,Rajasthan Royals,Abdul Basith
+Gujarat Titans,Washington Sundar,Kolkata Knight Riders,D Wiese
+Sunrisers Hyderabad,E Malinga,Mumbai Indians,Arjun Tendulkar
+Kolkata Knight Riders,A Nortje,Mumbai Indians,JP Behrendorff
+Punjab Kings,XC Bartlett,Sunrisers Hyderabad,AJ Hosein
+Sunrisers Hyderabad,RD Chahar,Delhi Capitals,PK Garg
+Royal Challengers Bangalore,R Shepherd,Lucknow Super Giants,A Mishra
+Punjab Kings,N Wadhera,Lucknow Super Giants,Naveen-ul-Haq
+Delhi Capitals,PVD Chameera,Kolkata Knight Riders,VG Arora
+Kolkata Knight Riders,C Sakariya,Rajasthan Royals,Sandeep Sharma
+Mumbai Indians,C Bosch,Lucknow Super Giants,Swapnil Singh
+Gujarat Titans,Karim Janat,Chennai Super Kings,TU Deshpande
+Punjab Kings,Suryansh Shedge,Mumbai Indians,Vishnu Vinod
+Rajasthan Royals,Akash Madhwal,Gujarat Titans,Noor Ahmad
+Gujarat Titans,G Coetzee,Lucknow Super Giants,PN Mankad
+Royal Challengers Bangalore,L Ngidi,Rajasthan Royals,JE Root
+Lucknow Super Giants,Akash Singh,Rajasthan Royals,KM Asif
+Delhi Capitals,T Natarajan,Gujarat Titans,MD Shanaka
+Delhi Capitals,M Tiwari,Gujarat Titans,Mohammed Shami
+Rajasthan Royals,KT Maphaka,Gujarat Titans,MM Sharma
+Sunrisers Hyderabad,Harsh Dubey,Sunrisers Hyderabad,Sanvir Singh
+Lucknow Super Giants,W O'Rourke,Sunrisers Hyderabad,Vivrant Sharma
+Chennai Super Kings,DJ Hooda,Gujarat Titans,DG Nalkande
+Punjab Kings,KA Jamieson,Mumbai Indians,CJ Jordan
+Royal Challengers Bangalore,N Thushara,Royal Challengers Bangalore,C Green
+Punjab Kings,Musheer Khan,Chennai Super Kings,R Ravindra
+Mumbai Indians,RJ Gleeson,Chennai Super Kings,DJ Mitchell
+Mumbai Indians,RJW Topley,Delhi Capitals,SD Hope
+Punjab Kings,P Dubey,Delhi Capitals,RK Bhui
+Royal Challengers Bangalore,JA Duffy,Delhi Capitals,T Stubbs
+Royal Challengers Bangalore,Abhinandan Singh,Delhi Capitals,Sumit Kumar
+Sunrisers Hyderabad,DA Payne,Punjab Kings,Shashank Singh
+Mumbai Indians,AM Ghazanfar,Kolkata Knight Riders,PD Salt
+Mumbai Indians,SN Thakur,Kolkata Knight Riders,Ramandeep Singh
+Kolkata Knight Riders,B Muzarabani,Kolkata Knight Riders,MA Starc
+Kolkata Knight Riders,Kartik Tyagi,Sunrisers Hyderabad,Shahbaz Ahmed
+Rajasthan Royals,Brijesh Sharma,Sunrisers Hyderabad,PJ Cummins
+Rajasthan Royals,Ravi Bishnoi,Lucknow Super Giants,D Padikkal
+Rajasthan Royals,RA Jadeja,Gujarat Titans,Azmatullah Omarzai
+Chennai Super Kings,MJ Henry,Mumbai Indians,Naman Dhir
+Chennai Super Kings,MW Short,Mumbai Indians,G Coetzee
+Gujarat Titans,Ashok Sharma,Mumbai Indians,SZ Mulani
+Delhi Capitals,L Ngidi,Chennai Super Kings,Sameer Rizvi
+Lucknow Super Giants,Mohammed Shami,Gujarat Titans,UT Yadav
+Lucknow Super Giants,A Nortje,Gujarat Titans,SH Johnson
+Sunrisers Hyderabad,Shivang Kumar,Sunrisers Hyderabad,TM Head
+Chennai Super Kings,RD Chahar,Mumbai Indians,R Shepherd
+Kolkata Knight Riders,Navdeep Saini,Mumbai Indians,Akash Madhwal
+Kolkata Knight Riders,C Green,Rajasthan Royals,SB Dubey
+Royal Challengers Bangalore,TH David,Royal Challengers Bangalore,Mayank Dagar
+Delhi Capitals,Auqib Nabi,Royal Challengers Bangalore,RJW Topley
+Chennai Super Kings,AJ Hosein,Kolkata Knight Riders,A Raghuvanshi
+Chennai Super Kings,Gurjapneet Singh,Delhi Capitals,Rasikh Salam
+Lucknow Super Giants,GF Linde,Gujarat Titans,KS Williamson
+Sunrisers Hyderabad,PP Hinge,Punjab Kings,Ashutosh Sharma
+Sunrisers Hyderabad,Sakib Hussain,Sunrisers Hyderabad,Nithish Kumar Reddy
+Rajasthan Royals,Yash Raj Punja,Royal Challengers Bangalore,Saurav Chauhan
+Mumbai Indians,Krish Bhagat,Delhi Capitals,Kumar Kushagra
+Delhi Capitals,N Rana,Delhi Capitals,JA Richardson
+Sunrisers Hyderabad,D Madushanka,Gujarat Titans,BR Sharath
+Gujarat Titans,JO Holder,Sunrisers Hyderabad,JD Unadkat
+Rajasthan Royals,D Ferreira,Gujarat Titans,M Shahrukh Khan
+Delhi Capitals,KA Jamieson,Royal Challengers Bangalore,WG Jacks
+Chennai Super Kings,PR Veer,Lucknow Super Giants,Arshad Khan
+Chennai Super Kings,RS Ghosh,Delhi Capitals,J Fraser-McGurk
+Mumbai Indians,Raghu Sharma,Rajasthan Royals,Tanush Kotian
+Mumbai Indians,RA Bawa,Rajasthan Royals,R Powell
+Punjab Kings,BJ Dwarshuis,Rajasthan Royals,KA Maharaj
+Kolkata Knight Riders,SR Dubey,Lucknow Super Giants,Arshad Khan (2)
+Chennai Super Kings,SH Johnson,Mumbai Indians,Mohammad Nabi
+Kolkata Knight Riders,M Pathirana,Punjab Kings,RR Rossouw
+Delhi Capitals,T Vijay,Punjab Kings,HV Patel
+Rajasthan Royals,AF Milne,Royal Challengers Bangalore,LH Ferguson
+Rajasthan Royals,MD Shanaka,Gujarat Titans,R Sai Kishore
+Rajasthan Royals,SS Mishra,Royal Challengers Bangalore,Swapnil Singh
+Lucknow Super Giants,Arjun Tendulkar,Mumbai Indians,L Wood
+Royal Challengers Bangalore,P Kumar,Delhi Capitals,LB Williams
+Royal Challengers Bangalore,Z Khan,Lucknow Super Giants,AA Kulkarni
+Royal Challengers Bangalore,AA Noffke,Lucknow Super Giants,AJ Turner
+Royal Challengers Bangalore,JH Kallis,Gujarat Titans,MJ Suthar
+Royal Challengers Bangalore,SB Joshi,Chennai Super Kings,RJ Gleeson
+Royal Challengers Bangalore,CL White,Delhi Capitals,Gulbadin Naib
+Kolkata Knight Riders,AB Dinda,Rajasthan Royals,D Ferreira
+Kolkata Knight Riders,I Sharma,Rajasthan Royals,Avesh Khan
+Kolkata Knight Riders,AB Agarkar,Mumbai Indians,A Kamboj
+Kolkata Knight Riders,SC Ganguly,Rajasthan Royals,T Kohler-Cadmore
+Kolkata Knight Riders,LR Shukla,Punjab Kings,Shivam Singh
+Punjab Kings,B Lee,Sunrisers Hyderabad,V Viyaskanth
+Punjab Kings,S Sreesanth,Kolkata Knight Riders,Q de Kock
+Punjab Kings,JR Hopes,Kolkata Knight Riders,SH Johnson
+Punjab Kings,IK Pathan,Royal Challengers Bangalore,PD Salt
+Punjab Kings,K Goel,Royal Challengers Bangalore,LS Livingstone
+Punjab Kings,PP Chawla,Sunrisers Hyderabad,Ishan Kishan
+Punjab Kings,WA Mota,Sunrisers Hyderabad,Aniket Verma
+Chennai Super Kings,JDP Oram,Sunrisers Hyderabad,A Manohar
+Chennai Super Kings,MS Gony,Rajasthan Royals,N Rana
+Chennai Super Kings,M Muralitharan,Mumbai Indians,WG Jacks
+Chennai Super Kings,P Amarnath,Mumbai Indians,RD Rickelton
+Chennai Super Kings,Joginder Sharma,Mumbai Indians,R Minz
+Delhi Capitals,GD McGrath,Mumbai Indians,MJ Santner
+Delhi Capitals,B Geeves,Mumbai Indians,DL Chahar
+Delhi Capitals,MF Maharoof,Mumbai Indians,PVSN Raju
+Delhi Capitals,R Bhatia,Chennai Super Kings,RA Tripathi
+Delhi Capitals,DL Vettori,Chennai Super Kings,DJ Hooda
+Rajasthan Royals,MM Patel,Lucknow Super Giants,AK Markram
+Rajasthan Royals,SR Watson,Lucknow Super Giants,MR Marsh
+Rajasthan Royals,SK Trivedi,Lucknow Super Giants,RR Pant
+Rajasthan Royals,SK Warne,Lucknow Super Giants,DA Miller
+Rajasthan Royals,YK Pathan,Lucknow Super Giants,SN Thakur
+Rajasthan Royals,D Salunkhe,Lucknow Super Giants,Shahbaz Ahmed
+Royal Challengers Bangalore,R Vinay Kumar,Delhi Capitals,F du Plessis
+Royal Challengers Bangalore,B Akhil,Delhi Capitals,Sameer Rizvi
+Mumbai Indians,A Nehra,Delhi Capitals,Ashutosh Sharma
+Mumbai Indians,SM Pollock,Delhi Capitals,V Nigam
+Mumbai Indians,ST Jayasuriya,Delhi Capitals,MA Starc
+Mumbai Indians,AM Nayar,Delhi Capitals,MM Sharma
+Kolkata Knight Riders,M Kartik,Punjab Kings,Priyansh Arya
+Kolkata Knight Riders,Mohammad Hafeez,Punjab Kings,SS Iyer
+Kolkata Knight Riders,DJ Hussey,Punjab Kings,Azmatullah Omarzai
+Deccan Chargers,WPUJC Vaas,Gujarat Titans,JC Buttler
+Deccan Chargers,RP Singh,Gujarat Titans,SE Rutherford
+Deccan Chargers,SB Styris,Gujarat Titans,Arshad Khan
+Deccan Chargers,SB Bangar,Rajasthan Royals,PWH de Silva
+Deccan Chargers,A Symonds,Rajasthan Royals,M Theekshana
+Deccan Chargers,PP Ojha,Rajasthan Royals,TU Deshpande
+Rajasthan Royals,Pankaj Singh,Kolkata Knight Riders,MM Ali
+Delhi Capitals,Mohammad Asif,Sunrisers Hyderabad,HV Patel
+Delhi Capitals,VY Mahesh,Sunrisers Hyderabad,Mohammed Shami
+Deccan Chargers,Shahid Afridi,Sunrisers Hyderabad,Simarjeet Singh
+Mumbai Indians,DJ Bravo,Lucknow Super Giants,Abdul Samad
+Mumbai Indians,VS Yeligati,Royal Challengers Bangalore,JM Sharma
+Mumbai Indians,MA Khote,Royal Challengers Bangalore,KH Pandya
+Deccan Chargers,D Kalyankrishna,Royal Challengers Bangalore,B Kumar
+Punjab Kings,VRV Singh,Chennai Super Kings,R Ashwin
+Rajasthan Royals,Sohail Tanvir,Chennai Super Kings,Noor Ahmad
+Royal Challengers Bangalore,A Kumble,Gujarat Titans,K Rabada
+Deccan Chargers,DNT Zoysa,Sunrisers Hyderabad,PWA Mulder
+Mumbai Indians,SD Chitnis,Delhi Capitals,KL Rahul
+Delhi Capitals,Shoaib Malik,Rajasthan Royals,K Kartikeya
+Chennai Super Kings,JA Morkel,Chennai Super Kings,V Shankar
+Mumbai Indians,CRD Fernando,Chennai Super Kings,J Overton
+Royal Challengers Bangalore,V Kohli,Punjab Kings,N Wadhera
+Delhi Capitals,V Sehwag,Sunrisers Hyderabad,PHKD Mendis
+Punjab Kings,Gagandeep Singh,Lucknow Super Giants,Akash Deep
+Deccan Chargers,Y Venugopal Rao,Punjab Kings,Suryansh Shedge
+Kolkata Knight Riders,Umar Gul,Punjab Kings,M Jansen
+Delhi Capitals,PJ Sangwan,Punjab Kings,LH Ferguson
+Chennai Super Kings,M Ntini,Gujarat Titans,Washington Sundar
+Deccan Chargers,DP Vijaykumar,Chennai Super Kings,A Kamboj
+Deccan Chargers,DB Ravi Teja,Chennai Super Kings,SK Rasheed
+Deccan Chargers,LPC Silva,Punjab Kings,JP Inglis
+Mumbai Indians,DJ Thornely,Punjab Kings,XC Bartlett
+Mumbai Indians,RR Raje,Royal Challengers Bangalore,MS Bhandage
+Chennai Super Kings,S Vidyut,Royal Challengers Bangalore,Yash Dayal
+Chennai Super Kings,L Balaji,Delhi Capitals,D Ferreira
+Chennai Super Kings,CK Kapugedera,Rajasthan Royals,V Suryavanshi
+Mumbai Indians,DR Smith,Chennai Super Kings,A Mhatre
+Rajasthan Royals,AD Mascarenhas,Rajasthan Royals,Fazalhaq Farooqi
+Kolkata Knight Riders,Shoaib Akhtar,Chennai Super Kings,D Brevis
+Kolkata Knight Riders,Iqbal Abdulla,Chennai Super Kings,KK Ahmed
+Punjab Kings,RR Powar,Mumbai Indians,C Bosch
+Deccan Chargers,PM Sarvesh Kumar,Lucknow Super Giants,Prince Yadav
+Royal Challengers Bangalore,Abdur Razzak,Lucknow Super Giants,DS Rathi
+Delhi Capitals,TM Dilshan,Delhi Capitals,PVD Chameera
+Deccan Chargers,RG Sharma,Royal Challengers Bangalore,JG Bethell
+Mumbai Indians,A Nel,Kolkata Knight Riders,R Powell
+Kolkata Knight Riders,BAW Mendis,Rajasthan Royals,Akash Madhwal
+Chennai Super Kings,T Thushara,Royal Challengers Bangalore,R Shepherd
+Chennai Super Kings,A Flintoff,Rajasthan Royals,KS Rathore
+Mumbai Indians,Z Khan,Gujarat Titans,G Coetzee
+Rajasthan Royals,Kamran Khan,Chennai Super Kings,Urvil Patel
+Rajasthan Royals,T Henderson,Punjab Kings,MJ Owen
+Royal Challengers Bangalore,JD Ryder,Rajasthan Royals,KT Maphaka
+Delhi Capitals,DP Nannes,Sunrisers Hyderabad,Atharva Taide
+Delhi Capitals,AM Salvi,Delhi Capitals,M Tiwari
+Punjab Kings,YA Abdulla,Royal Challengers Bangalore,MA Agarwal
+Punjab Kings,VS Malik,Royal Challengers Bangalore,L Ngidi
+Deccan Chargers,FH Edwards,Gujarat Titans,Mohammed Siraj
+Deccan Chargers,Harmeet Singh,Lucknow Super Giants,MP Breetzke
+Kolkata Knight Riders,CH Gayle,Punjab Kings,Musheer Khan
+Kolkata Knight Riders,MC Henriques,Punjab Kings,KA Jamieson
+Royal Challengers Bangalore,KP Pietersen,Mumbai Indians,JM Bairstow
+Royal Challengers Bangalore,LRPL Taylor,Gujarat Titans,BKG Mendis
+Punjab Kings,RS Bopara,Mumbai Indians,RA Bawa
+Delhi Capitals,A Nehra,Delhi Capitals,Sediqullah Atal
+Delhi Capitals,MK Tiwary,Sunrisers Hyderabad,S Arora
+Kolkata Knight Riders,Anureet Singh,Sunrisers Hyderabad,Harsh Dubey
+Punjab Kings,RR Bose,Sunrisers Hyderabad,DA Payne
+Royal Challengers Bangalore,Pankaj Singh,Kolkata Knight Riders,FH Allen
+Deccan Chargers,DR Smith,Kolkata Knight Riders,C Green
+Royal Challengers Bangalore,KP Appanna,Chennai Super Kings,SV Samson
+Deccan Chargers,Shoaib Ahmed,Chennai Super Kings,SN Khan
+Kolkata Knight Riders,BJ Hodge,Chennai Super Kings,MW Short
+Mumbai Indians,SR Tendulkar,Chennai Super Kings,Kartik Sharma
+Royal Challengers Bangalore,RE van der Merwe,Chennai Super Kings,MJ Henry
+Chennai Super Kings,S Tyagi,Gujarat Titans,GD Phillips
+Mumbai Indians,GR Napier,Punjab Kings,C Connolly
+Rajasthan Royals,SM Harwood,Lucknow Super Giants,MD Choudhary
+Rajasthan Royals,AS Raut,Lucknow Super Giants,Mohammed Shami
+Chennai Super Kings,SB Jakati,Lucknow Super Giants,A Nortje
+Royal Challengers Bangalore,D du Preez,Delhi Capitals,N Rana
+Deccan Chargers,RJ Harris,Delhi Capitals,P Nissanka
+Deccan Chargers,TL Suman,Sunrisers Hyderabad,Shivang Kumar
+Rajasthan Royals,A Singh,Kolkata Knight Riders,Kartik Tyagi
+Rajasthan Royals,M Morkel,Chennai Super Kings,PR Veer
+Rajasthan Royals,LA Carseldine,Mumbai Indians,SE Rutherford
+Royal Challengers Bangalore,A Mithun,Delhi Capitals,DA Miller
+Mumbai Indians,C Nanda,Rajasthan Royals,RA Jadeja
+Kolkata Knight Riders,SS Sarkar,Gujarat Titans,Kumar Kushagra
+Kolkata Knight Riders,AD Mathews,Gujarat Titans,Ashok Sharma
+Mumbai Indians,AM Rahane,Sunrisers Hyderabad,LS Livingstone
+Rajasthan Royals,J Botha,Mumbai Indians,SN Thakur
+Kolkata Knight Riders,Mashrafe Mortaza,Royal Challengers Bangalore,VR Iyer
+Delhi Capitals,AB McDonald,Delhi Capitals,Auqib Nabi
+Delhi Capitals,Y Nagar,Delhi Capitals,L Ngidi
+Kolkata Knight Riders,CK Langeveldt,Delhi Capitals,T Natarajan
+Mumbai Indians,RA Shaikh,Lucknow Super Giants,GF Linde
+Deccan Chargers,Jaskaran Singh,Rajasthan Royals,LG Pretorius
+Rajasthan Royals,SW Tait,Rajasthan Royals,Ravi Bishnoi
+Rajasthan Royals,A Uniyal,Rajasthan Royals,N Burger
+Rajasthan Royals,AA Jhunjhunwala,Sunrisers Hyderabad,PP Hinge
+Mumbai Indians,R McLaren,Rajasthan Royals,Brijesh Sharma
+Mumbai Indians,AG Murtaza,Lucknow Super Giants,Himmat Singh
+Mumbai Indians,R Sathish,Mumbai Indians,DV Malewar
+Kolkata Knight Riders,RS Gavaskar,Lucknow Super Giants,MP Yadav
+Chennai Super Kings,JM Kemp,Chennai Super Kings,AJ Hosein
+Delhi Capitals,S Ladda,Mumbai Indians,Krish Bhagat
+Punjab Kings,Bipul Sharma,Mumbai Indians,Ashwani Kumar
+Kolkata Knight Riders,SE Bond,Gujarat Titans,JO Holder
+Rajasthan Royals,S Narwal,Delhi Capitals,SU Parakh
+Delhi Capitals,UT Yadav,Delhi Capitals,KA Jamieson
+Punjab Kings,SJ Srivastava,Sunrisers Hyderabad,R Smaran
+Rajasthan Royals,AC Voges,Sunrisers Hyderabad,E Malinga
+Delhi Capitals,MC Henriques,Punjab Kings,Vijaykumar Vyshak
+Deccan Chargers,R Sharma,Gujarat Titans,N Sindhu
+Punjab Kings,J Theron,Lucknow Super Giants,JP Inglis
+Chennai Super Kings,NLTC Perera,Lucknow Super Giants,Akshat Raghuwanshi
+Deccan Chargers,KAJ Roach,Rajasthan Royals,MD Shanaka
+Delhi Capitals,PD Collingwood,Royal Challengers Bangalore,Rasikh Salam
+Chennai Super Kings,C Ganapathy,Punjab Kings,Vishnu Vinod
+Kolkata Knight Riders,MB Parmar,Rajasthan Royals,Ravi Singh
+Rajasthan Royals,SB Wagh,Rajasthan Royals,AF Milne
+Chennai Super Kings,DE Bollinger,Kolkata Knight Riders,T Dahiya
+Kolkata Knight Riders,JD Unadkat,Chennai Super Kings,SH Johnson
+Rajasthan Royals,AP Dole,Lucknow Super Giants,Arjun Tendulkar
+Mumbai Indians,AN Ahmed,Mumbai Indians,AM Ghazanfar
+Rajasthan Royals,FY Fazal,Kolkata Knight Riders,SR Dubey
+Deccan Chargers,MR Marsh,Gujarat Titans,M Prasidh Krishna
+Punjab Kings,L Ablish,Rajasthan Royals,SS Mishra
+Royal Challengers Bangalore,S Sriram,Sunrisers Hyderabad,Salil Arora
+Rajasthan Royals,AJ Finch,Sunrisers Hyderabad,Sakib Hussain
+Kolkata Knight Riders,MK Tiwary,Kolkata Knight Riders,SC Ganguly
+Mumbai Indians,STR Binny,Kolkata Knight Riders,BB McCullum
+Royal Challengers Bangalore,ND Doshi,Kolkata Knight Riders,RT Ponting
+Kolkata Knight Riders,L Balaji,Kolkata Knight Riders,DJ Hussey
+Kolkata Knight Riders,JH Kallis,Kolkata Knight Riders,Mohammad Hafeez
+Kolkata Knight Riders,S Ladda,Royal Challengers Bangalore,R Dravid
+Kolkata Knight Riders,R Bhatia,Royal Challengers Bangalore,W Jaffer
+Chennai Super Kings,TG Southee,Royal Challengers Bangalore,JH Kallis
+Chennai Super Kings,S Randiv,Royal Challengers Bangalore,CL White
+Rajasthan Royals,JDP Oram,Royal Challengers Bangalore,MV Boucher
+Rajasthan Royals,AL Menaria,Royal Challengers Bangalore,B Akhil
+Deccan Chargers,DW Steyn,Royal Challengers Bangalore,AA Noffke
+Deccan Chargers,I Sharma,Royal Challengers Bangalore,P Kumar
+Deccan Chargers,DT Christian,Royal Challengers Bangalore,Z Khan
+Deccan Chargers,A Mishra,Royal Challengers Bangalore,SB Joshi
+Royal Challengers Bangalore,DP Nannes,Chennai Super Kings,PA Patel
+Royal Challengers Bangalore,DL Vettori,Chennai Super Kings,ML Hayden
+Royal Challengers Bangalore,TM Dilshan,Chennai Super Kings,MEK Hussey
+Royal Challengers Bangalore,AUK Pathan,Chennai Super Kings,JDP Oram
+Kochi Tuskers Kerala,RP Singh,Chennai Super Kings,S Badrinath
+Kochi Tuskers Kerala,S Sreesanth,Punjab Kings,K Goel
+Kochi Tuskers Kerala,RA Jadeja,Punjab Kings,JR Hopes
+Kochi Tuskers Kerala,R Vinay Kumar,Punjab Kings,KC Sangakkara
+Kochi Tuskers Kerala,M Muralitharan,Punjab Kings,SM Katich
+Kochi Tuskers Kerala,RV Gomez,Punjab Kings,IK Pathan
+Mumbai Indians,MM Patel,Rajasthan Royals,T Kohli
+Mumbai Indians,JEC Franklin,Rajasthan Royals,YK Pathan
+Delhi Capitals,AB Dinda,Rajasthan Royals,SR Watson
+Delhi Capitals,M Morkel,Rajasthan Royals,M Kaif
+Delhi Capitals,IK Pathan,Rajasthan Royals,DS Lehmann
+Delhi Capitals,RE van der Merwe,Rajasthan Royals,M Rawat
+Delhi Capitals,AJ Finch,Rajasthan Royals,D Salunkhe
+Pune Warriors,AC Thomas,Rajasthan Royals,SK Warne
+Pune Warriors,SB Wagh,Rajasthan Royals,SK Trivedi
+Pune Warriors,WD Parnell,Delhi Capitals,V Sehwag
+Pune Warriors,M Kartik,Mumbai Indians,L Ronchi
+Pune Warriors,JD Ryder,Mumbai Indians,ST Jayasuriya
+Pune Warriors,M Manhas,Mumbai Indians,DJ Thornely
+Pune Warriors,R Sharma,Mumbai Indians,RV Uthappa
+Punjab Kings,P Kumar,Mumbai Indians,PR Shah
+Punjab Kings,NJ Rimmington,Mumbai Indians,AM Nayar
+Punjab Kings,R McLaren,Mumbai Indians,SM Pollock
+Punjab Kings,AM Nayar,Royal Challengers Bangalore,S Chanderpaul
+Deccan Chargers,JP Duminy,Royal Challengers Bangalore,LRPL Taylor
+Kolkata Knight Riders,RN ten Doeschate,Deccan Chargers,AC Gilchrist
+Punjab Kings,RJ Harris,Deccan Chargers,Y Venugopal Rao
+Punjab Kings,BA Bhatt,Deccan Chargers,VVS Laxman
+Chennai Super Kings,SB Styris,Deccan Chargers,A Symonds
+Pune Warriors,Yuvraj Singh,Deccan Chargers,RG Sharma
+Kochi Tuskers Kerala,BJ Hodge,Deccan Chargers,SB Styris
+Royal Challengers Bangalore,JJ van der Wath,Deccan Chargers,AS Yadav
+Royal Challengers Bangalore,R Ninan,Deccan Chargers,SB Bangar
+Deccan Chargers,MS Gony,Deccan Chargers,WPUJC Vaas
+Kolkata Knight Riders,B Lee,Deccan Chargers,RP Singh
+Rajasthan Royals,ND Doshi,Kolkata Knight Riders,WP Saha
+Kochi Tuskers Kerala,NLTC Perera,Kolkata Knight Riders,LR Shukla
+Kochi Tuskers Kerala,RR Powar,Punjab Kings,DPMD Jayawardene
+Punjab Kings,PC Valthaty,Punjab Kings,S Sohal
+Delhi Capitals,Y Venugopal Rao,Punjab Kings,B Lee
+Delhi Capitals,JR Hopes,Punjab Kings,PP Chawla
+Pune Warriors,AA Jhunjhunwala,Punjab Kings,WA Mota
+Deccan Chargers,S Dhawan,Rajasthan Royals,Kamran Akmal
+Royal Challengers Bangalore,J Syed Mohammad,Deccan Chargers,Shahid Afridi
+Royal Challengers Bangalore,CH Gayle,Mumbai Indians,DJ Bravo
+Punjab Kings,DJ Hussey,Mumbai Indians,MA Khote
+Delhi Capitals,VR Aaron,Mumbai Indians,A Nehra
+Delhi Capitals,AB Agarkar,Rajasthan Royals,GC Smith
+Pune Warriors,NL McCullum,Rajasthan Royals,Pankaj Singh
+Pune Warriors,JE Taylor,Punjab Kings,RR Sarwan
+Chennai Super Kings,KMDN Kulasekara,Punjab Kings,S Sreesanth
+Pune Warriors,MR Marsh,Punjab Kings,VRV Singh
+Pune Warriors,Kamran Khan,Royal Challengers Bangalore,R Vinay Kumar
+Kochi Tuskers Kerala,B Akhil,Kolkata Knight Riders,AB Agarkar
+Mumbai Indians,TL Suman,Kolkata Knight Riders,M Kartik
+Mumbai Indians,A Symonds,Kolkata Knight Riders,I Sharma
+Kochi Tuskers Kerala,P Parameswaran,Mumbai Indians,AM Rahane
+Deccan Chargers,I Malhotra,Delhi Capitals,Shoaib Malik
+Deccan Chargers,B Chipli,Delhi Capitals,MK Tiwary
+Pune Warriors,B Kumar,Delhi Capitals,KD Karthik
+Royal Challengers Bangalore,CK Langeveldt,Delhi Capitals,R Bhatia
+Royal Challengers Bangalore,AA Kazi,Delhi Capitals,MF Maharoof
+Rajasthan Royals,LRPL Taylor,Delhi Capitals,VY Mahesh
+Deccan Chargers,Anand Rajan,Punjab Kings,TM Srivastava
+Delhi Capitals,S Sriram,Royal Challengers Bangalore,B Chipli
+Kochi Tuskers Kerala,P Prasanth,Kolkata Knight Riders,DB Das
+Kochi Tuskers Kerala,Y Gnaneswara Rao,Mumbai Indians,MK Pandey
+Rajasthan Royals,AA Chavan,Deccan Chargers,HH Gibbs
+Pune Warriors,S Rana,Deccan Chargers,DNT Zoysa
+Pune Warriors,JP Faulkner,Deccan Chargers,D Kalyankrishna
+Pune Warriors,SS Mundhe,Rajasthan Royals,SA Asnodkar
+Mumbai Indians,RW Price,Rajasthan Royals,Sohail Tanvir
+Mumbai Indians,PP Ojha,Kolkata Knight Riders,Salman Butt
+Kolkata Knight Riders,M de Lange,Kolkata Knight Riders,BJ Hodge
+Pune Warriors,AB Dinda,Kolkata Knight Riders,Umar Gul
+Pune Warriors,MN Samuels,Kolkata Knight Riders,AB Dinda
+Punjab Kings,JP Faulkner,Chennai Super Kings,SP Fleming
+Punjab Kings,Harmeet Singh,Chennai Super Kings,S Vidyut
+Rajasthan Royals,KK Cooper,Chennai Super Kings,JA Morkel
+Rajasthan Royals,BJ Hodge,Delhi Capitals,AB de Villiers
+Delhi Capitals,DAJ Bracewell,Deccan Chargers,LPC Silva
+Royal Challengers Bangalore,AB McDonald,Deccan Chargers,DB Ravi Teja
+Royal Challengers Bangalore,M Muralitharan,Royal Challengers Bangalore,Misbah-ul-Haq
+Deccan Chargers,Ankit Sharma,Mumbai Indians,YV Takawale
+Deccan Chargers,DJ Harris,Mumbai Indians,RR Raje
+Deccan Chargers,TP Sudhindra,Delhi Capitals,PJ Sangwan
+Chennai Super Kings,F du Plessis,Delhi Capitals,Mohammad Asif
+Punjab Kings,AD Mascarenhas,Delhi Capitals,GD McGrath
+Pune Warriors,A Nehra,Chennai Super Kings,Joginder Sharma
+Deccan Chargers,CL White,Chennai Super Kings,MS Gony
+Delhi Capitals,KP Pietersen,Chennai Super Kings,M Muralitharan
+Rajasthan Royals,GB Hogg,Chennai Super Kings,M Ntini
+Royal Challengers Bangalore,RR Bhatkal,Royal Challengers Bangalore,DT Patil
+Punjab Kings,P Awana,Royal Challengers Bangalore,A Kumble
+Pune Warriors,AD Mathews,Chennai Super Kings,S Anirudha
+Deccan Chargers,V Pratap Singh,Rajasthan Royals,MM Patel
+Chennai Super Kings,VY Mahesh,Chennai Super Kings,CK Kapugedera
+Mumbai Indians,RP Singh,Kolkata Knight Riders,A Chopra
+Mumbai Indians,CJ McKay,Kolkata Knight Riders,T Taibu
+Delhi Capitals,AD Russell,Royal Challengers Bangalore,J Arunkumar
+Deccan Chargers,A Ashish Reddy,Deccan Chargers,PP Ojha
+Punjab Kings,Azhar Mahmood,Royal Challengers Bangalore,SP Goswami
+Pune Warriors,SC Ganguly,Mumbai Indians,SR Tendulkar
+Mumbai Indians,NLTC Perera,Punjab Kings,U Kaul
+Rajasthan Royals,A Chandila,Delhi Capitals,TM Dilshan
+Delhi Capitals,P Negi,Rajasthan Royals,AD Mascarenhas
+Pune Warriors,LJ Wright,Rajasthan Royals,NK Patel
+Mumbai Indians,RJ Peterson,Punjab Kings,LA Pomersbach
+Deccan Chargers,J Theron,Kolkata Knight Riders,Iqbal Abdulla
+Mumbai Indians,R Shukla,Rajasthan Royals,Younis Khan
+Pune Warriors,MJ Clarke,Deccan Chargers,PM Sarvesh Kumar
+Deccan Chargers,AA Jhunjhunwala,Deccan Chargers,DP Vijaykumar
+Chennai Super Kings,BW Hilfenhaus,Kolkata Knight Riders,Shoaib Akhtar
+Royal Challengers Bangalore,P Parameswaran,Royal Challengers Bangalore,Abdur Razzak
+Kolkata Knight Riders,PJ Sangwan,Deccan Chargers,H Das
+Pune Warriors,SPD Smith,Mumbai Indians,DR Smith
+Pune Warriors,K Upadhyay,Mumbai Indians,SD Chitnis
+Pune Warriors,AG Murtaza,Mumbai Indians,CRD Fernando
+Delhi Capitals,Sunny Gupta,Mumbai Indians,VS Yeligati
+Delhi Capitals,J Botha,Chennai Super Kings,L Balaji
+Mumbai Indians,JDP Oram,Chennai Super Kings,A Mukund
+Royal Challengers Bangalore,JD Unadkat,Punjab Kings,RR Powar
+Royal Challengers Bangalore,M Kartik,Mumbai Indians,S Dhawan
+Sunrisers Hyderabad,DW Steyn,Mumbai Indians,Z Khan
+Sunrisers Hyderabad,I Sharma,Chennai Super Kings,A Flintoff
+Sunrisers Hyderabad,NLTC Perera,Chennai Super Kings,T Thushara
+Sunrisers Hyderabad,A Mishra,Royal Challengers Bangalore,JD Ryder
+Sunrisers Hyderabad,CL White,Royal Challengers Bangalore,KP Pietersen
+Sunrisers Hyderabad,A Ashish Reddy,Royal Challengers Bangalore,RV Uthappa
+Rajasthan Royals,S Badree,Rajasthan Royals,T Henderson
+Rajasthan Royals,S Sreesanth,Rajasthan Royals,Kamran Khan
+Rajasthan Royals,R Shukla,Punjab Kings,RS Bopara
+Chennai Super Kings,DP Nannes,Kolkata Knight Riders,CH Gayle
+Chennai Super Kings,AS Rajpoot,Kolkata Knight Riders,MC Henriques
+Chennai Super Kings,B Laughlin,Royal Challengers Bangalore,R Bishnoi
+Sunrisers Hyderabad,GH Vihari,Punjab Kings,T Kohli
+Sunrisers Hyderabad,Ankit Sharma,Deccan Chargers,FH Edwards
+Royal Challengers Bangalore,MC Henriques,Rajasthan Royals,PC Valthaty
+Kolkata Knight Riders,Mohammed Shami,Rajasthan Royals,RJ Quiney
+Delhi Capitals,BMAJ Mendis,Rajasthan Royals,AS Raut
+Chennai Super Kings,CH Morris,Kolkata Knight Riders,SB Bangar
+Punjab Kings,R Sathish,Kolkata Knight Riders,Yashpal Singh
+Royal Challengers Bangalore,RP Singh,Royal Challengers Bangalore,Pankaj Singh
+Kolkata Knight Riders,R McLaren,Deccan Chargers,DR Smith
+Rajasthan Royals,Harmeet Singh,Delhi Capitals,M Manhas
+Rajasthan Royals,JP Faulkner,Deccan Chargers,AA Bilakhia
+Sunrisers Hyderabad,Anand Rajan,Kolkata Knight Riders,AN Ghosh
+Delhi Capitals,S Kaul,Kolkata Knight Riders,BAW Mendis
+Pune Warriors,AJ Finch,Delhi Capitals,DL Vettori
+Mumbai Indians,R Dhawan,Kolkata Knight Riders,MN van Wyk
+Royal Challengers Bangalore,R Rampaul,Royal Challengers Bangalore,RE van der Merwe
+Sunrisers Hyderabad,KV Sharma,Royal Challengers Bangalore,MK Pandey
+Kolkata Knight Riders,SMSM Senanayake,Deccan Chargers,TL Suman
+Pune Warriors,AM Nayar,Deccan Chargers,Shoaib Ahmed
+Punjab Kings,MS Gony,Mumbai Indians,GR Napier
+Pune Warriors,BAW Mendis,Royal Challengers Bangalore,KP Appanna
+Chennai Super Kings,JO Holder,Rajasthan Royals,LA Carseldine
+Pune Warriors,IC Pandey,Rajasthan Royals,NV Ojha
+Mumbai Indians,YS Chahal,Rajasthan Royals,SM Harwood
+Sunrisers Hyderabad,DJG Sammy,Chennai Super Kings,SB Jakati
+Pune Warriors,KW Richardson,Deccan Chargers,RJ Harris
+Pune Warriors,TL Suman,Royal Challengers Bangalore,D du Preez
+Kolkata Knight Riders,S Narwal,Rajasthan Royals,M Morkel
+Mumbai Indians,P Suyal,Kolkata Knight Riders,AD Mathews
+Rajasthan Royals,PV Tambe,Rajasthan Royals,SD Chitnis
+Delhi Capitals,BJ Rohrer,Rajasthan Royals,J Botha
+Pune Warriors,Parvez Rasool,Mumbai Indians,C Nanda
+Mumbai Indians,GJ Maxwell,Delhi Capitals,A Nehra
+Rajasthan Royals,VS Malik,Kolkata Knight Riders,Mashrafe Mortaza
+Pune Warriors,RV Gomez,Rajasthan Royals,A Singh
+Punjab Kings,MG Neser,Chennai Super Kings,GJ Bailey
+Punjab Kings,AC Gilchrist,Delhi Capitals,AB McDonald
+Mumbai Indians,CJ Anderson,Delhi Capitals,Y Nagar
+Kolkata Knight Riders,M Morkel,Kolkata Knight Riders,SS Shaikh
+Royal Challengers Bangalore,MA Starc,Mumbai Indians,Mohammad Ashraful
+Royal Challengers Bangalore,JA Morkel,Kolkata Knight Riders,MK Tiwary
+Royal Challengers Bangalore,VR Aaron,Kolkata Knight Riders,CA Pujara
+Royal Challengers Bangalore,AB Dinda,Kolkata Knight Riders,OA Shah
+Royal Challengers Bangalore,Yuvraj Singh,Deccan Chargers,Anirudh Singh
+Delhi Capitals,JP Duminy,Deccan Chargers,Jaskaran Singh
+Delhi Capitals,WD Parnell,Mumbai Indians,AP Tare
+Delhi Capitals,R Sharma,Mumbai Indians,R Sathish
+Delhi Capitals,JDS Neesham,Mumbai Indians,R McLaren
+Punjab Kings,MG Johnson,Rajasthan Royals,AA Jhunjhunwala
+Punjab Kings,L Balaji,Rajasthan Royals,P Dogra
+Chennai Super Kings,A Nehra,Rajasthan Royals,A Uniyal
+Chennai Super Kings,P Negi,Punjab Kings,MS Bisla
+Chennai Super Kings,DR Smith,Punjab Kings,M Kaif
+Rajasthan Royals,KW Richardson,Punjab Kings,YA Abdulla
+Rajasthan Royals,R Bhatia,Royal Challengers Bangalore,EJG Morgan
+Delhi Capitals,NM Coulter-Nile,Chennai Super Kings,JM Kemp
+Delhi Capitals,JD Unadkat,Chennai Super Kings,S Tyagi
+Punjab Kings,M Kartik,Kolkata Knight Riders,RS Gavaskar
+Delhi Capitals,M Vijay,Kolkata Knight Riders,SE Bond
+Chennai Super Kings,IC Pandey,Delhi Capitals,S Ladda
+Sunrisers Hyderabad,IK Pathan,Delhi Capitals,DP Nannes
+Rajasthan Royals,TG Southee,Rajasthan Royals,MJ Lumb
+Delhi Capitals,LR Shukla,Rajasthan Royals,DR Martyn
+Sunrisers Hyderabad,Y Venugopal Rao,Rajasthan Royals,S Narwal
+Rajasthan Royals,Iqbal Abdulla,Punjab Kings,AB Barath
+Kolkata Knight Riders,SA Yadav,Punjab Kings,Bipul Sharma
+Punjab Kings,Shivam Sharma,Rajasthan Royals,FY Fazal
+Delhi Capitals,Imran Tahir,Rajasthan Royals,AC Voges
+Delhi Capitals,R Shukla,Deccan Chargers,MD Mishra
+Chennai Super Kings,S Badree,Delhi Capitals,MC Henriques
+Mumbai Indians,P Kumar,Delhi Capitals,UT Yadav
+Chennai Super Kings,V Shankar,Punjab Kings,J Theron
+Royal Challengers Bangalore,AN Ahmed,Punjab Kings,SJ Srivastava
+Mumbai Indians,LMP Simmons,Deccan Chargers,R Sharma
+Rajasthan Royals,BCJ Cutting,Delhi Capitals,KM Jadhav
+Royal Challengers Bangalore,S Rana,Rajasthan Royals,SW Tait
+Chennai Super Kings,DJ Hussey,Chennai Super Kings,KB Arun Karthik
+Mumbai Indians,K Santokie,Deccan Chargers,KAJ Roach
+Punjab Kings,BE Hendricks,Delhi Capitals,PD Collingwood
+Sunrisers Hyderabad,Parvez Rasool,Kolkata Knight Riders,CK Langeveldt
+Chennai Super Kings,JW Hastings,Punjab Kings,VS Malik
+Mumbai Indians,M de Lange,Royal Challengers Bangalore,A Mithun
+Punjab Kings,Karanveer Singh,Rajasthan Royals,AP Dole
+Royal Challengers Bangalore,SB Jakati,Mumbai Indians,AN Ahmed
+Delhi Capitals,JA Morkel,Punjab Kings,RS Sodhi
+Delhi Capitals,DJ Muthuswami,Chennai Super Kings,DE Bollinger
+Sunrisers Hyderabad,TA Boult,Royal Challengers Bangalore,S Sriram
+Sunrisers Hyderabad,RS Bopara,Deccan Chargers,B Sumanth
+Royal Challengers Bangalore,SA Abbott,Mumbai Indians,C Madan
+Royal Challengers Bangalore,DJG Sammy,Rajasthan Royals,AG Paunikar
+Rajasthan Royals,DJ Hooda,Deccan Chargers,MR Marsh
+Delhi Capitals,Yuvraj Singh,Rajasthan Royals,AJ Finch
+Mumbai Indians,J Suchith,Mumbai Indians,STR Binny
+Sunrisers Hyderabad,P Kumar,Deccan Chargers,Harmeet Singh
+Kolkata Knight Riders,GB Hogg,Chennai Super Kings,SB Styris
+Chennai Super Kings,RG More,Kolkata Knight Riders,MS Bisla
+Punjab Kings,NLTC Perera,Kolkata Knight Riders,JH Kallis
+Royal Challengers Bangalore,D Wiese,Kolkata Knight Riders,R Bhatia
+Kolkata Knight Riders,J Botha,Deccan Chargers,S Dhawan
+Punjab Kings,M Vijay,Deccan Chargers,IR Jaggi
+Punjab Kings,SN Thakur,Deccan Chargers,KC Sangakkara
+Rajasthan Royals,J Theron,Deccan Chargers,B Chipli
+Delhi Capitals,GS Sandhu,Deccan Chargers,JP Duminy
+Punjab Kings,Gurkeerat Singh,Deccan Chargers,DT Christian
+Kolkata Knight Riders,Azhar Mahmood,Deccan Chargers,DW Steyn
+Rajasthan Royals,BB Sran,Deccan Chargers,A Mishra
+Rising Pune Supergiant,RP Singh,Deccan Chargers,I Sharma
+Rising Pune Supergiant,I Sharma,Rajasthan Royals,R Dravid
+Rising Pune Supergiant,MR Marsh,Rajasthan Royals,LRPL Taylor
+Rising Pune Supergiant,M Ashwin,Kochi Tuskers Kerala,BB McCullum
+Rising Pune Supergiant,R Ashwin,Kochi Tuskers Kerala,VVS Laxman
+Kolkata Knight Riders,JW Hastings,Kochi Tuskers Kerala,DPMD Jayawardene
+Kolkata Knight Riders,C Munro,Kochi Tuskers Kerala,BJ Hodge
+Gujarat Lions,S Ladda,Kochi Tuskers Kerala,RA Jadeja
+Gujarat Lions,DJ Bravo,Kochi Tuskers Kerala,RV Gomez
+Punjab Kings,P Sahu,Kochi Tuskers Kerala,PA Patel
+Royal Challengers Bangalore,Parvez Rasool,Royal Challengers Bangalore,TM Dilshan
+Gujarat Lions,PV Tambe,Royal Challengers Bangalore,SS Tiwary
+Punjab Kings,KJ Abbott,Royal Challengers Bangalore,AUK Pathan
+Rising Pune Supergiant,IK Pathan,Delhi Capitals,UBT Chand
+Rising Pune Supergiant,NLTC Perera,Delhi Capitals,AJ Finch
+Gujarat Lions,DW Steyn,Delhi Capitals,Y Venugopal Rao
+Royal Challengers Bangalore,T Shamsi,Delhi Capitals,IK Pathan
+Kolkata Knight Riders,R Sathish,Delhi Capitals,RE van der Merwe
+Rising Pune Supergiant,JA Morkel,Delhi Capitals,M Morkel
+Kolkata Knight Riders,JO Holder,Delhi Capitals,AB Dinda
+Rising Pune Supergiant,SM Boland,Mumbai Indians,DJ Jacobs
+Royal Challengers Bangalore,CJ Jordan,Punjab Kings,AC Gilchrist
+Royal Challengers Bangalore,Sachin Baby,Punjab Kings,PC Valthaty
+Mumbai Indians,N Rana,Punjab Kings,KD Karthik
+,,Punjab Kings,AM Nayar
+,,Punjab Kings,Sunny Singh
+,,Punjab Kings,R McLaren
+,,Punjab Kings,P Kumar
+,,Punjab Kings,NJ Rimmington
+,,Pune Warriors,GC Smith
+,,Pune Warriors,M Manhas
+,,Pune Warriors,JD Ryder
+,,Pune Warriors,RV Uthappa
+,,Pune Warriors,Yuvraj Singh
+,,Rajasthan Royals,AL Menaria
+,,Kochi Tuskers Kerala,R Vinay Kumar
+,,Kochi Tuskers Kerala,S Sreesanth
+,,Kochi Tuskers Kerala,RP Singh
+,,Pune Warriors,MD Mishra
+,,Pune Warriors,WD Parnell
+,,Pune Warriors,R Sharma
+,,Deccan Chargers,S Sohal
+,,Royal Challengers Bangalore,CA Pujara
+,,Royal Challengers Bangalore,JJ van der Wath
+,,Royal Challengers Bangalore,R Ninan
+,,Royal Challengers Bangalore,DL Vettori
+,,Deccan Chargers,MS Gony
+,,Delhi Capitals,MS Wade
+,,Delhi Capitals,JR Hopes
+,,Deccan Chargers,CL White
+,,Pune Warriors,TD Paine
+,,Pune Warriors,M Kartik
+,,Pune Warriors,SB Wagh
+,,Pune Warriors,AC Thomas
+,,Mumbai Indians,JEC Franklin
+,,Mumbai Indians,A Symonds
+,,Kochi Tuskers Kerala,KM Jadhav
+,,Kochi Tuskers Kerala,RR Powar
+,,Kolkata Knight Riders,B Lee
+,,Kolkata Knight Riders,L Balaji
+,,Rajasthan Royals,DH Yagnik
+,,Chennai Super Kings,S Randiv
+,,Kolkata Knight Riders,BJ Haddin
+,,Punjab Kings,DJ Hussey
+,,Punjab Kings,RJ Harris
+,,Kochi Tuskers Kerala,NLTC Perera
+,,Kochi Tuskers Kerala,M Muralitharan
+,,Pune Warriors,MK Pandey
+,,Pune Warriors,NL McCullum
+,,Pune Warriors,JE Taylor
+,,Royal Challengers Bangalore,J Syed Mohammad
+,,Pune Warriors,MR Marsh
+,,Kolkata Knight Riders,SP Goswami
+,,Kolkata Knight Riders,RN ten Doeschate
+,,Delhi Capitals,TR Birt
+,,Mumbai Indians,AG Murtaza
+,,Royal Challengers Bangalore,M Kaif
+,,Pune Warriors,Harpreet Singh
+,,Kochi Tuskers Kerala,M Klinger
+,,Kochi Tuskers Kerala,B Akhil
+,,Mumbai Indians,AC Blizzard
+,,Mumbai Indians,TL Suman
+,,Pune Warriors,AA Jhunjhunwala
+,,Kolkata Knight Riders,MV Boucher
+,,Deccan Chargers,I Malhotra
+,,Punjab Kings,L Ablish
+,,Delhi Capitals,AB Agarkar
+,,Kochi Tuskers Kerala,P Parameswaran
+,,Punjab Kings,SD Chitnis
+,,Pune Warriors,CJ Ferguson
+,,Pune Warriors,SC Ganguly
+,,Mumbai Indians,MM Patel
+,,Kochi Tuskers Kerala,OA Shah
+,,Royal Challengers Bangalore,LA Pomersbach
+,,Royal Challengers Bangalore,KB Arun Karthik
+,,Deccan Chargers,MJ Lumb
+,,Delhi Capitals,S Sriram
+,,Delhi Capitals,VR Aaron
+,,Rajasthan Royals,PR Shah
+,,Rajasthan Royals,JDP Oram
+,,Rajasthan Royals,AA Chavan
+,,Rajasthan Royals,ND Doshi
+,,Pune Warriors,B Kumar
+,,Royal Challengers Bangalore,CK Langeveldt
+,,Chennai Super Kings,WP Saha
+,,Kochi Tuskers Kerala,Y Gnaneswara Rao
+,,Pune Warriors,S Rana
+,,Punjab Kings,BA Bhatt
+,,Mumbai Indians,RE Levi
+,,Pune Warriors,SPD Smith
+,,Pune Warriors,MN Samuels
+,,Mumbai Indians,KD Karthik
+,,Mumbai Indians,PP Ojha
+,,Rajasthan Royals,BJ Hodge
+,,Rajasthan Royals,OA Shah
+,,Rajasthan Royals,KK Cooper
+,,Punjab Kings,JP Faulkner
+,,Punjab Kings,Harmeet Singh
+,,Royal Challengers Bangalore,AB McDonald
+,,Delhi Capitals,DAJ Bracewell
+,,Deccan Chargers,DJ Harris
+,,Deccan Chargers,PA Patel
+,,Deccan Chargers,Ankit Sharma
+,,Rajasthan Royals,SP Goswami
+,,Punjab Kings,AD Mascarenhas
+,,Delhi Capitals,KP Pietersen
+,,Delhi Capitals,DPMD Jayawardene
+,,Rajasthan Royals,GB Hogg
+,,Royal Challengers Bangalore,RR Bhatkal
+,,Pune Warriors,AD Mathews
+,,Pune Warriors,A Nehra
+,,Pune Warriors,AB Dinda
+,,Deccan Chargers,AA Jhunjhunwala
+,,Delhi Capitals,LRPL Taylor
+,,Punjab Kings,P Dogra
+,,Royal Challengers Bangalore,M Muralitharan
+,,Mumbai Indians,CJ McKay
+,,Mumbai Indians,RP Singh
+,,Punjab Kings,N Saini
+,,Punjab Kings,Azhar Mahmood
+,,Delhi Capitals,P Negi
+,,Mumbai Indians,NLTC Perera
+,,Mumbai Indians,RJ Peterson
+,,Chennai Super Kings,KMDN Kulasekara
+,,Deccan Chargers,A Ashish Reddy
+,,Deccan Chargers,V Pratap Singh
+,,Deccan Chargers,BB Samantray
+,,Pune Warriors,MJ Clarke
+,,Punjab Kings,Gurkeerat Singh
+,,Pune Warriors,AP Majumdar
+,,Deccan Chargers,PA Reddy
+,,Deccan Chargers,J Theron
+,,Pune Warriors,K Upadhyay
+,,Mumbai Indians,HH Gibbs
+,,Punjab Kings,P Awana
+,,Delhi Capitals,AD Russell
+,,Rajasthan Royals,A Chandila
+,,Deccan Chargers,CA Lynn
+,,Pune Warriors,AG Murtaza
+,,Royal Challengers Bangalore,P Parameswaran
+,,Delhi Capitals,Sunny Gupta
+,,Delhi Capitals,MC Juneja
+,,Delhi Capitals,J Botha
+,,Royal Challengers Bangalore,KK Nair
+,,Mumbai Indians,RT Ponting
+,,Sunrisers Hyderabad,PA Reddy
+,,Sunrisers Hyderabad,PA Patel
+,,Sunrisers Hyderabad,KC Sangakkara
+,,Sunrisers Hyderabad,CL White
+,,Sunrisers Hyderabad,NLTC Perera
+,,Sunrisers Hyderabad,GH Vihari
+,,Sunrisers Hyderabad,A Ashish Reddy
+,,Sunrisers Hyderabad,DB Ravi Teja
+,,Pune Warriors,LRPL Taylor
+,,Pune Warriors,AM Nayar
+,,Rajasthan Royals,MDKJ Perera
+,,Rajasthan Royals,R Shukla
+,,Chennai Super Kings,B Laughlin
+,,Chennai Super Kings,AS Rajpoot
+,,Pune Warriors,TL Suman
+,,Royal Challengers Bangalore,MC Henriques
+,,Royal Challengers Bangalore,M Kartik
+,,Royal Challengers Bangalore,JD Unadkat
+,,Sunrisers Hyderabad,DW Steyn
+,,Rajasthan Royals,S Sreesanth
+,,Kolkata Knight Riders,Mohammed Shami
+,,Delhi Capitals,BMAJ Mendis
+,,Punjab Kings,R Sathish
+,,Kolkata Knight Riders,R McLaren
+,,Kolkata Knight Riders,PJ Sangwan
+,,Rajasthan Royals,JP Faulkner
+,,Pune Warriors,AJ Finch
+,,Sunrisers Hyderabad,A Mishra
+,,Royal Challengers Bangalore,R Rampaul
+,,Chennai Super Kings,CH Morris
+,,Sunrisers Hyderabad,KV Sharma
+,,Punjab Kings,MS Gony
+,,Kolkata Knight Riders,SMSM Senanayake
+,,Delhi Capitals,BJ Rohrer
+,,Royal Challengers Bangalore,KL Rahul
+,,Sunrisers Hyderabad,Q de Kock
+,,Sunrisers Hyderabad,BB Samantray
+,,Mumbai Indians,R Dhawan
+,,Pune Warriors,LJ Wright
+,,Pune Warriors,IC Pandey
+,,Delhi Capitals,CM Gautam
+,,Sunrisers Hyderabad,X Thalaivan Sargunam
+,,Sunrisers Hyderabad,DJG Sammy
+,,Royal Challengers Bangalore,A Mukund
+,,Pune Warriors,KW Richardson
+,,Kolkata Knight Riders,S Narwal
+,,Pune Warriors,BAW Mendis
+,,Pune Warriors,UA Birla
+,,Pune Warriors,M Rawat
+,,Pune Warriors,Parvez Rasool
+,,Mumbai Indians,GJ Maxwell
+,,Delhi Capitals,S Kaul
+,,Rajasthan Royals,Sachin Baby
+,,Rajasthan Royals,PV Tambe
+,,Pune Warriors,RV Gomez
+,,Delhi Capitals,B Chipli
+,,Kolkata Knight Riders,P Dogra
+,,Mumbai Indians,MEK Hussey
+,,Mumbai Indians,CJ Anderson
+,,Mumbai Indians,CM Gautam
+,,Delhi Capitals,MA Agarwal
+,,Delhi Capitals,M Vijay
+,,Delhi Capitals,JP Duminy
+,,Royal Challengers Bangalore,NJ Maddinson
+,,Royal Challengers Bangalore,Yuvraj Singh
+,,Chennai Super Kings,DR Smith
+,,Chennai Super Kings,BB McCullum
+,,Punjab Kings,CA Pujara
+,,Punjab Kings,V Sehwag
+,,Punjab Kings,GJ Bailey
+,,Sunrisers Hyderabad,AJ Finch
+,,Sunrisers Hyderabad,KL Rahul
+,,Sunrisers Hyderabad,Y Venugopal Rao
+,,Rajasthan Royals,AM Nayar
+,,Rajasthan Royals,R Bhatia
+,,Delhi Capitals,JDS Neesham
+,,Chennai Super Kings,M Manhas
+,,Delhi Capitals,JD Unadkat
+,,Punjab Kings,MG Johnson
+,,Sunrisers Hyderabad,IK Pathan
+,,Rajasthan Royals,TG Southee
+,,Royal Challengers Bangalore,YV Takawale
+,,Royal Challengers Bangalore,JA Morkel
+,,Delhi Capitals,Q de Kock
+,,Royal Challengers Bangalore,S Rana
+,,Royal Challengers Bangalore,MA Starc
+,,Royal Challengers Bangalore,AB Dinda
+,,Punjab Kings,L Balaji
+,,Kolkata Knight Riders,M Morkel
+,,Royal Challengers Bangalore,VR Aaron
+,,Mumbai Indians,BR Dunk
+,,Royal Challengers Bangalore,RR Rossouw
+,,Delhi Capitals,LR Shukla
+,,Rajasthan Royals,KW Richardson
+,,Punjab Kings,Shivam Sharma
+,,Delhi Capitals,R Shukla
+,,Royal Challengers Bangalore,VH Zol
+,,Rajasthan Royals,Ankit Sharma
+,,Rajasthan Royals,BCJ Cutting
+,,Delhi Capitals,Imran Tahir
+,,Chennai Super Kings,DJ Hussey
+,,Royal Challengers Bangalore,AN Ahmed
+,,Rajasthan Royals,UBT Chand
+,,Delhi Capitals,WD Parnell
+,,Punjab Kings,BE Hendricks
+,,Mumbai Indians,S Gopal
+,,Mumbai Indians,M de Lange
+,,Rajasthan Royals,VS Malik
+,,Sunrisers Hyderabad,S Anirudha
+,,Punjab Kings,Karanveer Singh
+,,Mumbai Indians,P Kumar
+,,Mumbai Indians,AJ Finch
+,,Delhi Capitals,JA Morkel
+,,Delhi Capitals,Yuvraj Singh
+,,Delhi Capitals,NM Coulter-Nile
+,,Rajasthan Royals,DJ Hooda
+,,Punjab Kings,M Vijay
+,,Sunrisers Hyderabad,RS Bopara
+,,Sunrisers Hyderabad,Parvez Rasool
+,,Royal Challengers Bangalore,DJG Sammy
+,,Royal Challengers Bangalore,SA Abbott
+,,Mumbai Indians,J Suchith
+,,Mumbai Indians,UBT Chand
+,,Chennai Super Kings,P Negi
+,,Chennai Super Kings,A Nehra
+,,Chennai Super Kings,RG More
+,,Sunrisers Hyderabad,EJG Morgan
+,,Mumbai Indians,R Vinay Kumar
+,,Sunrisers Hyderabad,P Kumar
+,,Punjab Kings,NLTC Perera
+,,Royal Challengers Bangalore,MS Bisla
+,,Royal Challengers Bangalore,D Wiese
+,,Delhi Capitals,DJ Muthuswami
+,,Kolkata Knight Riders,J Botha
+,,Delhi Capitals,SS Tiwary
+,,Kolkata Knight Riders,GB Hogg
+,,Punjab Kings,SN Thakur
+,,Rajasthan Royals,J Theron
+,,Kolkata Knight Riders,Azhar Mahmood
+,,Rising Pune Supergiant,KP Pietersen
+,,Gujarat Lions,DJ Bravo
+,,Kolkata Knight Riders,C Munro
+,,Rising Pune Supergiant,MR Marsh
+,,Punjab Kings,P Sahu
+,,Rising Pune Supergiant,NLTC Perera
+,,Rising Pune Supergiant,IK Pathan
+,,Rising Pune Supergiant,R Ashwin
+,,Mumbai Indians,MJ Guptill
+,,Punjab Kings,KJ Abbott
+,,Royal Challengers Bangalore,KW Richardson
+,,Gujarat Lions,DW Steyn
+,,Rising Pune Supergiant,M Ashwin
+,,Punjab Kings,NS Naik
+,,Sunrisers Hyderabad,AP Tare
+,,Rising Pune Supergiant,JA Morkel
+,,Kolkata Knight Riders,R Sathish
+,,Rising Pune Supergiant,SS Tiwary
+,,Kolkata Knight Riders,JO Holder
+,,Royal Challengers Bangalore,Parvez Rasool
+,,Rising Pune Supergiant,PSP Handscomb
+,,Delhi Capitals,J Yadav
+,,Rising Pune Supergiant,UT Khawaja
+,,Rising Pune Supergiant,GJ Bailey
+,,Punjab Kings,F Behardien
+,,Sunrisers Hyderabad,BB Sran
+,,Sunrisers Hyderabad,A Nehra
+,,Gujarat Lions,PV Tambe
+,,Gujarat Lions,S Kaushik
+,,Gujarat Lions,ER Dwivedi
+,,Gujarat Lions,SB Jakati
+,,Royal Challengers Bangalore,CJ Jordan

@@ -1,309 +1,345 @@
-    {% extends "index.html" %}
-    {% block title %}Fantasy Cricket Team{% endblock %}
-    {% block heading %}CricBow - Fantasy Cricket Team{% endblock %}
+{% extends "layout.html" %}
+{% from "macros/fantasy.html" import duel_result, team_result, form_list with context %}
 
-    {% block content %}
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+{% block body_class %}page-fantasy{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='fantasy.css', v=asset_v) }}">
+{% endblock %}
 
-    <script src="static/fantasy.js"></script>
-    <script src="static/fantasy1.js"></script>
-    <script src="static/fantasy2.js"></script>
-    <script src="static/fantasy3.js"></script>
-    <script src="static/fantasy4.js"></script>
-    
+{% set swap_args = {'a': b.code, 'b': a.code} %}
+{% if not venue_auto %}{% set _ = swap_args.update({'v': venue_key}) %}{% endif %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='fantasy.css') }}">
+{% macro fixture_hidden() -%}
+<input type="hidden" name="a" value="{{ a.code }}">
+<input type="hidden" name="b" value="{{ b.code }}">
+{% if not venue_auto %}<input type="hidden" name="v" value="{{ venue_key }}">{% endif %}
+{%- endmacro %}
 
+{% macro side(team, form, mod) -%}
+<div class="fx-side fx-side--{{ mod }}">
+  <img class="fx-crest" src="{{ url_for('static', filename='team_logo/' ~ team.name ~ '.jpeg') }}" alt="" width="80" height="80">
+  <div class="fx-side__copy">
+    <p class="fx-side__code">{{ team.short }}</p>
+    <p class="fx-side__name"><a href="{{ team_url(team.name) }}">{{ team.name }}</a></p>
+    <ol class="fx-form" aria-label="{{ team.short }} last five results, newest first">
+      {% for g in form %}
+      <li class="fx-pill is-{{ g.res|lower }}" title="{{ g.res }} vs {{ g.opp }} · {{ g.date }}{% if g.by %} · by {{ g.by }}{% endif %}">{{ g.res }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+{%- endmacro %}
 
-    <h1 style="text-align: center; color: green; font-size: 2em; margin-bottom: 0em; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Fantasy Capsule</h1>
-    <h5 style="text-align: center; color: #666; font-weight: 300; font-size: 0.8em; margin-top: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Get your fantasy predictions right...</h5>
+{% macro chip_row(label, field, chosen, other) -%}
+<fieldset class="fx-pick__row">
+  <legend>{{ label }}</legend>
+  <div class="fx-chips">
+    {% for t in teams %}
+    <label class="fx-chip{% if t.code == other.code %} is-off{% endif %}" style="--c: {{ t.accent }}; --c-ink: {{ t.ink }};" title="{{ t.name }}">
+      <input type="radio" name="{{ field }}" value="{{ t.code }}"{% if t.code == chosen.code %} checked{% endif %}{% if t.code == other.code %} disabled{% endif %}>
+      <img src="{{ url_for('static', filename='team_logo/' ~ t.name ~ '.jpeg') }}" alt="" width="22" height="22" loading="lazy">
+      <span>{{ t.short }}</span>
+    </label>
+    {% endfor %}
+  </div>
+</fieldset>
+{%- endmacro %}
 
+{% block content %}
+<div
+  class="fx"
+  data-fx
+  data-a="{{ a.code }}"
+  data-b="{{ b.code }}"
+  data-a-short="{{ a.short }}"
+  data-b-short="{{ b.short }}"
+  data-venue="{{ venue_key }}"
+  data-venue-auto="{{ 1 if venue_auto else 0 }}"
+  data-fixture-label="{{ a.short }} vs {{ b.short }}{% if venue %} · {{ venue.label }}{% endif %}"
+  style="--ta: {{ a.accent }}; --ta-ink: {{ a.ink }}; --tb: {{ b.accent }}; --tb-ink: {{ b.ink }};"
+>
+  <header class="fantasy-mast">
+    <p class="fantasy-mast__kicker">Fantasy desk</p>
+    <h1 class="fantasy-mast__title">Match desk</h1>
+    <p class="fantasy-mast__lede">Set the fixture once. Rivalry, ground, form and matchups line up behind it, then build your XI.</p>
+  </header>
 
-    <h3>Head to Head (teams)</h3>
-    <div class="top-container">
-      <div class="selected-team">
-        
+  <section class="fx-fixture" aria-label="Fixture">
+    <div class="fx-board">
+      {{ side(a, form_a, 'a') }}
+      <div class="fx-board__mid">
+        <span class="fx-vs">vs</span>
+        {% if venue %}<span class="fx-venue-tag">{{ venue.label }}<small>{{ venue.city }}</small></span>{% endif %}
+        <a class="fx-swap" href="{{ url_for('fantasy', **swap_args) }}">Swap sides</a>
       </div>
-      <div class="team-container1">
+      {{ side(b, form_b, 'b') }}
+    </div>
 
-        <form method="post" action="/fantasy">
-                <button class="team-button {% if team1 == 'Chennai Super Kings' %}team-button-selected{% endif %}" name="team1" value="Chennai Super Kings">CSK</button>
-                <button class="team-button {% if team1 == 'Delhi Capitals' %}team-button-selected{% endif %}" name="team1" value="Delhi Capitals">DC</button>
-                <button class="team-button {% if team1 == 'Punjab Kings' %}team-button-selected{% endif %}" name="team1" value="Punjab Kings">PK</button>
-                <button class="team-button {% if team1 == 'Kolkata Knight Riders' %}team-button-selected{% endif %}" name="team1" value="Kolkata Knight Riders">KKR</button>
-                <button class="team-button {% if team1 == 'Mumbai Indians' %}team-button-selected{% endif %}" name="team1" value="Mumbai Indians">MI</button>
-                <button class="team-button {% if team1 == 'Rajasthan Royals' %}team-button-selected{% endif %}" name="team1" value="Rajasthan Royals">RR</button>
-                <button class="team-button {% if team1 == 'Royal Challengers Bangalore' %}team-button-selected{% endif %}" name="team1" value="Royal Challengers Bangalore">RCB</button>
-                <button class="team-button {% if team1 == 'Sunrisers Hyderabad' %}team-button-selected{% endif %}" name="team1" value="Sunrisers Hyderabad">SRH</button>
-                <button class="team-button {% if team1 == 'Lucknow Super Giants' %}team-button-selected{% endif %}" name="team1" value="Lucknow Super Giants">LSG</button>
-                <button class="team-button {% if team1 == 'Gujarat Titans' %}team-button-selected{% endif %}" name="team1" value="Gujarat Titans">GT</button>
-
-          <!-- Add buttons for more teams as needed -->
-        </form>
+    <form class="fx-pick" method="get" action="{{ url_for('fantasy') }}" data-fx-pick>
+      {{ chip_row('Team A', 'a', a, b) }}
+      {{ chip_row('Team B', 'b', b, a) }}
+      <div class="fx-pick__foot">
+        <label class="fx-field fx-field--inline">
+          <span>Venue</span>
+          <select name="v" data-fx-venue>
+            {% for v in venues %}
+            <option value="{{ v.key }}"{% if v.key == venue_key %} selected{% endif %}>{{ v.label }} · {{ v.city }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <p class="fx-pick__hint">{% if venue_auto %}Defaulted to {{ a.short }}'s home ground.{% else %}Venue locked. Changing Team A keeps it.{% endif %}</p>
+        <noscript><button class="cb-btn cb-btn--primary" type="submit">Load fixture</button></noscript>
       </div>
-      <div class="data-container">
-        {% if team1 %}
-          <div class="team-logo-container team-logo-container-left">
-            <img src="{{ url_for('static', filename='team_logo/' + team1 + '.jpeg') }}" alt="{{ team1 }} Logo">
+    </form>
+  </section>
+
+  <nav class="fx-jump" aria-label="On this page">
+    <a href="#brief">Brief</a>
+    <a href="#rivalry">Rivalry &amp; ground</a>
+    <a href="#form">Squad form</a>
+    <a href="#matchups">Matchups</a>
+  </nav>
+
+  <section class="fx-sec" id="brief" aria-labelledby="brief-title">
+    <header class="fx-sec__head">
+      <span class="fx-sec__no">01</span>
+      <div>
+        <h2 id="brief-title">The brief</h2>
+        <p>What's worth knowing before you pick, read straight off the archive.</p>
+      </div>
+    </header>
+    <div class="fx-brief">
+      {% for c in brief %}
+      <article class="fx-card" data-accent="{{ c.accent }}">
+        <p class="fx-card__kicker">{{ c.kicker }}</p>
+        <p class="fx-card__head">{% if c.player %}<a href="{{ player_url(c.player) }}">{{ c.head }}</a>{% else %}{{ c.head }}{% endif %}</p>
+        <p class="fx-card__sub">{{ c.sub }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="fx-sec" id="rivalry" aria-labelledby="rivalry-title">
+    <header class="fx-sec__head">
+      <span class="fx-sec__no">02</span>
+      <div>
+        <h2 id="rivalry-title">Rivalry &amp; ground</h2>
+        <p>How these two meet, and what the venue rewards.</p>
+      </div>
+    </header>
+
+    <div class="fx-duo">
+      <article class="fx-panel">
+        <header class="fx-panel__head">
+          <h3>Head to head</h3>
+          <span>{{ h2h.total }} meetings</span>
+        </header>
+        {% if h2h.total %}
+        <div class="fx-tally">
+          <div class="fx-tally__side fx-tally__side--a">
+            <span class="fx-tally__n">{{ h2h.wins_a }}</span>
+            <span class="fx-tally__l">{{ a.short }} wins</span>
           </div>
-
-      
-        {% endif %}
-      
-        {{ statistics_html | safe }}
-      
-        {% if team2 %}
-          <div class="team-logo-container team-logo-container-right">
-            <img src="{{ url_for('static', filename='team_logo/' + team2 + '.jpeg') }}" alt="{{ team2 }} Logo">
+          <div class="fx-tally__side fx-tally__side--b">
+            <span class="fx-tally__n">{{ h2h.wins_b }}</span>
+            <span class="fx-tally__l">{{ b.short }} wins</span>
           </div>
+        </div>
+        <div class="fx-split" role="img" aria-label="{{ a.short }} {{ h2h.pct_a }}%, {{ b.short }} {{ h2h.pct_b }}%">
+          <span class="fx-split__a" style="width: {{ h2h.pct_a }}%"></span>
+          {% if h2h.other %}<span class="fx-split__n" style="width: {{ 100 - h2h.pct_a - h2h.pct_b }}%"></span>{% endif %}
+          <span class="fx-split__b" style="width: {{ h2h.pct_b }}%"></span>
+        </div>
+        <p class="fx-note">
+          Average score in this fixture: <b>{{ a.short }} {{ h2h.avg_a or '—' }}</b> · <b>{{ b.short }} {{ h2h.avg_b or '—' }}</b>{% if h2h.other %} · {{ h2h.other }} without a result{% endif %}
+        </p>
+
+        <h4 class="fx-sub">Last {{ h2h.last|length }} meetings</h4>
+        <ol class="fx-meets">
+          {% for g in h2h.last %}
+          <li class="fx-meet">
+            <span class="fx-meet__date">{{ g.date }}</span>
+            <span class="fx-meet__win{% if g.winner == a.code %} is-a{% elif g.winner == b.code %} is-b{% endif %}">{{ g.winner_short }}</span>
+            <span class="fx-meet__by">{% if g.by %}by {{ g.by }}{% endif %}</span>
+            <span class="fx-meet__venue">{{ g.venue }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="fx-empty">These two haven't met in the archive yet.</p>
         {% endif %}
-      </div>
-      
-      <div class="team-container2">
-        <form method="post" action="/fantasy">
-          <button class="team-button {% if team2 == 'Chennai Super Kings' %}team-button-selected{% endif %}" name="team2" value="Chennai Super Kings">CSK</button>
-          <button class="team-button {% if team2 == 'Delhi Capitals' %}team-button-selected{% endif %}" name="team2" value="Delhi Capitals">DC</button>
-          <button class="team-button {% if team2 == 'Punjab Kings' %}team-button-selected{% endif %}" name="team2" value="Punjab Kings">PK</button>
-          <button class="team-button {% if team2 == 'Kolkata Knight Riders' %}team-button-selected{% endif %}" name="team2" value="Kolkata Knight Riders">KKR</button>
-          <button class="team-button {% if team2 == 'Mumbai Indians' %}team-button-selected{% endif %}" name="team2" value="Mumbai Indians">MI</button>
-          <button class="team-button {% if team2 == 'Rajasthan Royals' %}team-button-selected{% endif %}" name="team2" value="Rajasthan Royals">RR</button>
-          <button class="team-button {% if team2 == 'Royal Challengers Bangalore' %}team-button-selected{% endif %}" name="team2" value="Royal Challengers Bangalore">RCB</button>
-          <button class="team-button {% if team2 == 'Sunrisers Hyderabad' %}team-button-selected{% endif %}" name="team2" value="Sunrisers Hyderabad">SRH</button>
-          <button class="team-button {% if team2 == 'Lucknow Super Giants' %}team-button-selected{% endif %}" name="team2" value="Lucknow Super Giants">LSG</button>
-          <button class="team-button {% if team2 == 'Gujarat Titans' %}team-button-selected{% endif %}" name="team2" value="Gujarat Titans">GT</button>
-          <!-- Add buttons for more teams as needed -->
-          <input type="hidden" name="team1" value="{{ team1 }}">
-          {% if team1 and team2 %}
-          
+      </article>
+
+      <article class="fx-panel">
+        <header class="fx-panel__head">
+          <h3>{{ venue.label if venue else 'Venue' }}{% if venue %} <small>{{ venue.city }}</small>{% endif %}</h3>
+          {% if venue %}<span>{{ venue.matches }} matches</span>{% endif %}
+        </header>
+        {% if venue %}
+        <div class="fx-tally">
+          <div class="fx-tally__side">
+            <span class="fx-tally__n">{{ venue.bat_first_pct }}%</span>
+            <span class="fx-tally__l">Bat first wins</span>
+          </div>
+          <div class="fx-tally__side fx-tally__side--b">
+            <span class="fx-tally__n">{{ venue.chase_pct }}%</span>
+            <span class="fx-tally__l">Chasers win</span>
+          </div>
+        </div>
+        <div class="fx-split fx-split--venue" role="img" aria-label="Batting first {{ venue.bat_first_pct }}%, chasing {{ venue.chase_pct }}%">
+          <span class="fx-split__a" style="width: {{ venue.bat_first_pct }}%"></span>
+          <span class="fx-split__b" style="width: {{ venue.chase_pct }}%"></span>
+        </div>
+
+        <dl class="fx-kv">
+          <div><dt>Par, 1st innings</dt><dd>{{ venue.par_recent or '—' }}</dd><span>{{ venue.recent_span }} avg · all-time {{ venue.par_all or '—' }}</span></div>
+          <div><dt>2nd innings avg</dt><dd>{{ venue.second_recent or '—' }}</dd><span>{{ venue.recent_span }}</span></div>
+          <div><dt>Toss winner wins</dt><dd>{{ venue.toss_win_pct }}%</dd><span>All matches</span></div>
+          <div><dt>Choose to field</dt><dd>{{ venue.field_first_pct }}%</dd><span>{{ venue.recent_span }} tosses</span></div>
+          {% if venue.best_chase %}
+          <div><dt>Best chase</dt><dd>{{ venue.best_chase.runs }}</dd><span>{{ venue.best_chase.by }} v {{ venue.best_chase.vs }}, {{ venue.best_chase.season }}</span></div>
           {% endif %}
+          {% if venue.low_defend %}
+          <div><dt>Lowest defended</dt><dd>{{ venue.low_defend.runs }}</dd><span>{{ venue.low_defend.by }} v {{ venue.low_defend.vs }}, {{ venue.low_defend.season }}</span></div>
+          {% endif %}
+        </dl>
+
+        <h4 class="fx-sub">Last {{ venue.last|length }} here <small>first-innings score</small></h4>
+        <ol class="fx-recent">
+          {% for g in venue.last %}
+          <li class="fx-recent__item is-{{ g.how|lower|replace(' ', '-') }}" title="{{ g.date }}">
+            <b>{{ g.score or '—' }}</b><span>{{ g.how }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="fx-empty">No matches on record at this venue.</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  <section class="fx-sec" id="form" aria-labelledby="form-title">
+    <header class="fx-sec__head">
+      <span class="fx-sec__no">03</span>
+      <div>
+        <h2 id="form-title">Squad form</h2>
+        <p>This season's squads, each player's last five innings, newest first. Ranked by <abbr title="{{ points_note }}">form points</abbr>. Tap <b>+</b> to add to your XI.</p>
+      </div>
+    </header>
+
+    <div class="fx-tabs" role="tablist" aria-label="Discipline" data-fx-tabs>
+      <button type="button" role="tab" id="tab-bat" aria-selected="true" aria-controls="panel-bat" data-fx-tab="bat">Batters</button>
+      <button type="button" role="tab" id="tab-bowl" aria-selected="false" aria-controls="panel-bowl" data-fx-tab="bowl">Bowlers</button>
+    </div>
+
+    <div class="fx-squads" id="panel-bat" role="tabpanel" aria-labelledby="tab-bat" data-fx-panel="bat">
+      {{ form_list(a, squad_a.batters, 'bat') }}
+      {{ form_list(b, squad_b.batters, 'bat') }}
+    </div>
+    <div class="fx-squads" id="panel-bowl" role="tabpanel" aria-labelledby="tab-bowl" data-fx-panel="bowl">
+      {{ form_list(a, squad_a.bowlers, 'bowl') }}
+      {{ form_list(b, squad_b.bowlers, 'bowl') }}
+    </div>
+  </section>
+
+  <section class="fx-sec" id="matchups" aria-labelledby="matchups-title">
+    <header class="fx-sec__head">
+      <span class="fx-sec__no">04</span>
+      <div>
+        <h2 id="matchups-title">Matchup lab</h2>
+        <p>Settle captaincy calls with ball-by-ball history.</p>
+      </div>
+    </header>
+
+    <div class="fx-duo">
+      <article class="fx-panel fx-lab" data-accent="bowl">
+        <header class="fx-panel__head">
+          <h3>Batter vs bowler</h3>
+        </header>
+        <form class="fx-lab__form" method="get" action="{{ url_for('fantasy') }}#matchups" data-fx-lab="duel">
+          {{ fixture_hidden() }}
+          <input type="hidden" name="vbat" value="{{ vsteam.batter }}">
+          <input type="hidden" name="vteam" value="{{ vsteam.team.code }}">
+          <label class="fx-field">
+            <span>Batter</span>
+            <input name="bat" list="fx-batters" value="{{ duel.batter }}" autocomplete="off" spellcheck="false" required>
+          </label>
+          <label class="fx-field">
+            <span>Bowler</span>
+            <input name="bowl" list="fx-bowlers" value="{{ duel.bowler }}" autocomplete="off" spellcheck="false" required>
+          </label>
+          <button class="cb-btn cb-btn--primary" type="submit">Compare</button>
         </form>
-        
-      </div>
-    </div>
-
-
-<h3>Stadium Details</h3>
-
-<div class="stadium-container">
-  <form id="stadium-form">
-      <div class="button-container">
-        <!-- Buttons for stadiums -->
-        <button type="button" class="stadium-button" data-stadium="Arun Jaitley Stadium Delhi">Arun Jaitley Stadium Delhi</button>
-        <button type="button" class="stadium-button" data-stadium="Barsapara Cricket Stadium Guwahati">Barsapara Cricket Stadium Guwahati</button>
-        <button type="button" class="stadium-button" data-stadium="Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium Lucknow">Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium Lucknow</button>
-        <button type="button" class="stadium-button" data-stadium="Brabourne Stadium Mumbai">Brabourne Stadium Mumbai</button>
-        <button type="button" class="stadium-button" data-stadium="Dr DY Patil Sports Academy Mumbai">Dr DY Patil Sports Academy Mumbai</button>
-        <button type="button" class="stadium-button" data-stadium="Eden Gardens Kolkata">Eden Gardens Kolkata</button>
-        <button type="button" class="stadium-button" data-stadium="Himachal Pradesh Cricket Association Stadium Dharamsala">Himachal Pradesh Cricket Association Stadium Dharamsala</button>
-        <button type="button" class="stadium-button" data-stadium="M Chinnaswamy Stadium Bengaluru">M Chinnaswamy Stadium Bengaluru</button>
-        <button type="button" class="stadium-button" data-stadium="MA Chidambaram Stadium Chepauk Chennai">MA Chidambaram Stadium Chepauk Chennai</button>
-        <button type="button" class="stadium-button" data-stadium="Maharashtra Cricket Association Stadium Pune">Maharashtra Cricket Association Stadium Pune</button>
-        <button type="button" class="stadium-button" data-stadium="Narendra Modi Stadium Ahmedabad">Narendra Modi Stadium Ahmedabad</button>
-        <button type="button" class="stadium-button" data-stadium="Punjab Cricket Association IS Bindra Stadium Mohali Chandigarh">Punjab Cricket Association IS Bindra Stadium Mohali Chandigarh</button>
-        <button type="button" class="stadium-button" data-stadium="Rajiv Gandhi International Stadium Uppal Hyderabad">Rajiv Gandhi International Stadium Uppal Hyderabad</button>
-        <button type="button" class="stadium-button" data-stadium="Sardar Patel Stadium Motera">Sardar Patel Stadium Motera</button>
-        <button type="button" class="stadium-button" data-stadium="Saurashtra Cricket Association Stadium">Saurashtra Cricket Association Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="Sawai Mansingh Stadium Jaipur">Sawai Mansingh Stadium Jaipur</button>
-        <!-- <button type="button" class="stadium-button" data-stadium="Vidarbha Cricket Association Stadium Jamtha">Vidarbha Cricket Association Stadium Jamtha</button> -->
-        <button type="button" class="stadium-button" data-stadium="Wankhede Stadium Mumbai">Wankhede Stadium Mumbai</button>
-        <!-- <button type="button" class="stadium-button" data-stadium="Zayed Cricket Stadium Abu Dhabi">Zayed Cricket Stadium Abu Dhabi</button> -->
-        <!-- <button type="button" class="stadium-button" data-stadium="Buffalo Park">Buffalo Park</button> -->
-        <!-- <button type="button" class="stadium-button" data-stadium="De Beers Diamond Oval">De Beers Diamond Oval</button> -->
-        <!-- <button type="button" class="stadium-button" data-stadium="Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium">Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium</button> -->
-        <!-- <button type="button" class="stadium-button" data-stadium="Dubai International Cricket Stadium">Dubai International Cricket Stadium</button> -->
-        <button type="button" class="stadium-button" data-stadium="Eden Gardens">Eden Gardens</button>
-        <button type="button" class="stadium-button" data-stadium="Green Park">Green Park</button>
-        <button type="button" class="stadium-button" data-stadium="Himachal Pradesh Cricket Association Stadium">Himachal Pradesh Cricket Association Stadium</button>
-        <!-- <button type="button" class="stadium-button" data-stadium="Holkar Cricket Stadium">Holkar Cricket Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="JSCA International Stadium Complex">JSCA International Stadium Complex</button>
-        <button type="button" class="stadium-button" data-stadium="Kingsmead">Kingsmead</button>
-        <button type="button" class="stadium-button" data-stadium="Nehru Stadium">Nehru Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="New Wanderers Stadium">New Wanderers Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="Newlands">Newlands</button>
-        <button type="button" class="stadium-button" data-stadium="OUTsurance Oval">OUTsurance Oval</button>
-        <button type="button" class="stadium-button" data-stadium="Shaheed Veer Narayan Singh International Stadium">Shaheed Veer Narayan Singh International Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="Sharjah Cricket Stadium">Sharjah Cricket Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="Sheikh Zayed Stadium">Sheikh Zayed Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="St George's Park">St George's Park</button>
-        <button type="button" class="stadium-button" data-stadium="Subrata Roy Sahara Stadium">Subrata Roy Sahara Stadium</button>
-        <button type="button" class="stadium-button" data-stadium="SuperSport Park">SuperSport Park</button> -->
-
-      </div>
-    </form>
-    <div class="summary-container" id="summary-container">
-        {{analysis_table|safe}}
-    </div>
-</div>
-        
-      
-    
-
-
-
-
-
-<h3>Last 5 matches for all batsmen</h3>
-<form class="batsman-form" method="post" onsubmit="return false;">
-    <select id="batsmanTeamSelect" name="team3">
-        <option value="Chennai Super Kings">Chennai Super Kings</option>
-        <option value="Delhi Capitals">Delhi Capitals</option>
-        <option value="Punjab Kings">Punjab Kings</option>
-        <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
-        <option value="Mumbai Indians">Mumbai Indians</option>
-        <option value="Rajasthan Royals">Rajasthan Royals</option>
-        <option value="Royal Challengers Bangalore">Royal Challengers Bangalore</option>
-        <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
-        <option value="Lucknow Super Giants">Lucknow Super Giants</option>
-        <option value="Gujarat Titans">Gujarat Titans</option>
-    </select>
-    <input type="submit" value="Go!">
-</form>
-
-<div id="batsmanTable">
-    <div class="spinner-container" id="batsmanLoadingSpinner" style="display: none;">
-        <div class="spinner"></div>
-    </div>
-    <div id="batsmanTableContent">
-        <div id="batsmanTable">
-            {{ batsman_last5 | safe }}
-            <!-- Your batsman_last5 table will be inserted here -->
+        {% if quick %}
+        <div class="fx-quick">
+          <span>Try</span>
+          {% for q in quick %}
+          <button type="button" data-fx-quick data-bat="{{ q.bat }}" data-bowl="{{ q.bowl }}">{{ q.bat }} <i>v</i> {{ q.bowl }}</button>
+          {% endfor %}
         </div>
+        {% endif %}
+        <div class="fx-lab__out" data-fx-out aria-live="polite">{{ duel_result(duel) }}</div>
+      </article>
+
+      <article class="fx-panel fx-lab" data-accent="team">
+        <header class="fx-panel__head">
+          <h3>Batter vs team</h3>
+        </header>
+        <form class="fx-lab__form" method="get" action="{{ url_for('fantasy') }}#matchups" data-fx-lab="team">
+          {{ fixture_hidden() }}
+          <input type="hidden" name="bat" value="{{ duel.batter }}">
+          <input type="hidden" name="bowl" value="{{ duel.bowler }}">
+          <label class="fx-field">
+            <span>Batter</span>
+            <input name="vbat" list="fx-batters" value="{{ vsteam.batter }}" autocomplete="off" spellcheck="false" required>
+          </label>
+          <label class="fx-field">
+            <span>Against</span>
+            <select name="vteam">
+              {% for t in teams %}
+              <option value="{{ t.code }}"{% if t.code == vsteam.team.code %} selected{% endif %}>{{ t.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button class="cb-btn cb-btn--primary" type="submit">Compare</button>
+        </form>
+        <div class="fx-lab__out" data-fx-out aria-live="polite">{{ team_result(vsteam) }}</div>
+      </article>
     </div>
-</div>
 
+    <datalist id="fx-batters">{% for n in all_batters %}<option value="{{ n }}">{% endfor %}</datalist>
+    <datalist id="fx-bowlers">{% for n in all_bowlers %}<option value="{{ n }}">{% endfor %}</datalist>
+  </section>
 
-
-
-
-
-      <h3>Last 5 matches for all bowlers</h3>
-      <form class="bowler-form" method="post" onsubmit="return false;">
-        <!-- <label for="bowlerTeamSelect">Select a Team:</label> -->
-        <select id="bowlerTeamSelect" name="team4">
-            <option value="Chennai Super Kings">Chennai Super Kings</option>
-            <option value="Delhi Capitals">Delhi Capitals</option>
-            <option value="Punjab Kings">Punjab Kings</option>
-            <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
-            <option value="Mumbai Indians">Mumbai Indians</option>
-            <option value="Rajasthan Royals">Rajasthan Royals</option>
-            <option value="Royal Challengers Bangalore">Royal Challengers Bangalore</option>
-            <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
-            <option value="Lucknow Super Giants">Lucknow Super Giants</option>
-            <option value="Gujarat Titans">Gujarat Titans</option>
-
-        </select>
-        <input type="submit" value="Go!">
-    </form>
-
-    <!-- <h2>Last 5 matches for batsmen</h2>
-      <div id="batsmanTable">{{ batsman_last5 | safe }}</div> -->
-
-   
-      <div id="bowlerTable">
-        <div class="spinner-container" id="bowlerLoadingSpinner" style="display: none;">
-          <div class="spinner"></div>
+  <aside class="fx-xi" data-xi aria-label="My XI" hidden>
+    <div class="fx-xi__panel" id="fx-xi-panel" data-xi-panel hidden>
+      <header class="fx-xi__head">
+        <p>My XI <span>{{ a.short }} vs {{ b.short }}</span></p>
+        <p class="fx-xi__rules">11 players · max 7 from one side · tap C / VC</p>
+      </header>
+      <ol class="fx-xi__list" data-xi-list></ol>
+      <p class="fx-xi__empty" data-xi-empty>Tap <b>+</b> next to any player in Squad form to start.</p>
+      <div class="fx-xi__actions">
+        <button type="button" class="cb-btn cb-btn--primary" data-xi-copy>Copy XI</button>
+        <button type="button" class="cb-btn cb-btn--quiet" data-xi-clear>Clear</button>
       </div>
-        <div id="bowlerTableContent">
-          <div id="bowlerTable">{{ bowler_last5 | safe }}</div>
-            <!-- Your batsman_last5 table will be inserted here -->
-        </div>
     </div>
-        
-    
-     
-
-      
-    
-    
-
-
-
-    <h3>See players against a team</h3>
-
-<div class="HHcontainer2">
-  <form id="team-player-form" class="form-group">
-    <div class="logo">
-      <img id="team1-image" src="/static/team_logo/Chennai Super Kings.jpeg" alt="Team 1 Logo" style="width: 100px;">
+    <div class="fx-xi__bar">
+      <button type="button" class="fx-xi__toggle" data-xi-toggle aria-expanded="false" aria-controls="fx-xi-panel">
+        <span class="fx-xi__title">My XI</span>
+        <span class="fx-xi__count"><b data-xi-count>0</b>/11</span>
+        <span class="fx-xi__split">
+          <span class="fx-xi__team is-a">{{ a.short }} <b data-xi-a>0</b></span>
+          <span class="fx-xi__team is-b">{{ b.short }} <b data-xi-b>0</b></span>
+        </span>
+      </button>
+      <p class="fx-xi__msg" data-xi-msg role="status" aria-live="polite"></p>
     </div>
-    <div class="select-box">
-      <label for="team1">Select Team:</label>
-      <select name="team1" id="team1" class="form-control">
-        <option value="" disabled selected>Select Team 1</option>
-        {% for team in teams %}
-        <option value="{{ team }}" {% if team == "Chennai Super Kings" %}selected{% endif %}>{{ team }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <input type="submit" value="Go!" style="height: 50px; margin-top: 20px;">
-
-
-    <div class="logo">
-      <img id="player2-image" src="/static/player_images/{{ "V Kohli"|lower|replace(' ', '_') }}.jpeg" alt="Player 2 Image" style="width: 100px;">
-    </div>
-    <div class="select-box">
-      <label for="player2">Select Batsman from opposition:</label>
-      <select name="player2" id="player2" class="form-control">
-        <option value="" disabled selected>Select Player 2</option>
-        {% for player in players %}
-        <option value="{{ player }}" {% if player == "V Kohli" %}selected{% endif %}>{{ player }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    
-  </form>
-  <div id="team-player-stats-table"></div>
+  </aside>
 </div>
+{% endblock %}
 
-
-<h3 style="margin-bottom: 30px;">See players head to head</h3>
-
-<div class="HHcontainer">
-  <form id="player-form" class="form-group">
-    <div class="logo">
-      <img id="bowler-image" src="/static/player_images/{{ "RA Jadeja"|lower|replace(' ', '_') }}.jpeg" alt="RA Jadeja" style="width: 100px;">
-    </div>
-    <div class="select-box">
-      <label for="bowler">Select Bowler:</label>
-      <select name="bowler" id="bowler" class="form-control">
-        <option value="" disabled>Select Bowler</option>
-        {% for bowler in bowlers %}
-        <option value="{{ bowler }}" {% if bowler == "RA Jadeja" %}selected{% endif %}>{{ bowler }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <!-- <button type="submit" style="background-color: darkgreen; color: aliceblue;">Go!</button> -->
-
-    <input type="submit" value="Go!" style="height: 50px; margin-top: 20px;">
-
-    <div class="logo">
-      <img id="striker-image" src="/static/player_images/{{ "V Kohli"|lower|replace(' ', '_') }}.jpeg" alt="V Kohli" style="width: 100px;">
-    </div>
-    <div class="select-box">
-      <label for="striker">Select Striker:</label>
-      <select name="striker" id="striker" class="form-control">
-        <option value="" disabled>Select Striker</option>
-        {% for striker in strikers %}
-        <option value="{{ striker }}" {% if striker == "V Kohli" %}selected{% endif %}>{{ striker }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-  </form>
-      <div id="stats-table"></div>
-    
-    </div>
-
-
-
-
-
-</div>
-  
-
-
-
-    {% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='fantasy.js', v=asset_v) }}"></script>
+{% endblock %}

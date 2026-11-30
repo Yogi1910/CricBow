@@ -1,71 +1,170 @@
-// player.js
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("playerSearch");
+  const suggestions = document.getElementById("suggestions");
 
-// This function will render the Plotly graph using the provided graph HTML content
-function renderPlotlyGraph(graphHtmlContent) {
-    // Get the graph container element
-    var graphContainer = document.getElementById("graph_container");
-    
-    // Set the graph HTML content
-    graphContainer.innerHTML = graphHtmlContent;
-}
-
-// Fetch the graph HTML content from the server and render the graph
-function fetchAndRenderGraph() {
-    // Make an HTTP request to get the graph HTML content
-    fetch('/get_graph_html')  // Replace with your Flask route for getting graph HTML
-        .then(response => response.text())
-        .then(graphHtmlContent => {
-            // Call the function to render the Plotly graph
-            renderPlotlyGraph(graphHtmlContent);
-        })
-        .catch(error => console.error('Error fetching graph HTML:', error));
-}
-
-// Call the function to fetch and render the graph when the page loads
-window.addEventListener('load', fetchAndRenderGraph);
-
-
-// This function will render the player name suggestions using the provided suggestions array
-function renderSuggestions(suggestions) {
-    var suggestionsContainer = document.getElementById("suggestions");
-    suggestionsContainer.innerHTML = "";
-
-    suggestions.forEach(suggestion => {
-        var suggestionElement = document.createElement("div");
-        suggestionElement.classList.add("suggestion");
-        suggestionElement.textContent = suggestion;
-        suggestionElement.addEventListener("click", function () {
-            var playerSearchInput = document.getElementById("playerSearch");
-            playerSearchInput.value = suggestion;
-            suggestionsContainer.innerHTML = ""; // Clear suggestions after selecting
+  if (input && suggestions) {
+    const renderSuggestions = (items) => {
+      suggestions.innerHTML = "";
+      items.forEach((name) => {
+        const el = document.createElement("div");
+        el.className = "suggestion";
+        el.textContent = name;
+        el.addEventListener("click", () => {
+          input.value = name;
+          suggestions.innerHTML = "";
+          input.form.submit();
         });
-        suggestionsContainer.appendChild(suggestionElement);
+        suggestions.appendChild(el);
+      });
+    };
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim();
+      if (q.length < 2) {
+        suggestions.innerHTML = "";
+        return;
+      }
+      fetch(`/get_suggestions?input_text=${encodeURIComponent(q)}`)
+        .then((r) => r.json())
+        .then((data) => renderSuggestions(data.suggestions || []))
+        .catch(() => {});
     });
-}
+  }
 
-// Fetch player name suggestions based on input text
-function fetchPlayerNameSuggestions(inputText) {
-    fetch(`/get_suggestions?input_text=${inputText}`)
-        .then(response => response.json())
-        .then(data => {
-            renderSuggestions(data.suggestions);
-        })
-        .catch(error => console.error('Error fetching suggestions:', error));
-}
+  const page = document.querySelector(".player-page");
+  if (!page) return;
+  const playerName = page.dataset.playerName;
+  if (!playerName) return;
 
-// Call the function to fetch and render the graph when the page loads
-window.addEventListener('load', fetchAndRenderGraph);
-
-// Autocomplete suggestions as the user types
-var playerSearchInput = document.getElementById("playerSearch");
-playerSearchInput.addEventListener("input", function () {
-    var inputText = this.value.trim();
-    
-    // Fetch and render player name suggestions
-    if (inputText.length > 1) {
-        fetchPlayerNameSuggestions(inputText);
-    } else {
-        var suggestionsContainer = document.getElementById("suggestions");
-        suggestionsContainer.innerHTML = ""; // Clear suggestions
+  const markEmpty = (figure) => {
+    figure.classList.remove("is-loading");
+    figure.classList.add("is-empty");
+    const mount = figure.querySelector("[data-plotly-mount]");
+    if (mount) {
+      mount.textContent = "Chart not built yet";
+      mount.removeAttribute("data-plotly-mount");
+      mount.classList.add("player-chart__skeleton");
+      return;
     }
+    const sk = figure.querySelector(".player-chart__skeleton");
+    if (sk) sk.textContent = "Chart not built yet";
+  };
+
+  const loadPlotly = (() => {
+    let pendingPlotly = null;
+    return () => {
+      if (window.Plotly) return Promise.resolve(window.Plotly);
+      if (pendingPlotly) return pendingPlotly;
+      pendingPlotly = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
+        s.async = true;
+        s.onload = () => resolve(window.Plotly);
+        s.onerror = () => reject(new Error("plotly_load_failed"));
+        document.head.appendChild(s);
+      });
+      return pendingPlotly;
+    };
+  })();
+
+  const mountInteractive = (figure) => {
+    const key = figure.dataset.chartKey;
+    const mount = figure.querySelector("[data-plotly-mount]");
+    if (!mount || !key) {
+      markEmpty(figure);
+      return;
+    }
+
+    Promise.all([
+      loadPlotly(),
+      fetch(
+        `/player/chart-data?name=${encodeURIComponent(playerName)}&key=${encodeURIComponent(key)}`
+      ).then((r) => r.json()),
+    ])
+      .then(([Plotly, data]) => {
+        if (!data.ok || !data.figure) {
+          markEmpty(figure);
+          return;
+        }
+        const config = {
+          displayModeBar: false,
+          responsive: true,
+          staticPlot: false,
+        };
+        return Plotly.newPlot(mount, data.figure.data, data.figure.layout, config).then(() => {
+          figure.classList.remove("is-loading");
+          figure.dataset.chartReady = "1";
+        });
+      })
+      .catch(() => markEmpty(figure));
+  };
+
+  document
+    .querySelectorAll('.player-chart[data-interactive="1"]')
+    .forEach(mountInteractive);
+
+  const pending = Array.from(
+    document.querySelectorAll('.player-chart[data-chart-ready="0"]:not([data-interactive])')
+  );
+  if (!pending.length) return;
+
+  const MAX_PARALLEL = 2;
+  let active = 0;
+  const queue = [];
+
+  const pump = () => {
+    while (active < MAX_PARALLEL && queue.length) {
+      const figure = queue.shift();
+      active += 1;
+      const key = figure.dataset.chartKey;
+      fetch(`/player/chart?name=${encodeURIComponent(playerName)}&key=${encodeURIComponent(key)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (!data.ok || !data.ready || !data.url) {
+            markEmpty(figure);
+            return;
+          }
+          const img = document.createElement("img");
+          img.src = data.url;
+          const title = figure.querySelector(".player-chart__title");
+          img.alt = title?.textContent || "Chart";
+          img.loading = "lazy";
+          const skeleton = figure.querySelector(".player-chart__skeleton");
+          if (skeleton) skeleton.replaceWith(img);
+          else figure.prepend(img);
+          figure.classList.remove("is-loading");
+          figure.dataset.chartReady = "1";
+        })
+        .catch(() => markEmpty(figure))
+        .finally(() => {
+          active -= 1;
+          pump();
+        });
+    }
+  };
+
+  const enqueue = (figure) => {
+    if (figure.dataset.chartLoading === "1") return;
+    figure.dataset.chartLoading = "1";
+    queue.push(figure);
+    pump();
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    pending.forEach(enqueue);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        enqueue(entry.target);
+      });
+    },
+    { rootMargin: "160px 0px", threshold: 0.05 }
+  );
+
+  pending.forEach((el) => observer.observe(el));
 });
