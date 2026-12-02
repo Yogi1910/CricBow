@@ -11,84 +11,77 @@ import numpy as np
 import csv,math
 from scipy.interpolate import make_interp_spline
 
+from data_cache import get_all_matches, plot_exists, ensure_graph_dir, artifact_exists
+from chart_theme import (
+    CB_ALERT,
+    CB_GRID,
+    CB_HUE,
+    CB_INK,
+    CB_MUTE,
+    CB_PAPER,
+    CB_SIGNAL,
+    CB_SIGNAL_DEEP,
+    CB_SIGNAL_SOFT,
+    apply_cb_theme,
+    label_bar_peaks,
+    save_cb_fig,
+)
+
+apply_cb_theme()
+
+
+def _over_from_ball(value) -> int:
+    """Parse Cricsheet-style ball labels ('0.1', '19.5') into 0-based over numbers."""
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return -1
+    text = str(value).strip()
+    try:
+        return int(text.split(".", 1)[0])
+    except (TypeError, ValueError):
+        try:
+            return int(float(text))
+        except (TypeError, ValueError):
+            return -1
+
 
 # ##########################    player.html   ############################################################################
 
 
 teams_dict = {
-    "Mumbai Indians": "MI","Royal Challengers Bangalore": "RCB","Kolkata Knight Riders": "KKR","Chennai Super Kings": "CSK",
+    "Mumbai Indians": "MI","Royal Challengers Bangalore": "RCB","Royal Challengers Bengaluru": "RCB",
+    "Kolkata Knight Riders": "KKR","Chennai Super Kings": "CSK",
     "Rajasthan Royals": "RR","Kings XI Punjab": "KXIP","Delhi Daredevils": "DC","Sunrisers Hyderabad": "SRH","Deccan Chargers": "DC",
     "Delhi Capitals": "DC","Pune Warriors": "PW","Gujarat Lions": "GL","Punjab Kings": "KXIP","Gujarat Titans": "GT","Rising Pune Supergiant": "RPS",
     "Lucknow Super Giants": "LSG","Kochi Tuskers Kerala": "KTK","Rising Pune Supergiants": "RPS"}
 
 def batsmen_statistics_to_html(player_name="V Kohli"):
-    def player_statistics(player_name, innings_value):
-        data = pd.read_csv("all_matches.csv",dtype={"season": str})
+    data = get_all_matches()
+    striker_rows = data.loc[data["striker"] == player_name]
 
-        # Filter rows where the player appears as a striker or non-striker
-        player_appearances = data[(data['striker'] == player_name) | (data['non_striker'] == player_name)]
-
-        # Filter rows based on innings value
+    def player_statistics(innings_value):
+        player_appearances = striker_rows
         if innings_value == 1:
-            player_appearances = player_appearances[player_appearances['innings'] == 1]
+            player_appearances = player_appearances.loc[player_appearances["innings"] == 1]
         elif innings_value == 2:
-            player_appearances = player_appearances[player_appearances['innings'] == 2]
+            player_appearances = player_appearances.loc[player_appearances["innings"] == 2]
 
-
-        # Filter rows where the player appears as a striker or non-striker
-        player_appearances = data[(data['striker'] == player_name)]
-
-        # Filter rows based on innings value
-        if innings_value == 1:
-            player_appearances = player_appearances[player_appearances['innings'] == 1]
-        elif innings_value == 2:
-            player_appearances = player_appearances[player_appearances['innings'] == 2]
-
-            
-
-        # Count the unique match IDs to get the number of matches the player has played
-        num_innings_player = len(player_appearances['match_id'].unique())
-
-        total_runs_off_bat = player_appearances['runs_off_bat'].sum()
-
-        num_times_dismissed = len(player_appearances[player_appearances['player_dismissed'] == player_name])
-
+        num_innings_player = player_appearances["match_id"].nunique()
+        total_runs_off_bat = player_appearances["runs_off_bat"].sum()
+        num_times_dismissed = int((player_appearances["player_dismissed"] == player_name).sum())
         num_times_notout = num_innings_player - num_times_dismissed
+        avg = round(total_runs_off_bat / num_times_dismissed, 1) if num_times_dismissed > 0 else 0
 
-        avg = (total_runs_off_bat / num_times_dismissed).round(1) if num_times_dismissed > 0 else 0
+        balls_faced = int(player_appearances["wides"].isna().sum())
+        strike_rate = round((total_runs_off_bat * 100) / balls_faced, 1) if balls_faced > 0 else 0
+        num_fours = int((player_appearances["runs_off_bat"] == 4).sum())
+        num_sixes = int((player_appearances["runs_off_bat"] == 6).sum())
 
-        balls_faced = len(player_appearances[(player_appearances['striker'] == player_name) & (player_appearances['wides'].isnull())])
+        match_runs = player_appearances.groupby("match_id")["runs_off_bat"].sum()
+        count_100 = int((match_runs >= 100).sum())
+        count_50 = int(((match_runs >= 50) & (match_runs < 100)).sum())
+        count_30 = int(((match_runs >= 30) & (match_runs < 50)).sum())
 
-        strike_rate = ((total_runs_off_bat * 100) / balls_faced).round(1) if balls_faced > 0 else 0
-
-        num_fours = len(player_appearances[(player_appearances['striker'] == player_name) & (player_appearances['runs_off_bat'] == 4)])
-        num_sixes = len(player_appearances[(player_appearances['striker'] == player_name) & (player_appearances['runs_off_bat'] == 6)])
-
-        # Calculate runs distribution
-        match_runs = player_appearances.groupby('match_id')['runs_off_bat'].sum()
-
-        count_200 = 0
-        count_100 = 0
-        count_50 = 0
-        count_30 = 0
-
-        for runs in match_runs:
-            if runs >= 200:
-                count_200 += 1
-            elif runs >= 100:
-                count_100 += 1
-            elif runs >= 50:
-                count_50 += 1
-            elif runs >= 30:
-                count_30 += 1
-
-        runs_distribution = {
-            "100+": count_100,
-            "50+": count_50,
-            "30-50": count_30
-        }
-
-        player_stats = {
+        return {
             "Inns": num_innings_player,
             "Runs": total_runs_off_bat,
             "NO": num_times_notout,
@@ -96,37 +89,23 @@ def batsmen_statistics_to_html(player_name="V Kohli"):
             "Balls": balls_faced,
             "SR": strike_rate,
             "4s": num_fours,
-            "6s": num_sixes
+            "6s": num_sixes,
+            "100+": count_100,
+            "50+": count_50,
+            "30-50": count_30,
         }
 
-        # Combine player_stats and runs_distribution into a single dictionary
-        combined_stats = {**player_stats, **runs_distribution}
-
-        return combined_stats
-
-
-
-    # Create an empty DataFrame to store results
-    combined_df = pd.DataFrame()
-
-    # Example usage for different innings values # Replace with the player's name you want to count statistics for
-
-    innings_values = [1, 2, 'both']
-    ind = ["1st", "2nd","Total"] 
-    combined_df = pd.DataFrame()  # Initialize an empty DataFrame
-
-    for innings in innings_values:
-        player_stats = player_statistics(player_name, innings)
-        df = pd.DataFrame(player_stats, index=[ind[innings_values.index(innings)]])
-        combined_df = pd.concat([combined_df, df])
-
-    html_table = combined_df.to_html()
-
-    return html_table
+    rows = {
+        "1st": player_statistics(1),
+        "2nd": player_statistics(2),
+        "Total": player_statistics("both"),
+    }
+    combined_df = pd.DataFrame.from_dict(rows, orient="index")
+    return combined_df.to_html(classes="player-stats-table")
 
 def bowler_statistics_to_html(bowler_name="JJ Bumrah"):
     # Load CSV data into a DataFrame
-    df = pd.read_csv("all_matches.csv")
+    df = get_all_matches()
     
     # Filter rows where the bowler's name matches
     bowler_df = df[(df['bowler'] == bowler_name)]
@@ -247,335 +226,418 @@ def bowler_statistics_to_html(bowler_name="JJ Bumrah"):
     
 
 
-    html_table = result_df.to_html(index=True)
+    return result_df.to_html(index=True, classes="player-stats-table")
 
-    return html_table
-    
 def html_runs_balls_per_match(player_name="V Kohli"):
-    data = pd.read_csv("all_matches.csv", dtype={"season": str})
-    player_data = data[data['striker'] == player_name]
-    
-    match_stats = []
+    """Recent innings form — last 40 scores with rolling average (story: current form)."""
+    ensure_graph_dir()
+    if plot_exists(f"runs_bar_plot_{player_name}.png"):
+        return
+    data = get_all_matches()
+    player_data = data[data["striker"] == player_name]
+    if player_data.empty:
+        return
 
-    for match_id, group in player_data.groupby('match_id'):
-        total_runs = group['runs_off_bat'].sum()
-        total_balls = len(group)
-        total_dismissals = len(group[group['wicket_type'].notnull()])
-        match_stats.append({'Match ID': match_id, 'Total Runs': total_runs, 'Total Balls': total_balls, "total_dismissals": total_dismissals})
+    match_stats = (
+        player_data.groupby("match_id", sort=True)
+        .agg(
+            total_runs=("runs_off_bat", "sum"),
+            dismissed=("player_dismissed", lambda s: int((s == player_name).sum())),
+        )
+        .reset_index()
+    )
+    if match_stats.empty:
+        return
 
-    stats_df = pd.DataFrame(match_stats)
-    stats_df['Match Index'] = range(len(stats_df))
-    stats_df['Cumulative Runs'] = stats_df['Total Runs'].cumsum()
-    stats_df['Cumulative Dismissals'] = stats_df['total_dismissals'].cumsum()
-    stats_df['Running Average'] = stats_df['Cumulative Runs'] / stats_df['Cumulative Dismissals']
+    match_stats = match_stats.tail(40).reset_index(drop=True)
+    match_stats["innings_no"] = np.arange(1, len(match_stats) + 1)
+    cum_outs = match_stats["dismissed"].cumsum().replace(0, np.nan)
+    match_stats["running_avg"] = match_stats["total_runs"].cumsum() / cum_outs
 
-    sns.set(style="white")
-    plt.figure(figsize=(10, 6))
-
-    # Create a bar plot for non-zero runs using Seaborn
-    sns.barplot(data=stats_df, x='Match Index', y='Total Runs', color='black')
-
-    # Create a scatter plot for zero runs without legend
-    sns.scatterplot(data=stats_df[stats_df['Total Runs'] == 0], x='Match Index', y='Total Runs', color='red', s=80, label='Ducks')
-
-    plt.title("Scores by Match", fontsize=20)
-    plt.xlabel("")
-    plt.ylabel("")
-    plt.yticks(fontsize=16)
-    plt.xticks(ticks=stats_df['Match Index'][::20], labels=stats_df['Match Index'][::20], rotation=0, fontsize=16)
-    plt.plot(stats_df['Match Index'], stats_df['Running Average'], color='darkgreen', linestyle='-', label='Running Average', linewidth=3)
-
-    plt.legend()
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    colors = [CB_ALERT if r == 0 else CB_SIGNAL for r in match_stats["total_runs"]]
+    ax.bar(match_stats["innings_no"], match_stats["total_runs"], color=colors, width=0.78, linewidth=0)
+    ax.plot(
+        match_stats["innings_no"],
+        match_stats["running_avg"],
+        color=CB_INK,
+        linewidth=2.2,
+        label="Running average",
+    )
+    ax.set_title("Recent innings (last 40)")
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    step = 5 if len(match_stats) > 20 else 1
+    ticks = match_stats["innings_no"][::step]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(ticks)
+    ax.legend(loc="upper left")
+    label_bar_peaks(ax, top_n=1, color=CB_SIGNAL_DEEP)
+    ymax = float(match_stats["total_runs"].max() or 1)
+    ax.set_ylim(0, ymax * 1.14)
     plt.tight_layout()
+    save_cb_fig(f"static/graph_images/runs_bar_plot_{player_name}.png")
 
-    sns.despine()
-    plt.gca().set_frame_on(False)
-    plt.savefig("static/graph_images/runs_bar_plot_{}.png".format(player_name))
-    plt.close()
+
+def _season_runs_series(player_name: str):
+    """Return (seasons, runs) lists for a batter, or (None, None) if empty."""
+    data = get_all_matches()
+    player_data = data[data["striker"] == player_name]
+    if player_data.empty:
+        return None, None
+    season_stats = player_data.groupby("season")["runs_off_bat"].sum()
+    if season_stats.empty:
+        return None, None
+    seasons = season_stats.index.astype(str).tolist()
+    runs = [float(v) for v in season_stats.values]
+    return seasons, runs
+
+
+def season_runs_insight(player_name: str) -> str | None:
+    """One-line editorial insight for the featured season chart."""
+    seasons, runs = _season_runs_series(player_name)
+    if not seasons:
+        return None
+    peak_i = max(range(len(runs)), key=lambda i: runs[i])
+    return f"Peak {int(runs[peak_i])} runs in {seasons[peak_i]}. Hover any season for the exact total."
+
+
+def plotly_runs_by_season_figure(player_name: str = "V Kohli"):
+    """Interactive Plotly figure dict for featured season chart (JSON-serializable)."""
+    import json
+
+    seasons, runs = _season_runs_series(player_name)
+    if not seasons:
+        return None
+
+    peak_i = max(range(len(runs)), key=lambda i: runs[i])
+    peak = max(runs) or 1.0
+    colors = []
+    for i, r in enumerate(runs):
+        if i == peak_i:
+            colors.append(CB_SIGNAL_DEEP)
+        elif r >= peak * 0.7:
+            colors.append(CB_SIGNAL)
+        else:
+            colors.append(CB_SIGNAL_SOFT)
+    text = [f"{int(r)}" if i == peak_i else "" for i, r in enumerate(runs)]
+
+    fig = go.Figure(
+        data=[
+            go.Bar(
+                x=seasons,
+                y=runs,
+                marker=dict(color=colors, line=dict(width=0), cornerradius=3),
+                hovertemplate="<b>%{x}</b><br>%{y:.0f} runs<extra></extra>",
+                text=text,
+                textposition="outside",
+                textfont=dict(color=CB_SIGNAL_DEEP, size=12, family="Manrope, system-ui, sans-serif"),
+                cliponaxis=False,
+                width=0.72,
+            )
+        ]
+    )
+    fig.update_layout(
+        height=340,
+        margin=dict(l=52, r=24, t=36, b=72),
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#fafcfa",
+        font=dict(color=CB_INK, family="Manrope, system-ui, sans-serif", size=12),
+        showlegend=False,
+        bargap=0.22,
+        hoverlabel=dict(
+            bgcolor="#ffffff",
+            bordercolor=CB_SIGNAL_SOFT,
+            font=dict(color=CB_INK, size=13, family="Manrope, system-ui, sans-serif"),
+        ),
+        xaxis=dict(
+            tickangle=-40,
+            showgrid=False,
+            zeroline=False,
+            color=CB_MUTE,
+            tickfont=dict(size=11),
+            fixedrange=True,
+        ),
+        yaxis=dict(
+            showgrid=True,
+            gridcolor=CB_GRID,
+            zeroline=False,
+            color=CB_MUTE,
+            tickfont=dict(size=11),
+            rangemode="tozero",
+            fixedrange=True,
+            title=dict(text="Runs", font=dict(size=11, color=CB_MUTE)),
+        ),
+    )
+    # to_json normalizes numpy types for Flask jsonify
+    return json.loads(fig.to_json())
+
 
 def png_runs_scored_per_season(player_name="V Kohli"):
-    data = pd.read_csv("all_matches.csv", dtype={"season": str})
-    player_data = data[data['striker'] == player_name]
-    
-    season_stats = player_data.groupby('season')['runs_off_bat'].sum()
+    ensure_graph_dir()
+    if plot_exists(f"runs_per_season_bar_plot_{player_name}.png"):
+        return
+    seasons, runs = _season_runs_series(player_name)
+    if not seasons:
+        return
 
-    sns.set(style="whitegrid")
-    sns.despine()
+    peak = max(runs) if runs else 1.0
+    peak_i = max(range(len(runs)), key=lambda i: runs[i])
+    bar_colors = [
+        CB_SIGNAL_DEEP if i == peak_i else (CB_SIGNAL if r >= peak * 0.7 else CB_SIGNAL_SOFT)
+        for i, r in enumerate(runs)
+    ]
+    plt.figure(figsize=(10, 5.4))
+    ax = plt.gca()
+    x = list(range(len(seasons)))
+    ax.bar(x, runs, color=bar_colors, width=0.72, linewidth=0)
+    ax.set_xticks(x)
+    ax.set_xticklabels(seasons, rotation=45, ha="right")
 
-    plt.figure(figsize=(10, 6))
-
-    # Create a bar plot for runs scored per season using Seaborn
-    sns.barplot(data=season_stats.reset_index(), x='season', y='runs_off_bat', color='darkgreen')
-
-    plt.title("Runs Scored by Season", fontsize=20)
-    plt.xlabel("", fontsize=12)
-    plt.ylabel("", fontsize=12)
-
-    plt.xticks(rotation=45)
+    plt.title("Runs by season")
+    plt.xlabel("")
+    plt.ylabel("")
+    label_bar_peaks(ax, top_n=1, color=CB_SIGNAL_DEEP)
+    ymax = max(runs) if runs else 0
+    ax.set_ylim(0, ymax * 1.14 if ymax else 1)
 
     plt.tight_layout()
-    plt.gca().set_frame_on(False)
-    plt.savefig("static/graph_images/runs_per_season_bar_plot_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
+    save_cb_fig("static/graph_images/runs_per_season_bar_plot_{}.png".format(player_name))
+
+def _shade_over_phases(ax) -> None:
+    """Subtle powerplay / middle / death bands for over charts."""
+    ax.axvspan(0.5, 6.5, color=CB_SIGNAL_SOFT, alpha=0.12, zorder=0)
+    ax.axvspan(6.5, 16.5, color="#eef1ec", alpha=0.55, zorder=0)
+    ax.axvspan(16.5, 20.5, color=CB_SIGNAL, alpha=0.08, zorder=0)
+
 
 def plot_runs_and_strike_rate_curve(player_name="V Kohli"):
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
-    df['over_no'] = df['ball'].apply(lambda x: int(x.split('.')[0]) + 1)
-    player_df = df[(df['striker'] == player_name)]
-
-    runs_by_over = {}
-    balls_faced_by_over = {}
-
-    for over in range(1, 21):
-        over_df = player_df[player_df['over_no'] == over]
-        runs_by_over[over] = over_df['runs_off_bat'].sum()
-        balls_faced_by_over[over] = over_df.shape[0]
-
-    strike_rate_by_over = {over: (runs_by_over[over] / balls_faced_by_over[over] * 100).round(2)
-                            if balls_faced_by_over[over] > 0 else 0 for over in range(1, 21)}
+    ensure_graph_dir()
+    if plot_exists(f"plot_runs_and_strike_rate_curve_{player_name}.png"):
+        return
+    df = get_all_matches().copy()
+    df["over_no"] = df["ball"].map(_over_from_ball) + 1
+    player_df = df[df["striker"] == player_name]
+    if player_df.empty:
+        return
 
     overs = list(range(1, 21))
-    runs = [runs_by_over[over] for over in overs]
-    strike_rates = [strike_rate_by_over[over] for over in overs]
+    runs, strike_rates = [], []
+    for over in overs:
+        over_df = player_df[player_df["over_no"] == over]
+        r = float(over_df["runs_off_bat"].sum())
+        b = int(over_df.shape[0])
+        runs.append(r)
+        strike_rates.append(round(r / b * 100, 1) if b else 0.0)
 
-    overs_smooth = [i / 100 for i in range(1, 2001)]
-    runs_spline = make_interp_spline(overs, runs, k=2)
-    strike_rate_spline = make_interp_spline(overs, strike_rates, k=2)
-    runs_smooth = runs_spline(overs_smooth)
-    strike_rate_smooth = strike_rate_spline(overs_smooth)
+    overs_smooth = np.linspace(1, 20, 400)
+    runs_smooth = make_interp_spline(overs, runs, k=2)(overs_smooth)
+    sr_smooth = make_interp_spline(overs, strike_rates, k=2)(overs_smooth)
 
-    fig, ax1 = plt.subplots(figsize=(10, 6))
-
-    color = 'black'
-    ax1.set_xlabel('')
-    ax1.set_ylabel('', color=color)
-    ax1.plot(overs_smooth, runs_smooth, color=color, label='Runs', linewidth=3)
-    ax1.tick_params(axis='y', labelcolor=color)
+    fig, ax1 = plt.subplots(figsize=(10, 5))
+    _shade_over_phases(ax1)
+    ax1.plot(overs_smooth, runs_smooth, color=CB_INK, label="Runs", linewidth=2.4)
+    ax1.tick_params(axis="y", labelcolor=CB_INK)
+    ax1.set_xlim(0.5, 20.5)
+    ax1.set_xticks([1, 6, 11, 16, 20])
 
     ax2 = ax1.twinx()
-    color = 'darkgreen'
-    ax2.set_ylabel('', color=color)
-    ax2.plot(overs_smooth, strike_rate_smooth, color=color, marker='', label='Strike Rate', linewidth=3)
-    ax2.tick_params(axis='y', labelcolor='tab:blue')
+    ax2.plot(overs_smooth, sr_smooth, color=CB_SIGNAL, label="Strike rate", linewidth=2.4)
+    ax2.tick_params(axis="y", labelcolor=CB_SIGNAL)
 
-    fig.tight_layout()
-    plt.title(f"Runs and Strike Rate Curve for {player_name}",fontsize=20)
-    ax1.grid(False)
-    ax2.grid(False)
-
-    # Add legends
+    ax1.set_title("Tempo by over")
+    ax1.set_xlabel("")
+    ax1.set_ylabel("")
+    ax2.set_ylabel("")
     lines, labels = ax1.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
-    ax2.legend(lines + lines2, labels + labels2, loc='upper left')
+    ax1.legend(lines + lines2, labels + labels2, loc="upper left")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/plot_runs_and_strike_rate_curve_{player_name}.png")
 
-    ax1.grid(False)
-    ax2.grid(False)
-    
-    sns.despine(ax=ax1, top=True, right=True)
-    sns.despine(ax=ax2, top=True, right=True)
-
-    plt.savefig("static/graph_images/plot_runs_and_strike_rate_curve_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
 
 def plot_dismissals_and_balls_faced_dual_axis(player_name="V Kohli"):
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
-    df['over_no'] = df['ball'].apply(lambda x: int(x.split('.')[0]))
-    player_df = df[(df['striker'] == player_name)]
-
-    dismissals_by_over = {}
-    balls_faced_by_over = {}
-
-    for over in range(1, 21):
-        over_df = player_df[player_df['over_no'] == over]
-        dismissals_by_over[over] = over_df['player_dismissed'].count()
-        balls_faced_by_over[over] = over_df.shape[0]
+    ensure_graph_dir()
+    if plot_exists(f"plot_balls_and_dismissals_{player_name}.png"):
+        return
+    df = get_all_matches().copy()
+    df["over_no"] = df["ball"].map(_over_from_ball) + 1
+    player_df = df[df["striker"] == player_name]
+    if player_df.empty:
+        return
 
     overs = list(range(1, 21))
-    dismissals = [dismissals_by_over[over] for over in overs]
-    balls_faced = [balls_faced_by_over[over] for over in overs]
+    dismissals = []
+    balls_faced = []
+    for over in overs:
+        over_df = player_df[player_df["over_no"] == over]
+        dismissals.append(int((over_df["player_dismissed"] == player_name).sum()))
+        balls_faced.append(int(over_df.shape[0]))
 
-    fig, ax1 = plt.subplots(figsize=(10, 6))
-
-    color = 'darkgreen'
-    ax1.set_xlabel('')
-    ax1.set_ylabel('', color=color)
-    sns.lineplot(data=dismissals, marker='o', color=color, label='Dismissals', ax=ax1, linewidth=3)
-    ax1.tick_params(axis='y', labelcolor=color)
+    fig, ax1 = plt.subplots(figsize=(10, 4.8))
+    _shade_over_phases(ax1)
+    ax1.bar(overs, dismissals, color=CB_SIGNAL_DEEP, width=0.7, label="Dismissals", zorder=2)
+    ax1.set_ylabel("Dismissals", color=CB_SIGNAL_DEEP)
+    ax1.tick_params(axis="y", labelcolor=CB_SIGNAL_DEEP)
+    ax1.set_xticks([1, 6, 11, 16, 20])
+    ax1.set_xlim(0.5, 20.5)
 
     ax2 = ax1.twinx()
-    color = 'black'
-    ax2.set_ylabel('', color=color)
-    sns.lineplot(data=balls_faced, marker='o', color=color, label='Balls Faced', ax=ax2, linewidth=3)
-    ax2.tick_params(axis='y', labelcolor=color)
+    ax2.plot(overs, balls_faced, color=CB_INK, marker="o", markersize=4, linewidth=2.2, label="Balls faced")
+    ax2.set_ylabel("Balls faced", color=CB_INK)
+    ax2.tick_params(axis="y", labelcolor=CB_INK)
 
+    ax1.set_title("Risk by over")
+    ax1.set_xlabel("")
+    lines, labels = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax1.legend(lines + lines2, labels + labels2, loc="upper left")
     fig.tight_layout()
-    plt.title(f"Dismissals and Balls Faced per Over for {player_name}",fontsize=20)
-    plt.xticks(overs)
-    ax1.legend(loc='upper left')
-    ax2.legend(loc='upper right')
+    save_cb_fig(f"static/graph_images/plot_balls_and_dismissals_{player_name}.png")
 
-    ax1.grid(True, linestyle='--', alpha=0.5)
-    ax2.grid(False)
-
-    
-
-
-    sns.despine(ax=ax1, top=True, right=True, left=True, bottom=True)
-    sns.despine(ax=ax2, top=True, right=True)
-
-    plt.savefig("static/graph_images/plot_balls_and_dismissals_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
 
 def plot_metrics_balls_per_bar_chart(player_name="V Kohli"):
-    fig, ax = plt.subplots(figsize=(10, 6))
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
-    df['over_no'] = df['ball'].apply(lambda x: int(x.split('.')[0]))
-    player_df = df[(df['striker'] == player_name)]
+    """Boundary frequency by phase only — one clear comparison."""
+    ensure_graph_dir()
+    if plot_exists(f"plot_metrics_balls_per_bar_chart_{player_name}.png"):
+        return
+    df = get_all_matches().copy()
+    df["over_no"] = df["ball"].map(_over_from_ball) + 1
+    player_df = df[df["striker"] == player_name]
+    if player_df.empty:
+        return
 
-    balls_per_4 = [0, 0, 0, 0]
-    balls_per_6 = [0, 0, 0, 0]
-    balls_per_wicket = [0, 0, 0, 0]
-    balls_per_0_runs = [0, 0, 0, 0]
-    total_balls = [0, 0, 0, 0]
+    phases = [("Powerplay", 1, 6), ("Middle", 7, 16), ("Death", 17, 20)]
+    rows = []
+    for label, lo, hi in phases:
+        part = player_df[(player_df["over_no"] >= lo) & (player_df["over_no"] <= hi)]
+        balls = int(part.shape[0])
+        fours = int((part["runs_off_bat"] == 4).sum())
+        sixes = int((part["runs_off_bat"] == 6).sum())
+        rows.append({"Phase": label, "Metric": "Balls / 4", "Value": (balls / fours) if fours else 0})
+        rows.append({"Phase": label, "Metric": "Balls / 6", "Value": (balls / sixes) if sixes else 0})
 
-    for index, row in player_df.iterrows():
-        over = row['over_no']
-        runs = row['runs_off_bat']
-        wicket_type = row['wicket_type']
+    plot_df = pd.DataFrame(rows)
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    sns.barplot(
+        data=plot_df,
+        x="Phase",
+        y="Value",
+        hue="Metric",
+        palette=[CB_SIGNAL, CB_INK],
+        ax=ax,
+        errorbar=None,
+    )
+    ax.set_title("Boundary rate by phase")
+    ax.set_xlabel("")
+    ax.set_ylabel("Balls between boundaries")
+    ax.legend(title=None, loc="upper right")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/plot_metrics_balls_per_bar_chart_{player_name}.png")
 
-        if over >= 1 and over <= 6:
-            period = 0
-        elif over >= 7 and over <= 16:
-            period = 1
-        else:
-            period = 2
-
-        total_balls[period] += 1
-        total_balls[3] += 1
-
-        if runs == 4:
-            balls_per_4[period] += 1
-            balls_per_4[3] += 1
-        elif runs == 6:
-            balls_per_6[period] += 1
-            balls_per_6[3] += 1
-
-        if wicket_type:
-            balls_per_wicket[period] += 1
-            balls_per_wicket[3] += 1
-
-        if runs == 0:
-            balls_per_0_runs[period] += 1
-            balls_per_0_runs[3] += 1
-
-    periods = ['1-6', '7-16', '17-20', 'Overall']
-
-    balls_per_4 = [total_balls[i] / balls_per_4[i] if balls_per_4[i] != 0 else 0 for i in range(4)]
-    balls_per_6 = [total_balls[i] / balls_per_6[i] if balls_per_6[i] != 0 else 0 for i in range(4)]
-    balls_per_wicket = [total_balls[i] / balls_per_wicket[i] if balls_per_wicket[i] != 0 else 0 for i in range(4)]
-    balls_per_0_runs = [total_balls[i] / balls_per_0_runs[i] if balls_per_0_runs[i] != 0 else 0 for i in range(4)]
-
-    data = {
-        'Period': periods * 4,
-        'Metric': ['Balls per 4'] * 4 + ['Balls per 6'] * 4 + ['Balls per Wicket'] * 4 + ['Balls per 0 Runs'] * 4,
-        'Value': balls_per_4 + balls_per_6 + balls_per_wicket + balls_per_0_runs
-    }
-
-    sns.set(style="darkgrid")
-    sns.barplot(data=data, x='Period', y='Value', hue='Metric', palette='light:green')
-
-    plt.xlabel('')
-    plt.ylabel('')
-    plt.title(f"Over Periods for {player_name}", fontsize=16)
-    plt.xticks(rotation=0)
-    plt.legend(title=None)
-    plt.grid(False)
-
-    sns.despine()
-
-    plt.savefig("static/graph_images/plot_metrics_balls_per_bar_chart_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
 
 def plot_dismissal_types_bar(player_name="V Kohli"):
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
-    player_df = df[(df['striker'] == player_name) & (df['wicket_type'].notna())]
-    player_df['wicket_type'] = player_df['wicket_type'].replace("caught and bowled", "c&b")
+    ensure_graph_dir()
+    if plot_exists(f"dismissal_types_bar_chart_{player_name}.png"):
+        return
+    df = get_all_matches()
+    player_df = df[(df["striker"] == player_name) & (df["wicket_type"].notna())].copy()
+    if player_df.empty:
+        return
+    player_df["wicket_type"] = player_df["wicket_type"].astype(str).replace("caught and bowled", "c&b")
 
-    dismissal_types = player_df['wicket_type'].value_counts()
+    dismissal_types = player_df["wicket_type"].value_counts()
+    if dismissal_types.empty:
+        return
+    # Fold rare modes so the chart stays readable.
+    if len(dismissal_types) > 6:
+        head = dismissal_types.head(5)
+        other = int(dismissal_types.iloc[5:].sum())
+        dismissal_types = pd.concat([head, pd.Series({"other": other})])
 
-    total_dismissals = dismissal_types.sum()
+    total = float(dismissal_types.sum())
+    labels = dismissal_types.index.tolist()
+    values = dismissal_types.astype(float).tolist()
+    peak_i = int(np.argmax(values))
+    colors = [CB_SIGNAL_DEEP if i == peak_i else CB_SIGNAL_SOFT for i in range(len(values))]
 
-    plt.figure(figsize=(10, 6))
-    sns.set(style="whitegrid")
-    
-    # Convert the index of dismissal_types to a DataFrame
-    dismissal_types_df = dismissal_types.reset_index()
-    dismissal_types_df.columns = ['Dismissal Type', 'Frequency']
-    
-    
-    ax = sns.barplot(data=dismissal_types_df, x='Dismissal Type', y='Frequency', palette='Greens', ci=None)
+    fig, ax = plt.subplots(figsize=(10, 4.6))
+    x = np.arange(len(labels))
+    ax.bar(x, values, color=colors, width=0.72, linewidth=0)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, rotation=0)
+    ax.set_title("How they get out")
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    for i, count in enumerate(values):
+        ax.text(i, count + max(values) * 0.02, f"{count / total * 100:.0f}%", ha="center", va="bottom", fontsize=10, color=CB_MUTE)
+    ax.set_ylim(0, max(values) * 1.18)
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/dismissal_types_bar_chart_{player_name}.png")
 
-    plt.xlabel('')
-    plt.ylabel('')
-    plt.title(f"Dismissal Types for {player_name}", fontsize=20)
-    plt.xticks(rotation=0, ha='right',fontsize=16)
+def _short_venue_label(venue: str, max_len: int = 26) -> str:
+    """Keep stadium labels readable on the player chart."""
+    name = str(venue).split(",")[0].strip()
+    if len(name) <= max_len:
+        return name
+    return name[: max_len - 1].rstrip() + "…"
 
-    # Adding data labels on top of each bar
-    for i, count in enumerate(dismissal_types):
-        percentage = (count / total_dismissals) * 100
-        plt.text(i, count + 0.2, f"({percentage:.0f}%)", ha='center', va='bottom', fontsize=14)
-
-    plt.tight_layout()
-    sns.despine()
-    plt.savefig("static/graph_images/dismissal_types_bar_chart_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
 
 def plot_average_runs_by_stadium(player_name="V Kohli", min_unique_matches=5):
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
-    player_df = df[df['striker'] == player_name]
+    ensure_graph_dir()
+    if plot_exists(f"stadium_average_chart_{player_name}.png"):
+        return
+    df = get_all_matches()
+    player_df = df[df["striker"] == player_name]
 
-    avg_runs_by_stadium = player_df.groupby('venue')['runs_off_bat'].sum() / player_df.groupby('venue')['match_id'].nunique()
+    matches_by_venue = player_df.groupby("venue")["match_id"].nunique()
+    qualified_venues = matches_by_venue.index[matches_by_venue >= min_unique_matches]
 
-    # Filter venues based on the minimum number of matches played
-    qualified_venues = avg_runs_by_stadium.index[player_df.groupby('venue')['match_id'].nunique() >= min_unique_matches]
-
-    # Create a new figure and axis
-    fig, ax = plt.subplots(figsize=(10, 5))
-    sns.set(style="whitegrid")
-
-    # Check if there are enough qualified venues to plot
     if len(qualified_venues) < 5:
-        message = f"{player_name} has not played enough matches in any venue. Not enough data to plot."
-        # Display the message as text in the center of the plot
-        ax.text(0.5, 0.5, message, horizontalalignment='center', verticalalignment='center', transform=ax.transAxes, fontsize=16)
+        fig, ax = plt.subplots(figsize=(10, 4.5))
+        ax.text(
+            0.5,
+            0.5,
+            f"{player_name} has not played enough matches in any venue.",
+            ha="center",
+            va="center",
+            transform=ax.transAxes,
+            fontsize=13,
+            color=CB_MUTE,
+        )
+        ax.set_axis_off()
     else:
-        qualified_player_df = player_df[player_df['venue'].isin(qualified_venues)]
-        avg_runs_by_stadium = qualified_player_df.groupby('venue')['runs_off_bat'].sum() / qualified_player_df.groupby('venue')['match_id'].nunique()
+        qualified_player_df = player_df[player_df["venue"].isin(qualified_venues)]
+        avg_runs_by_stadium = (
+            qualified_player_df.groupby("venue")["runs_off_bat"].sum()
+            / qualified_player_df.groupby("venue")["match_id"].nunique()
+        ).sort_values(ascending=False).head(12)
 
-        avg_runs_by_stadium = avg_runs_by_stadium.sort_values(ascending=False)
-
-        avg_runs_by_stadium = avg_runs_by_stadium.reset_index()
-        avg_runs_by_stadium.columns = ["venue", "runs_off_bat"]
-        avg_runs_by_stadium["runs_off_bat"] = avg_runs_by_stadium["runs_off_bat"].astype(float)
-
-        ax = sns.barplot(data=avg_runs_by_stadium, x='runs_off_bat', y='venue', palette='Greens', errorbar=None, orient='h')
-
-        ax.set_xlabel('')
-        ax.set_ylabel('')
-        ax.set_title(f"Average Runs by {player_name} in Each Stadium (Min {min_unique_matches} matches)", fontsize=16, y=1.1)
-
-        sns.despine()
+        labels = [_short_venue_label(v) for v in avg_runs_by_stadium.index]
+        values = avg_runs_by_stadium.astype(float).tolist()
+        n = len(values)
+        fig_h = max(4.8, 0.48 * n + 1.4)
+        fig, ax = plt.subplots(figsize=(10, fig_h))
+        y = list(range(n))
+        ax.barh(y, values, color=CB_SIGNAL, height=0.68, linewidth=0)
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels, fontsize=9)
+        ax.invert_yaxis()
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+        ax.set_title(f"Average by stadium (min {min_unique_matches})")
+        if values:
+            ax.set_xlim(0, max(values) * 1.12)
 
     plt.tight_layout()
-    # plt.show()
-
-    sns.despine()
-    plt.savefig("static/graph_images/stadium_average_chart_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
+    save_cb_fig("static/graph_images/stadium_average_chart_{}.png".format(player_name), horizontal=True)
 
 def plot_average_runs_against_teams(player_name="V Kohli", min_unique_matches=5):
+    ensure_graph_dir()
+    if plot_exists(f"opposition_average_chart_{player_name}.png"):
+        return
     # Read the CSV file
-    df = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
+    df = get_all_matches()
 
     # Filter rows for the specified player
     player_df = df[df['striker'] == player_name]
@@ -589,19 +651,20 @@ def plot_average_runs_against_teams(player_name="V Kohli", min_unique_matches=5)
 
     # Create a new figure and axis
     fig, ax = plt.subplots(figsize=(10, 5))
-    sns.set(style="whitegrid")
 
     # Check if there are enough qualified teams to plot
     if len(qualified_teams) < 1:
         message = f"{player_name} has not played enough matches against any bowling team. Not enough data to plot."
         # Display the message as text in the center of the plot
-        ax.text(0.5, 0.5, message, horizontalalignment='center', verticalalignment='center', transform=ax.transAxes, fontsize=16)
+        ax.text(0.5, 0.5, message, horizontalalignment='center', verticalalignment='center', transform=ax.transAxes, fontsize=14, color=CB_MUTE)
     else:
         # Filter rows for qualified teams and group by team to calculate average runs
-        qualified_player_df = player_df[player_df['bowling_team'].isin(qualified_teams)]
+        qualified_player_df = player_df.loc[player_df['bowling_team'].isin(qualified_teams)].copy()
 
         # Replace team names with abbreviations using teams_dict
-        qualified_player_df['bowling_team'] = qualified_player_df['bowling_team'].replace(teams_dict)
+        qualified_player_df['bowling_team'] = (
+            qualified_player_df['bowling_team'].astype(str).replace(teams_dict)
+        )
 
         # Calculate average runs against teams
         avg_runs_against_teams = (qualified_player_df.groupby('bowling_team')['runs_off_bat'].sum() /
@@ -609,521 +672,347 @@ def plot_average_runs_against_teams(player_name="V Kohli", min_unique_matches=5)
 
         avg_runs_against_teams = avg_runs_against_teams.sort_values(ascending=False)
 
-        ax = sns.barplot(x=avg_runs_against_teams.index, y=avg_runs_against_teams.values, palette="Greens")
+        ax = sns.barplot(x=avg_runs_against_teams.index, y=avg_runs_against_teams.values, color=CB_SIGNAL)
 
         ax.set_xlabel('')
         ax.set_ylabel('')
-        ax.set_title(f"Average Runs by {player_name} Against Each Bowling Team (Min {min_unique_matches} matches)", fontsize=16, y=1.1)
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=0, ha='right')
-
-        for i, avg_runs in enumerate(avg_runs_against_teams):
-            ax.text(i, avg_runs + 0.5, f"{avg_runs:.0f}", ha='center', va='bottom', fontsize=14)
-
-    sns.despine()
+        ax.set_title(f"Average vs opposition (min {min_unique_matches})")
+        ax.tick_params(axis="x", labelrotation=0)
+        label_bar_peaks(ax, top_n=3)
 
     plt.tight_layout()
-    plt.savefig("static/graph_images/opposition_average_chart_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
+    save_cb_fig("static/graph_images/opposition_average_chart_{}.png".format(player_name))
 
-def generate_player_bowler_plots(player_name="V Kohli", min_balls=20): 
-
-    # Load the CSV file into a pandas DataFrame
-    file_name = "all_matches.csv"
-    match_data = pd.read_csv(file_name)
-
-    # Filter matches for the specified player
-    player_matches = match_data[match_data['striker'] == player_name]
-
-    # Group matches by bowler and calculate stats
-    bowler_stats = player_matches.groupby('bowler').agg({'runs_off_bat': 'sum', 'ball': 'count'})
-    
-    # Filter bowlers based on minimum balls bowled
-    bowler_stats = bowler_stats[bowler_stats['ball'] >= min_balls]
-
-    # Check if there are enough qualified bowlers to plot
-    if bowler_stats.empty:
-        # Create a figure and a message subplot
-        fig, ax_message = plt.subplots(figsize=(10, 5))
-        ax_message.axis('off')  # Turn off axis for the message subplot
-        message = f"{player_name} has not faced enough deliveries from any bowler. Not enough data to plot."
-        ax_message.text(0.5, 0.5, message, horizontalalignment='center', verticalalignment='center', fontsize=16)
-        plt.show()
+def generate_player_bowler_plots(player_name="V Kohli", min_balls=20):
+    """Single story: which bowlers dismiss this batter most (qualified sample)."""
+    ensure_graph_dir()
+    if plot_exists(f"bowler_bar_plots_{player_name}.png"):
         return
 
-    bowler_stats['strike_rate'] = (bowler_stats['runs_off_bat'] / bowler_stats['ball']) * 100
+    match_data = get_all_matches()
+    faced = match_data[match_data["striker"] == player_name]
+    balls_by_bowler = faced.groupby("bowler")["ball"].count()
+    qualified = balls_by_bowler[balls_by_bowler >= min_balls].index
 
-    # Create a figure with subplots
-    fig, axs = plt.subplots(1, 3, figsize=(18, 5))
+    dismissals = match_data[match_data["player_dismissed"] == player_name]["bowler"].value_counts()
+    dismissals = dismissals[dismissals.index.isin(qualified)].head(8)
 
-    # Sort bowlers by ascending and descending strike rates
-    top_bowlers_asc = bowler_stats.sort_values(by='strike_rate').head(10)
-    top_bowlers_desc = bowler_stats.sort_values(by='strike_rate', ascending=False).head(10)
-
-    # Plot for best strike rates
-    axs[0].barh(top_bowlers_asc.index, top_bowlers_asc['strike_rate'], color='#93C572')
-    axs[0].set_xlabel('Strike Rate')
-    axs[0].set_ylabel('Bowler')
-    axs[0].set_title('Top 10 Bowlers (Worst Strike Rate)', fontsize=16, y=1.1)
-
-    # Plot for worst strike rates
-    axs[1].barh(top_bowlers_desc.index, top_bowlers_desc['strike_rate'], color='#228B22')
-    axs[1].set_xlabel('Strike Rate')
-    axs[1].set_ylabel('Bowler')
-    axs[1].set_title('Top 10 Bowlers (Best Strike Rate)', fontsize=16, y=1.1)
-
-    # Adding maximum dismissals plot
-    player_dismissals = match_data[match_data['player_dismissed'] == player_name]
-    bowler_dismissals = player_dismissals['bowler'].value_counts()
-    
-    # Filter bowlers based on minimum balls bowled
-    # bowler_dismissals = bowler_dismissals[bowler_stats.index.isin(bowler_dismissals.index) & (bowler_stats['ball'] >= min_balls)]
-    filtered_bowler_stats = bowler_stats[bowler_stats['ball'] >= min_balls]
-
-    # Filter bowler_dismissals using the filtered index
-    bowler_dismissals = bowler_dismissals[bowler_dismissals.index.isin(filtered_bowler_stats.index)]
-    
-    if bowler_dismissals.empty:
-        # Create a message subplot for maximum dismissals
-        axs[2].axis('off')  # Turn off axis for the message subplot
-        message = f"{player_name} has not been dismissed by any qualified bowler. Not enough data to plot."
-        axs[2].text(0.5, 0.5, message, horizontalalignment='center', verticalalignment='center', fontsize=16)
+    fig, ax = plt.subplots(figsize=(10, max(4.2, 0.45 * max(len(dismissals), 1) + 1.2)))
+    if dismissals.empty:
+        ax.axis("off")
+        ax.text(
+            0.5,
+            0.5,
+            f"Not enough qualified bowler dismissals for {player_name}.",
+            ha="center",
+            va="center",
+            fontsize=13,
+            color=CB_MUTE,
+        )
     else:
-        top_bowlers_max_dismissals = bowler_dismissals.head(10)
-        axs[2].barh(top_bowlers_max_dismissals.index, top_bowlers_max_dismissals.values, color='darkgreen')
-        axs[2].set_xlabel('Dismissals')
-        axs[2].set_ylabel('Bowler')
-        axs[2].set_title('Top 10 Bowlers Dismissing {}'.format(player_name), fontsize=16, y=1.1)
+        labels = dismissals.index.tolist()[::-1]
+        values = dismissals.astype(float).tolist()[::-1]
+        colors = [CB_SIGNAL_DEEP if v == max(values) else CB_SIGNAL for v in values]
+        y = np.arange(len(labels))
+        ax.barh(y, values, color=colors, height=0.68, linewidth=0)
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels, fontsize=9)
+        ax.set_xlabel("")
+        ax.set_title("Bowlers who dismiss them most")
+        ax.set_xlim(0, max(values) * 1.15)
+        for yi, v in zip(y, values):
+            ax.text(v + 0.08, yi, f"{int(v)}", va="center", fontsize=9, color=CB_MUTE)
 
-    plt.tight_layout()
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/bowler_bar_plots_{player_name}.png", horizontal=True)
 
-    sns.despine()
-    plt.savefig("static/graph_images/bowler_bar_plots_{}.png".format(player_name))
-    plt.close()
-   
+
+def _mean_innings_path(player_df: pd.DataFrame, player_name: str, max_balls: int = 60) -> pd.DataFrame:
+    """Average cumulative runs by balls faced across innings."""
+    paths = []
+    for _, group in player_df.groupby("match_id", sort=False):
+        balls = 0
+        runs = 0
+        for _, row in group.iterrows():
+            if pd.isna(row.get("wides")):
+                balls += 1
+            runs += float(row["runs_off_bat"] or 0)
+            if balls > 0:
+                paths.append({"balls": balls, "runs": runs})
+            if balls >= max_balls:
+                break
+    if not paths:
+        return pd.DataFrame(columns=["balls", "runs"])
+    path_df = pd.DataFrame(paths)
+    return path_df.groupby("balls", as_index=False)["runs"].mean()
+
+
 def plot_runs_warm(player_name="V Kohli"):
-    # Read the CSV file
-    data = pd.read_csv("all_matches.csv")
+    """Typical scoring path — mean runs vs balls in 1st vs 2nd innings."""
+    ensure_graph_dir()
+    if plot_exists(f"runs_warm_{player_name}.png"):
+        return
+    data = get_all_matches()
+    inn1 = data[(data["striker"] == player_name) & (data["innings"] == 1)]
+    inn2 = data[(data["striker"] == player_name) & (data["innings"] == 2)]
+    if inn1.empty and inn2.empty:
+        return
 
-    # Filter for the specified player and 1st innings
-    player_innings1_data = data[(data['striker'] == player_name) & (data['innings'] == 1)]
+    path1 = _mean_innings_path(inn1, player_name)
+    path2 = _mean_innings_path(inn2, player_name)
 
-    # Filter for the specified player and 2nd innings
-    player_innings2_data = data[(data['striker'] == player_name) & (data['innings'] == 2)]
-
-    # Group the data by match for 1st innings
-    grouped_innings1_data = player_innings1_data.groupby('match_id')
-
-    # Group the data by match for 2nd innings
-    grouped_innings2_data = player_innings2_data.groupby('match_id')
-
-    # Initialize lists to store cumulative balls and runs for each match
-    cumulative_balls_innings1 = []
-    cumulative_runs_innings1 = []
-
-    cumulative_balls_innings2 = []
-    cumulative_runs_innings2 = []
-
-    # Iterate through each group and calculate cumulative balls and runs per match for 1st innings
-    for group_name, group_data in grouped_innings1_data:
-        cumulative_balls = 0
-        cumulative_runs = 0
-        balls_per_match = []
-        runs_per_match = []
-
-        for index, row in group_data.iterrows():
-            runs_off_bat = row['runs_off_bat']
-            wides = row['wides']
-
-            if pd.isna(wides):
-                cumulative_balls += 1
-
-            if pd.notna(runs_off_bat):
-                cumulative_runs += runs_off_bat
-                balls_per_match.append(cumulative_balls)
-                runs_per_match.append(cumulative_runs)
-
-        cumulative_balls_innings1.extend(balls_per_match)
-        cumulative_runs_innings1.extend(runs_per_match)
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    if not path1.empty:
+        ax.plot(path1["balls"], path1["runs"], color=CB_INK, linewidth=2.4, label="1st innings")
+    if not path2.empty:
+        ax.plot(path2["balls"], path2["runs"], color=CB_SIGNAL, linewidth=2.4, label="2nd innings")
+    ax.set_title("Typical innings shape")
+    ax.set_xlabel("Balls faced")
+    ax.set_ylabel("Average runs")
+    ax.legend(loc="upper left")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/runs_warm_{player_name}.png")
 
 
+def plot_boundaries_for_player(player_name="V Kohli"):
+    """Fours and sixes counted by over — where the hitting happens."""
+    ensure_graph_dir()
+    if plot_exists(f"boundaries_for_player_{player_name}.png"):
+        return
+    data = get_all_matches()
+    player_data = data[data["striker"] == player_name].copy()
+    if player_data.empty:
+        return
 
-    # Iterate through each group and calculate cumulative balls and runs per match for 2nd innings
-    for group_name, group_data in grouped_innings2_data:
-        cumulative_balls = 0
-        cumulative_runs = 0
-        balls_per_match = []
-        runs_per_match = []
+    player_data["over_no"] = player_data["ball"].map(_over_from_ball) + 1
+    valid = player_data[player_data["wides"].isnull()]
+    overs = list(range(1, 21))
+    fours = []
+    sixes = []
+    for over in overs:
+        part = valid[valid["over_no"] == over]
+        fours.append(int((part["runs_off_bat"] == 4).sum()))
+        sixes.append(int((part["runs_off_bat"] == 6).sum()))
 
-        for index, row in group_data.iterrows():
-            runs_off_bat = row['runs_off_bat']
-            extras = row['extras']
-            wides = row['wides']
-
-            if pd.isna(wides):
-                cumulative_balls += 1
-
-            if pd.notna(runs_off_bat):
-                cumulative_runs += runs_off_bat
-                balls_per_match.append(cumulative_balls)
-                runs_per_match.append(cumulative_runs)
-
-        cumulative_balls_innings2.extend(balls_per_match)
-        cumulative_runs_innings2.extend(runs_per_match)
-
-    # Create DataFrames to hold the cumulative data for each innings
-    cumulative_data_innings1 = pd.DataFrame({
-        'Cumulative Balls': cumulative_balls_innings1,
-        'Cumulative Runs': cumulative_runs_innings1,
-        'Innings': '1st Innings'
-    })
-    
-
-    cumulative_data_innings2 = pd.DataFrame({
-        'Cumulative Balls': cumulative_balls_innings2,
-        'Cumulative Runs': cumulative_runs_innings2,
-        'Innings': '2nd Innings'
-    })
-
-    # Combine the data for both innings
-    combined_data = pd.concat([cumulative_data_innings1, cumulative_data_innings2])
-
-    # Plot the curve using Seaborn
-    sns.set(style="whitegrid")
-    plt.figure(figsize=(5,5))
-    sns.lineplot(x='Cumulative Balls', y='Cumulative Runs', hue='Innings', data=combined_data, marker='.', palette={'1st Innings': 'black', '2nd Innings': 'darkgreen'})
-    plt.xlabel('Balls')
-    plt.ylabel('Runs')
-    plt.title(f'{player_name}\'s Innings progression against balls',fontsize = 14)
-    plt.legend()
-    plt.grid()
-    sns.despine()
-    plt.tight_layout()
-    plt.savefig("static/graph_images/runs_warm_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
-
-def plot_boundaries_for_player(player_name='V Kohli'):
-    # Load the CSV data into a pandas DataFrame
-    data = pd.read_csv('all_matches.csv')
-
-    # Filter data for the specific player as the striker
-    player_data = data[data['striker'] == player_name]
-    
-    # Calculate over number for each ball
-    player_data['over_no'] = player_data['ball'].apply(math.ceil)
-    
-    # Remove wides from the count
-    valid_balls = player_data[player_data['wides'].isnull()]
-
-    # Group data by over number and calculate balls, 4s, and 6s
-    grouped_data = valid_balls.groupby('over_no').agg(
-        balls_faced=('ball', 'count'),
-        fours_hit=('runs_off_bat', lambda x: (x == 4).sum()),
-        sixes_hit=('runs_off_bat', lambda x: (x == 6).sum()),
-        total_runs=('runs_off_bat', 'sum')
-    ).reset_index()
-
-    # Calculate balls per 4s and balls per 6s
-    grouped_data['balls_per_4'] = (grouped_data['balls_faced'] / grouped_data['fours_hit']).replace([np.inf, -np.inf], 0) 
-    grouped_data['balls_per_6'] = (grouped_data['balls_faced'] / grouped_data['sixes_hit']).replace([np.inf, -np.inf], 0) 
-
-    max_balls_per_4 = max(grouped_data['balls_per_4'])
-    max_balls_per_6 = max(grouped_data['balls_per_6'])
-    max_y_limit = max(max_balls_per_4, max_balls_per_6) + 1
-
-    plt.figure(figsize=(14, 6))
-
-    plt.subplot(1, 2, 1)
-    sns.barplot(data=grouped_data, x='over_no', y='balls_per_4', color='darkgreen')
-    plt.title(f'Over wise Balls per 4 for {player_name}', fontsize=16)
-    plt.xlabel('Over Number')
-    plt.ylabel('')
-    plt.xticks(rotation=0, ticks=grouped_data[grouped_data['over_no'] % 2 == 0]['over_no'])
-    plt.gca().yaxis.grid(False)
-    plt.gca().spines['top'].set_visible(False)
-    plt.gca().spines['right'].set_visible(False)
-    plt.ylim(0, max_y_limit)  # Set y-axis limits
-
-    plt.subplot(1, 2, 2)
-    sns.barplot(data=grouped_data, x='over_no', y='balls_per_6', color='grey')
-    plt.title(f'Over wise Balls per 6 for {player_name}', fontsize=16)
-    plt.xlabel('Over Number')
-    plt.ylabel('')
-    plt.xticks(rotation=0, ticks=grouped_data[grouped_data['over_no'] % 2 == 0]['over_no'])
-    plt.gca().yaxis.grid(False)
-    plt.gca().spines['top'].set_visible(False)
-    plt.gca().spines['right'].set_visible(False)
-    plt.ylim(0, max_y_limit)  # Set y-axis limits
-
-    # plt.subplot(1, 3, 3)
-    # plt.pie([grouped_data['fours_hit'].sum() * 4 + grouped_data['sixes_hit'].sum() * 6, grouped_data['total_runs'].sum()],
-    #         labels=['4s and 6s', 'Others'], colors=['tab:blue', 'tab:red'],
-    #         autopct='%1.1f%%', shadow=True, startangle=140)
-    # plt.title('Distribution of Runs from 4s and 6s', fontsize=16)
-
-    # plt.tight_layout()
-    # sns.despine()
-    plt.savefig("static/graph_images/boundaries_for_player_{}.png".format(player_name), bbox_inches='tight', pad_inches=0)
-    plt.close()
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    _shade_over_phases(ax)
+    x = np.arange(1, 21)
+    ax.bar(x - 0.18, fours, width=0.36, color=CB_SIGNAL, label="Fours", linewidth=0)
+    ax.bar(x + 0.18, sixes, width=0.36, color=CB_INK, label="Sixes", linewidth=0)
+    ax.set_xlim(0.5, 20.5)
+    ax.set_xticks([1, 6, 11, 16, 20])
+    ax.set_title("Boundaries by over")
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.legend(loc="upper left")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images/boundaries_for_player_{player_name}.png")
 
 # ##########################    team.html   ############################################################################
 
 
+def _short_season_label(season) -> str:
+    text = str(season)
+    return text[-2:] if len(text) >= 2 else text
+
+
+def _team_innings_totals(team_name: str) -> pd.DataFrame:
+    data = get_all_matches()
+    team_data = data[data["batting_team"] == team_name].copy()
+    if team_data.empty:
+        return team_data
+    team_data["total_runs"] = team_data["runs_off_bat"] + team_data["extras"].fillna(0)
+    return (
+        team_data.groupby(["season", "match_id", "innings"], observed=True)["total_runs"]
+        .sum()
+        .reset_index()
+    )
+
+
+def _team_phase_frame(team_name: str) -> pd.DataFrame:
+    data = get_all_matches()
+    team_data = data[data["batting_team"] == team_name].copy()
+    if team_data.empty:
+        return team_data
+    team_data["total_runs"] = team_data["runs_off_bat"] + team_data["extras"].fillna(0)
+    team_data["over"] = team_data["ball"].map(_over_from_ball)
+
+    def _phase(over: float) -> str:
+        if over <= 5:
+            return "Powerplay"
+        if over <= 15:
+            return "Middle"
+        return "Death"
+
+    team_data["phase"] = team_data["over"].map(_phase)
+    return team_data
+
+
 def generate_average_total_runs_per_inning(team_name="Chennai Super Kings"):
-    data = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
+    """Featured: bat-first vs chase average totals by season (one clear chart)."""
+    ensure_graph_dir()
+    if artifact_exists(f"static/graph_images_team/ave_runs_per_season_{team_name}.png"):
+        return
+    innings = _team_innings_totals(team_name)
+    if innings.empty:
+        return
 
-    team_data = data[data['batting_team'] == team_name]
-
-    team_data['total_runs'] = team_data['runs_off_bat'] + team_data['extras']
-
-    data['total_runs'] = data['runs_off_bat'] + data['extras']
-
-    inning_average_runs = (
-        team_data.groupby(['season', 'match_id', 'innings'])
-        .agg({'total_runs': 'sum'})
-        .groupby(['season', 'innings'])
-        .agg({'total_runs': 'mean'})
-        .reset_index()
+    season_avg = (
+        innings.groupby(["season", "innings"], observed=True)["total_runs"].mean().reset_index()
     )
+    season_avg["season_label"] = season_avg["season"].map(_short_season_label)
+    season_avg["Innings"] = season_avg["innings"].map({1: "Bat first", 2: "Chase"})
 
-
-    inning_average_runs1 = (
-        data.groupby(['season', 'match_id', 'innings'])
-        .agg({'total_runs': 'sum'})
-        .groupby(['season', 'innings'])
-        .agg({'total_runs': 'mean'})
-        .reset_index()
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    sns.barplot(
+        data=season_avg,
+        x="season_label",
+        y="total_runs",
+        hue="Innings",
+        palette={"Bat first": CB_INK, "Chase": CB_SIGNAL},
+        ax=ax,
+        errorbar=None,
     )
-    
-    unique_seasons = inning_average_runs['season'].unique()
-    for season in unique_seasons:
-        inning_average_runs['season'] = inning_average_runs['season'].str.replace(season, season[-2:])
+    ax.set_title("Season totals: bat first vs chase")
+    ax.set_xlabel("")
+    ax.set_ylabel("Avg innings total")
+    ax.legend(title=None, loc="upper left")
+    ymin = max(100, float(season_avg["total_runs"].min()) - 15)
+    ymax = float(season_avg["total_runs"].max()) + 12
+    ax.set_ylim(ymin, ymax)
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images_team/ave_runs_per_season_{team_name}.png")
 
-    sns.set_style("white")
-    plt.figure(figsize=(10, 4))  # Increase the width for two scatterplots
-
-    # 1st Inning subplot
-    plt.subplot(1, 2, 1)
-    inning1_data = inning_average_runs[inning_average_runs['innings'] == 1]
-    max_runs = max(inning1_data['total_runs'].max(), inning_average_runs[inning_average_runs['innings'] == 2]['total_runs'].max())
-    if np.isnan(max_runs) or np.isinf(max_runs):
-        max_runs = 300
-    sns.barplot(x='season', y='total_runs', data=inning1_data, color='grey')
-    plt.xlabel('')
-    plt.ylabel('')
-    plt.title('Average Total Runs in 1st Inning per Season')
-    plt.ylim(130, max_runs+5)  # Set y-axis limit
-
-    # Calculate and plot the overall average line for the team name in the 1st inning
-    overall_avg_1st_inning = inning1_data['total_runs'].mean()
-    plt.axhline(overall_avg_1st_inning, color='red', linestyle='-', label=f'Overall Average ({team_name})')
-    plt.grid(False) 
-    ax1 = plt.gca()
-    ax1.set_facecolor('none')  
-    # Add scatterplot for 1st inning and all seasons
-    # all_seasons_data_1st_inning = inning_average_runs1[(inning_average_runs1['innings'] == 1)]
-    # sns.scatterplot(x='season', y='total_runs', data=all_seasons_data_1st_inning, color='black', label='All Seasons', marker='o')
-
-    # Calculate and plot the average runs for all teams in the 1st inning
-    all_teams_avg_1st_inning = inning_average_runs[(inning_average_runs['innings'] == 1)]
-    all_teams_avg_1st_inning = all_teams_avg_1st_inning.groupby('season')['total_runs'].mean().reset_index()
-
-    # 2nd Inning subplot
-    plt.subplot(1, 2, 2)
-    inning2_data = inning_average_runs[inning_average_runs['innings'] == 2]
-    sns.barplot(x='season', y='total_runs', data=inning2_data, color='darkgreen')
-    plt.xlabel('')
-    plt.ylabel('')
-    plt.title('Average Total Runs in 2nd Inning per Season')
-    plt.ylim(120, max_runs)  # Set y-axis limit
-
-    # Calculate and plot the overall average line for the team name in the 2nd inning
-    overall_avg_2nd_inning = inning2_data['total_runs'].mean()
-    plt.axhline(overall_avg_2nd_inning, color='red', linestyle='-', label=f'Overall Average ({team_name})')
-    plt.grid(False) 
-    ax2 = plt.gca()
-    ax2.set_facecolor('none')  
-    # Add scatterplot for 2nd inning and all seasons
-    # all_seasons_data_2nd_inning = inning_average_runs1[(inning_average_runs1['innings'] == 2)]
-    # sns.scatterplot(x='season', y='total_runs', data=all_seasons_data_2nd_inning, color='black', label='All Seasons', marker='o')
-
-    # Calculate and plot the average runs for all teams in the 2nd inning
-    all_teams_avg_2nd_inning = inning_average_runs[(inning_average_runs['innings'] == 2)]
-    all_teams_avg_2nd_inning = all_teams_avg_2nd_inning.groupby('season')['total_runs'].mean().reset_index()
-    plt.grid(False) 
-
-    plt.tight_layout()
-    plt.savefig("static/graph_images_team/ave_runs_per_season_{}.png".format(team_name))
-    plt.close()
 
 def generate_boxplot_per_season(team_name="Chennai Super Kings"):
-    import pandas as pd
-    import matplotlib.pyplot as plt
-    import seaborn as sns
+    """Consistency story: spread of innings totals each season."""
+    ensure_graph_dir()
+    if artifact_exists(f"static/graph_images_team/boxplot_per_season_{team_name}.png"):
+        return
+    innings = _team_innings_totals(team_name)
+    if innings.empty:
+        return
 
-    data = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
+    innings = innings.copy()
+    innings["season_label"] = innings["season"].map(_short_season_label)
+    innings["Innings"] = innings["innings"].map({1: "Bat first", 2: "Chase"})
 
-    team_data = data[(data['batting_team'] == team_name) & ((data['innings'] == 1) | (data['innings'] == 2))]
-
-    team_data['total_runs'] = team_data['runs_off_bat'] + team_data['extras']
-
-    inning_average_runs = (
-        team_data.groupby(['season', 'match_id', 'innings'])
-        .agg({'total_runs': 'sum'})
-        .reset_index()
-    )
-
-    plt.figure(figsize=(10, 4))
-    
-    palette = {1: 'darkgreen', 2: 'grey'}
-    
+    fig, ax = plt.subplots(figsize=(10, 5))
     sns.boxplot(
-        data=inning_average_runs,
-        x='season',
-        y='total_runs',
-        hue='innings',
-        palette=palette,
-        width=0.8,  # Increase the width of the boxes
-        flierprops=dict(marker='o', markersize=6, markerfacecolor='red', markeredgecolor='red')
+        data=innings,
+        x="season_label",
+        y="total_runs",
+        hue="Innings",
+        palette={"Bat first": CB_SIGNAL, "Chase": CB_MUTE},
+        width=0.75,
+        flierprops=dict(marker="o", markersize=4, markerfacecolor=CB_ALERT, markeredgecolor=CB_ALERT),
+        ax=ax,
     )
-    
-    plt.xlabel('', fontsize=12)
-    plt.ylabel('', fontsize=12)
-    plt.title('Spread of Runs per Season and Inning', fontsize=14)
-    plt.xticks(rotation=0, ha="right")
-    plt.ylim(75, max(inning_average_runs['total_runs'].max(), 275))  # Set y-axis limit
-    plt.grid(axis='y', linestyle='--', alpha=0.2)
-    plt.legend(title='Inning', loc='upper right', labels=['Inning 1', 'Inning 2'])
-    
-    plt.tight_layout()
-    plt.savefig(f"static/graph_images_team/boxplot_per_season_{team_name}.png")
-    plt.close()
+    ax.set_title("How consistent are totals")
+    ax.set_xlabel("")
+    ax.set_ylabel("Innings total")
+    ax.legend(title=None, loc="upper right")
+    ax.set_ylim(70, max(float(innings["total_runs"].max()), 240) + 10)
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images_team/boxplot_per_season_{team_name}.png")
 
 
 def generate_average_scores_curves(team_name="Chennai Super Kings"):
-    # Import necessary modules
-    import pandas as pd
-    import matplotlib.pyplot as plt
-    import seaborn as sns
+    """Phase scoring over seasons — three lines, one panel."""
+    ensure_graph_dir()
+    if artifact_exists(f"static/graph_images_team/avg_runs_per_period_{team_name}.png"):
+        return
+    team_data = _team_phase_frame(team_name)
+    if team_data.empty:
+        return
 
-    data = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
+    phase_avg = (
+        team_data.groupby(["season", "match_id", "phase"], observed=True)["total_runs"]
+        .sum()
+        .groupby(["season", "phase"])
+        .mean()
+        .reset_index()
+    )
+    if phase_avg.empty:
+        return
+    phase_avg["season_label"] = phase_avg["season"].map(_short_season_label)
+    order = ["Powerplay", "Middle", "Death"]
+    colors = {"Powerplay": CB_SIGNAL_SOFT, "Middle": CB_SIGNAL, "Death": CB_SIGNAL_DEEP}
 
-    team_data = data[data['batting_team'] == team_name]
-
-    team_data['total_runs'] = team_data['runs_off_bat'] + team_data['extras']
-    team_data['over'] = team_data['ball'].apply(lambda x: int(x.split('.')[0]))
-
-    over_ranges = [(0, 6), (7, 15), (16, 20)]
-
-    plt.figure(figsize=(10, 4))
-    
-    sns.set_style("white")  # Set style to white to have no grids and a white background
-
-    max_y = 15  # Set the minimum y-axis value to 15
-
-    for i, over_range in enumerate(over_ranges, start=1):
-        over_start, over_end = over_range
-        range_data = team_data[(team_data['over'] >= over_start) & (team_data['over'] <= over_end)]
-        
-        # Calculate average scores
-        average_scores = range_data.groupby(['season', 'match_id'])['total_runs'].sum().groupby('season').mean()
-        max_y = max(80, average_scores.max())  # Update max_y with the maximum value
-        
-        # Calculate wicket count
-        wickets_count = range_data[range_data['wicket_type'].notna()].groupby(['season', 'match_id'])['wicket_type'].count().groupby('season').mean()
-
-        plt.subplot(1, 3, i)
-        ax1 = sns.lineplot(x=average_scores.index, y=average_scores.values, marker='o', label=f'{over_start}-{over_end} overs',color='darkgreen')
-        ax1.set_xlabel('')
-        ax1.set_ylabel('')
-        ax1.set_xticklabels(ax1.get_xticklabels(), rotation=45)
-        
-        ax1.grid(False)  # Remove grid lines
-        ax2 = ax1.twinx()
-        ax2.set_ylabel('')
-        ax1.set_ylim(20, max_y)  # Set the y-axis limit for average runs
-        ax2.set_ylim(0.5, wickets_count.max() + 1)  # Set the y-axis limit for wickets
-        sns.lineplot(x=wickets_count.index, y=wickets_count.values, marker='o', color='black')
-        
-        ax2.grid(False)  # Remove grid lines for the secondary axis
-
-    plt.tight_layout()
-    plt.savefig("static/graph_images_team/avg_runs_per_period_{}.png".format(team_name))
-    plt.close()
+    fig, ax = plt.subplots(figsize=(10, 5))
+    for phase in order:
+        part = phase_avg[phase_avg["phase"] == phase].sort_values("season")
+        if part.empty:
+            continue
+        ax.plot(
+            part["season_label"],
+            part["total_runs"],
+            marker="o",
+            markersize=4.5,
+            linewidth=2.3,
+            color=colors[phase],
+            label=phase,
+        )
+    ax.set_title("Runs by phase over seasons")
+    ax.set_xlabel("")
+    ax.set_ylabel("Avg runs in phase")
+    ax.legend(title=None, loc="upper left")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images_team/avg_runs_per_period_{team_name}.png")
 
 
 def generate_dismissals_per_period(team_name="Chennai Super Kings"):
-    data = pd.read_csv("all_matches.csv", dtype={"ball": str, "season": str})
+    """Where wickets fall by phase — one chart, not a 6-panel dump."""
+    ensure_graph_dir()
+    if artifact_exists(f"static/graph_images_team/avg_runs_dismissals_per_period_{team_name}.png"):
+        return
+    team_data = _team_phase_frame(team_name)
+    if team_data.empty:
+        return
 
-    team_data = data[data['batting_team'] == team_name]
+    dismissals = (
+        team_data[team_data["player_dismissed"].notna()]
+        .groupby(["season", "match_id", "phase"], observed=True)
+        .size()
+        .groupby(["season", "phase"])
+        .mean()
+        .reset_index(name="dismissals")
+    )
+    if dismissals.empty:
+        return
+    dismissals["season_label"] = dismissals["season"].map(_short_season_label)
+    order = ["Powerplay", "Middle", "Death"]
+    colors = {"Powerplay": CB_SIGNAL_SOFT, "Middle": CB_SIGNAL, "Death": CB_INK}
 
-    team_data['total_runs'] = team_data['runs_off_bat'] + team_data['extras']
-    team_data['over'] = team_data['ball'].apply(lambda x: int(x.split('.')[0]))
-
-    over_ranges = [(0, 6), (7, 15), (16, 20)]
-
-    # Set Seaborn style to remove grey background and grid lines
-    sns.set_style("white")
-
-    plt.figure(figsize=(10, 4))
-
-    max_y_scores = 15  # Set the minimum y-axis value for scores
-    max_y_dismissals = 1  # Set the minimum y-axis value for dismissals
-    
-    for i, over_range in enumerate(over_ranges, start=1):
-        over_start, over_end = over_range
-        range_data = team_data[(team_data['over'] >= over_start) & (team_data['over'] <= over_end)]
-        
-        # Average Scores Plot
-        average_scores = range_data.groupby(['season', 'match_id'])['total_runs'].sum().groupby('season').mean()
-        max_y_scores = max(max_y_scores, average_scores.max())
-        
-        plt.subplot(2, 3, i)
-        plt.grid(False)  # Remove grid lines
-        sns.lineplot(x=average_scores.index, y=average_scores.values, marker='o', label=f'{over_start}-{over_end} overs',color='black')
-        plt.xlabel('')
-        plt.ylabel('')
-        plt.title(f'Average Score for {over_start}-{over_end} overs')
-        plt.xticks(rotation=45)
-        plt.legend()
-        
-        # Average Dismissals Plot (Curve)
-        dismissals_per_period = range_data.groupby(['season', 'match_id'])['player_dismissed'].count().groupby('season').mean()
-        max_y_dismissals = max(max_y_dismissals, dismissals_per_period.max())
-        
-        plt.subplot(2, 3, i + 3)
-        plt.grid(False)  # Remove grid lines
-        sns.lineplot(x=dismissals_per_period.index, y=dismissals_per_period.values, marker='o', color='darkgreen', label=f'{over_start}-{over_end} overs')
-        plt.xlabel('')
-        plt.ylabel('')
-        plt.title(f'Average Dismissals for {over_start}-{over_end} overs')
-        plt.xticks(rotation=45)
-        plt.ylim(1, max_y_dismissals)
-        plt.legend()
-    
-    plt.tight_layout()
-    plt.savefig("static/graph_images_team/avg_runs_dismissals_per_period_{}.png".format(team_name), dpi=300, bbox_inches='tight', pad_inches=0.1)
-    plt.close()
+    fig, ax = plt.subplots(figsize=(10, 5))
+    for phase in order:
+        part = dismissals[dismissals["phase"] == phase].sort_values("season")
+        if part.empty:
+            continue
+        ax.plot(
+            part["season_label"],
+            part["dismissals"],
+            marker="o",
+            markersize=4.5,
+            linewidth=2.3,
+            color=colors[phase],
+            label=phase,
+        )
+    ax.set_title("Wickets by phase over seasons")
+    ax.set_xlabel("")
+    ax.set_ylabel("Avg wickets in phase")
+    ax.legend(title=None, loc="upper left")
+    fig.tight_layout()
+    save_cb_fig(f"static/graph_images_team/avg_runs_dismissals_per_period_{team_name}.png")
 
 
 def get_unique_strikers(team_name="Channai Super Kings"):
-    strikers = []
-
-    with open("all_matches.csv", 'r') as csv_file:
-        csv_reader = csv.DictReader(csv_file)
-        for row in csv_reader:
-            if row['batting_team'] == team_name and row['season'] == '2022':
-                strikers.append(row['striker'])
-
-    return list(set(strikers))
+    data = get_all_matches()
+    mask = (data["batting_team"] == team_name) & (data["season"] == "2022")
+    return data.loc[mask, "striker"].dropna().unique().tolist()
 
 def get_unique_bowlers(team_name="Chennai Super Kings"):
-    bowlers = []
-
-    with open("all_matches.csv", 'r') as csv_file:
-        csv_reader = csv.DictReader(csv_file)
-        for row in csv_reader:
-            if row['bowling_team'] == team_name and row['season'] == '2022':
-                bowlers.append(row['bowler'])
-
-    return list(set(bowlers))
+    data = get_all_matches()
+    mask = (data["bowling_team"] == team_name) & (data["season"] == "2022")
+    return data.loc[mask, "bowler"].dropna().unique().tolist()
 

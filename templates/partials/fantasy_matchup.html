@@ -1,0 +1,2 @@
+{% from "macros/fantasy.html" import duel_result, team_result with context %}
+{% if kind == 'team' %}{{ team_result(vsteam) }}{% else %}{{ duel_result(duel) }}{% endif %}

@@ -1,19 +1,87 @@
-<!-- article.html -->
+{% extends "layout.html" %}
 
-{% extends "index.html" %}
-
-{% block heading %}CricBow News{% endblock %}
+{% block body_class %}page-article{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='article.css') }}">
+{% endblock %}
 
 {% block content %}
-<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='article.css') }}">
-<div class="full-article">
-    <article class="article">
-        <h2 class="article-title">{{ article.title }}</h2>
-        <div class="article-content">
-            {{ article.content|safe }}
-        </div>
-    </article>
-</div>
+{% include "partials/breadcrumbs.html" %}
+<article class="article-page">
+  <p class="article-page__kicker">
+    <a href="{{ url_for('blog') }}">Blog</a>
+    <span aria-hidden="true">/</span>
+    Essay
+  </p>
+  <h1 class="article-page__title">{{ article.title }}</h1>
+  {% if article.summary %}
+  <p class="article-page__standfirst">{{ article.summary }}</p>
+  {% endif %}
+  <div class="article-page__body">
+    {{ article.content | safe }}
+  </div>
 
-<!-- <script src="{{ url_for('static', filename='news.js') }}"></script> -->
+  <aside class="article-share" aria-label="Share this essay">
+    <p class="article-share__label">Share</p>
+    <div class="article-share__actions">
+      <a
+        class="article-share__btn"
+        href="https://twitter.com/intent/tweet?text={{ (article.title ~ ' · CricBow')|urlencode }}&url={{ canonical_url|urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >X / Twitter</a>
+      <a
+        class="article-share__btn"
+        href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical_url|urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >LinkedIn</a>
+      <button type="button" class="article-share__btn" data-copy-link data-url="{{ canonical_url }}">
+        Copy link
+      </button>
+    </div>
+  </aside>
+</article>
+
+<section class="article-more" aria-labelledby="article-more-heading">
+  <header class="article-more__head">
+    <h2 id="article-more-heading">Keep reading</h2>
+    <p>More essays and desks on CricBow.</p>
+  </header>
+
+  {% if related_articles %}
+  <ul class="article-more__posts">
+    {% for post in related_articles %}
+    <li>
+      <a href="{{ article_url(post) }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="article-more__desks">
+    <a href="{{ url_for('player') }}">Players</a>
+    <a href="{{ url_for('records') }}">Records</a>
+    <a href="{{ url_for('fantasy') }}">Fantasy</a>
+    <a href="{{ url_for('blog') }}">All essays</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.getAttribute("data-url") || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch (_) {
+        window.prompt("Copy this link", url);
+      }
+    });
+  });
+</script>
 {% endblock %}

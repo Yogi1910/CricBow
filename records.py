@@ -1,7 +1,6 @@
 import pandas  as pd
 
-global data
-data = pd.read_csv('all_matches.csv',dtype={"season": str})
+from data_cache import get_all_matches
 
 
 def get_top_run_scorers(data):
@@ -174,7 +173,7 @@ def generate_fastest_50_table(data):
 
 def most_wickets(data):
 
-    data = pd.read_csv("all_matches.csv")
+    data = get_all_matches()
     # Filter out rows with unwanted wicket types
     unwanted_wicket_types = ["retired out", "retired hurt", "run out"]
     filtered_data = data[~data["wicket_type"].isin(unwanted_wicket_types)]
@@ -193,11 +192,11 @@ def best_figures(data):
 
     # Filter out rows with unwanted wicket types
     unwanted_wicket_types = ["retired out", "retired hurt", "run out"]
-    filtered_data = data[~data["wicket_type"].isin(unwanted_wicket_types)]
+    filtered_data = data[~data["wicket_type"].isin(unwanted_wicket_types)].copy()
 
     # Fill NA values in 'wides' and 'noballs' columns with 0
-    filtered_data["wides"].fillna(0, inplace=True)
-    filtered_data["noballs"].fillna(0, inplace=True)
+    filtered_data["wides"] = filtered_data["wides"].fillna(0)
+    filtered_data["noballs"] = filtered_data["noballs"].fillna(0)
 
     # Calculate runs given (runs off bat + wides + noballs) for each row
     filtered_data["runs_given"] = filtered_data["runs_off_bat"] + filtered_data["wides"] + filtered_data["noballs"]
@@ -222,15 +221,15 @@ def best_figures(data):
 
 def calculate_bowling_stats(data):
     # Load the CSV data into a pandas DataFrame
-    data = pd.read_csv("all_matches.csv")
+    data = get_all_matches()
 
     # Filter out rows with unwanted wicket types
     unwanted_wicket_types = ["retired out", "retired hurt", "run out"]
-    filtered_data = data[~data["wicket_type"].isin(unwanted_wicket_types)]
+    filtered_data = data[~data["wicket_type"].isin(unwanted_wicket_types)].copy()
 
     # Fill NA values in 'wides' and 'noballs' columns with 0
-    filtered_data["wides"].fillna(0, inplace=True)
-    filtered_data["noballs"].fillna(0, inplace=True)
+    filtered_data["wides"] = filtered_data["wides"].fillna(0)
+    filtered_data["noballs"] = filtered_data["noballs"].fillna(0)
 
     # Calculate runs given (runs off bat + wides + noballs) for each row
     filtered_data["runs_given"] = filtered_data["runs_off_bat"] + filtered_data["wides"] + filtered_data["noballs"]
@@ -257,13 +256,12 @@ def calculate_bowling_stats(data):
 
     # Reset the index and return the resulting tables
     best_average = sorted_by_average.reset_index()[["bowler", "ball", "bowling_average"]]
-    best_sr      = sorted_by_strike_rate.reset_index()[["bowler", "ball", "strike_rate"]]
-    best_economy = sorted_by_economy_rate.reset_index()[["bowler", "ball", "strike_rate"]]
+    best_sr = sorted_by_strike_rate.reset_index()[["bowler", "ball", "strike_rate"]]
+    best_economy = sorted_by_economy_rate.reset_index()[["bowler", "ball", "economy_rate"]]
 
-
-    best_average.to_csv("static/records_data/best_bowling_average.csv",index=False)
-    best_sr.to_csv("static/records_data/best_bowling_sr.csv",index=False)
-    best_economy.to_csv("static/records_data/best_bowling_sr.csv",index=False)
+    best_average.to_csv("static/records_data/best_bowling_average.csv", index=False)
+    best_sr.to_csv("static/records_data/best_bowling_sr.csv", index=False)
+    best_economy.to_csv("static/records_data/best_bowling_economy.csv", index=False)
 
 def players_with_four_wickets(data):
     # Load the CSV data into a pandas DataFrame
@@ -289,7 +287,7 @@ def players_with_four_wickets(data):
     
 def highest_innings_totals(data):
     # Load the CSV data into a pandas DataFrame
-    data = pd.read_csv("all_matches.csv")
+    data = get_all_matches()
 
     # Group by match_id, innings, batting_team, and season, and sum the runs scored and extras
     grouped_data = data.groupby(["match_id", "innings", "batting_team", "season"]).agg({"runs_off_bat": "sum", "extras": "sum", "wicket_type": "count"})
@@ -303,33 +301,30 @@ def highest_innings_totals(data):
     # Get the top 10 highest totals in descending order
     top_10_totals = max_totals.nlargest(10, "total_runs")
 
-    # Create a DataFrame to store the results
-    result_df = pd.DataFrame(columns=["Season", "Batting Team","Innings",  "Total Score"])
-
-    # Iterate through the top 10 highest totals and add details to the result DataFrame
+    rows = []
     for (match_id, innings), row in top_10_totals.iterrows():
         match_info = grouped_data.loc[(match_id, innings)]
-        result_df = result_df._append({
-            
+        rows.append({
             "Innings": innings,
             "Batting Team": match_info.index.get_level_values("batting_team")[0],
             "Season": match_info.index.get_level_values("season")[0],
-            "Total Score": str(row["total_runs"])+"-"+str(row["wicket_type"])
-            
-        }, ignore_index=True)
+            "Total Score": f'{row["total_runs"]}-{row["wicket_type"]}',
+        })
 
-    result_df.to_csv("static/records_data/highest_innings_total.csv",index=False)
+    result_df = pd.DataFrame(rows, columns=["Season", "Batting Team", "Innings", "Total Score"])
+    result_df.to_csv("static/records_data/highest_innings_total.csv", index=False)
 
 
-
-get_top_run_scorers(data)
-get_highest_run_scorers(data)
-get_players_with_more_than_100_sixes(data)
-get_players_with_more_than_100_fours(data)
-most_hundreds(data)
-generate_fastest_50_table(data)
-most_wickets(data)
-best_figures(data)
-calculate_bowling_stats(data)
-players_with_four_wickets(data)
-highest_innings_totals(data)
+if __name__ == "__main__":
+    data = get_all_matches()
+    get_top_run_scorers(data)
+    get_highest_run_scorers(data)
+    get_players_with_more_than_100_sixes(data)
+    get_players_with_more_than_100_fours(data)
+    most_hundreds(data)
+    generate_fastest_50_table(data)
+    most_wickets(data)
+    best_figures(data)
+    calculate_bowling_stats(data)
+    players_with_four_wickets(data)
+    highest_innings_totals(data)

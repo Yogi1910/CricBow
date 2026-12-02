@@ -1,55 +1,74 @@
-{% extends "index.html" %}
+{% extends "layout.html" %}
 
-{% block title %}News Page{% endblock %}
-{% block heading %}CricBow Blogs{% endblock %}
-
-{% block content %}
-<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='news.css') }}">
-<div class="main-content">
-    <div class="content-block">
-        <h2>Articles</h2>
-        <div class="articles-container">
-            {% for article in articles %}
-            <div class="article-container">
-                <img src="/static/article_images/{{ article.image }}" alt="{{ article.title }}" class="article-image">
-                <h3>{{ article.title }}</h3>
-                <p>{{ article.summary }}</p>
-                <a class="article-link" href="{{ url_for('articles', article_id=article.id ) }}" target="_blank">Read More</a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    <div class="content-block">
-        <h2>News</h2>
-        <div class="news-container">
-            {% for news in news_articles %}
-            <div class="news-article-container">
-                <img src="/static/news_images/{{ news.image }}" alt="{{ news.title }}" class="news-image">
-                <h3>{{ news.title }}</h3>
-                <p>{{ news.summary }}</p>
-                <a class="news-link" href="{{ url_for('news_article', news_id=news.id) }}" target="_blank">Read More</a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    
-
-<style>
-    .main-content {
-        display: flex;
-    }
-    .content-block {
-        flex: 1;
-        margin: 20px;
-    }
-</style>
-<script src="{{ url_for('static', filename='news.js') }}"></script>
+{% block body_class %}page-news page-blog{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='news.css') }}">
 {% endblock %}
 
+{% set lead = posts[0] if posts else none %}
+{% set rest = posts[1:] if posts else [] %}
 
+{% block content %}
+{% include "partials/breadcrumbs.html" %}
+<div class="news">
+  <header class="news-mast">
+    <p class="news-mast__kicker">The desk</p>
+    <h1 class="news-mast__title">Blog</h1>
+    <p class="news-mast__lede">Evergreen cricket essays — ideas that stay useful, not match-day noise.</p>
+  </header>
 
+  <section class="news-features" aria-labelledby="blog-posts-heading">
+    <div class="news-section-head">
+      <h2 id="blog-posts-heading">Essays</h2>
+      <p>{{ posts|length }} {{ 'piece' if posts|length == 1 else 'pieces' }}</p>
+    </div>
 
+    {% if lead %}
+    <a class="news-lead" href="{{ article_url(lead) }}">
+      <div class="news-lead__media">
+        <img
+          src="{{ url_for('static', filename='article_images/' + lead.image) }}"
+          alt="{{ lead.title }}"
+          width="720"
+          height="420"
+          fetchpriority="high"
+          onerror="this.remove()"
+        >
+      </div>
+      <div class="news-lead__copy">
+        <span class="news-flag">Featured</span>
+        <h3>{{ lead.title }}</h3>
+        {% if lead.summary %}<p>{{ lead.summary }}</p>{% endif %}
+        <span class="news-lead__cta">Read essay</span>
+      </div>
+    </a>
+    {% else %}
+    <p class="news-empty">No essays yet.</p>
+    {% endif %}
 
-
-
-
+    {% if rest %}
+    <div class="news-grid">
+      {% for post in rest %}
+      <a class="news-card" href="{{ article_url(post) }}">
+        <div class="news-card__media">
+          <img
+            src="{{ url_for('static', filename='article_images/' + post.image) }}"
+            alt="{{ post.title }}"
+            class="news-card__img"
+            loading="lazy"
+            width="400"
+            height="220"
+            onerror="this.remove()"
+          >
+        </div>
+        <div class="news-card__body">
+          <h3>{{ post.title }}</h3>
+          {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

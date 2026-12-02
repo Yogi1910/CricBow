@@ -1,0 +1,123 @@
+{# Match desk building blocks. Import "with context" so player_url is available. #}
+
+{% macro stat(label, value) -%}
+<div class="fx-stat">
+  <span class="fx-stat__v">{{ value }}</span>
+  <span class="fx-stat__l">{{ label }}</span>
+</div>
+{%- endmacro %}
+
+{% macro edge(r) -%}
+<p class="fx-edge" data-tone="{{ r.tone }}">{{ r.edge }}</p>
+{%- endmacro %}
+
+{% macro duel_result(duel) -%}
+{% if duel.stats %}
+{% set s = duel.stats %}
+{{ edge(duel) }}
+<div class="fx-stats">
+  {{ stat('Balls', s.balls) }}
+  {{ stat('Runs', s.runs) }}
+  {{ stat('Strike rate', s.sr) }}
+  {{ stat('Dismissed', s.outs) }}
+  {{ stat('Average', s.avg if s.avg is not none else '—') }}
+  {{ stat('Dot balls', s.dot_pct ~ '%') }}
+  {{ stat('4s · 6s', s.fours ~ ' · ' ~ s.sixes) }}
+  {{ stat('Innings', s.inns) }}
+</div>
+<p class="fx-foot">
+  <a href="{{ player_url(duel.batter) }}">{{ duel.batter }}</a> facing
+  <a href="{{ player_url(duel.bowler) }}">{{ duel.bowler }}</a>, every IPL ball on record.
+</p>
+{% else %}
+<p class="fx-empty">
+  No balls between <b>{{ duel.batter }}</b> and <b>{{ duel.bowler }}</b> on record.
+  Pick names from the suggestions as you type.
+</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro team_result(r) -%}
+{% if r.stats %}
+{% set s = r.stats %}
+{{ edge(r) }}
+<div class="fx-stats fx-stats--4">
+  {{ stat('Balls', s.balls) }}
+  {{ stat('Runs', s.runs) }}
+  {{ stat('Strike rate', s.sr) }}
+  {{ stat('Average', s.avg if s.avg is not none else '—') }}
+</div>
+<table class="fx-table">
+  <caption>Against {{ r.team.short }} bowlers, most balls faced</caption>
+  <thead>
+    <tr><th scope="col">Bowler</th><th scope="col">Balls</th><th scope="col">Runs</th><th scope="col">SR</th><th scope="col">Out</th></tr>
+  </thead>
+  <tbody>
+    {% for row in r.bowlers %}
+    <tr>
+      <th scope="row"><a href="{{ player_url(row.name) }}">{{ row.name }}</a></th>
+      <td>{{ row.balls }}</td>
+      <td>{{ row.runs }}</td>
+      <td class="{% if row.sr >= 150 %}is-up{% elif row.sr < 110 %}is-down{% endif %}">{{ row.sr }}</td>
+      <td class="{% if row.outs >= 2 %}is-down{% endif %}">{{ row.outs }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="fx-empty">
+  <b>{{ r.batter }}</b> hasn't faced {{ r.team.name }} on record.
+  Pick a name from the suggestions as you type.
+</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro form_list(team, players, role, limit=8) -%}
+<div class="fx-squad" style="--t: {{ team.accent }}; --t-ink: {{ team.ink }};" data-fx-squad>
+  <header class="fx-squad__head">
+    <img src="{{ url_for('static', filename='team_logo/' ~ team.name ~ '.jpeg') }}" alt="" width="32" height="32" loading="lazy">
+    <h3>{{ team.short }}</h3>
+    <span>{{ players|length }} {{ 'batters' if role == 'bat' else 'bowlers' }}</span>
+  </header>
+  {% if players %}
+  <ol class="fx-rows">
+    {% for p in players %}
+    <li class="fx-row{% if loop.index > limit %} is-extra{% endif %}">
+      <span class="fx-row__rank">{{ loop.index }}</span>
+      <div class="fx-row__who">
+        <a href="{{ player_url(p.name) }}">{{ p.name }}</a>
+        <span class="fx-row__meta">
+          {%- if role == 'bat' -%}
+          {{ p.runs }} runs · SR {{ p.sr }}{% if p.avg is not none %} · avg {{ p.avg }}{% endif %}
+          {%- else -%}
+          {{ p.wkts }} wkts · econ {{ p.econ if p.econ is not none else '—' }} · {{ p.overs }} ov
+          {%- endif -%}
+        </span>
+      </div>
+      <ol class="fx-scores" aria-label="Last {{ p.inns }} innings, newest first">
+        {% for c in p.chips %}
+        <li class="fx-score{% if c.tier %} is-{{ c.tier }}{% endif %}">{{ c.text }}<small>{{ c.sub }}{{ 'b' if role == 'bat' else 'ov' }}</small></li>
+        {% endfor %}
+      </ol>
+      <span class="fx-row__pts" title="Average form points over the last {{ p.inns }}">{{ p.pts|round|int }}<small>pts</small></span>
+      <button
+        type="button"
+        class="fx-add"
+        data-xi-add
+        data-name="{{ p.name }}"
+        data-team="{{ team.code }}"
+        data-role="{{ role }}"
+        aria-pressed="false"
+        aria-label="Add {{ p.name }} to My XI"
+      >+</button>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if players|length > limit %}
+  <button type="button" class="fx-more" data-fx-more aria-expanded="false">Show all {{ players|length }}</button>
+  {% endif %}
+  {% else %}
+  <p class="fx-empty">No recent {{ 'batting' if role == 'bat' else 'bowling' }} data for {{ team.short }}.</p>
+  {% endif %}
+</div>
+{%- endmacro %}

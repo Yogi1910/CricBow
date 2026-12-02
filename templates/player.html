@@ -1,112 +1,200 @@
-<!-- player.html -->
-{% extends "index.html" %}
+{% extends "layout.html" %}
+{% from "macros/ui.html" import player_chart_figure %}
 
-{% block title %}Home Page{% endblock %}
-{% block heading %}CricSense{% endblock %}
-
-{% block content %}
-
-<head>
-    <title>Player Statistics</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='player.css') }}">
-    
-</head>
-<body>
-
-</div>
-    <div class="content">
-        <form method="get" action="/player">
-            <input type="text" name="name" placeholder="Enter player name" value="{{ player_name }}">
-            <input type="submit" value="Search">
-        </form>
-        
-        
-        
-        <div class="container">
-            <div class="tables-container">
-                <div class="table-container">
-                    <h2 style="margin-bottom: 10px;"><font color="green">{{ player_name }}</font></h2>
-                    
-                     
-                    {{ html_table | safe }}
-                </div>
-                <div class="table-container">
-                    {{ html_table1 | safe }}
-                </div>
-            </div>
-            <div class="profile-container">
-               
-                <img src="/static/player_images/{{ player_name|lower|replace(' ', '_') }}.jpeg" alt="{{ player_name }}">
-                <!-- <h4><font color="green">INDIA</font><br><br>RCB<br><br>Right-HB<br><br>35y<br><br>2009-Present</h4>  -->
-                <h4><font color="green">{{ country }}</font><br><br>{{ ipl_team }}<br><br>{{ batting_style }}<br><br>{{ age }}y<br><br>{{ debut }}</h4>  
-            </div>
-        </div>
-        
-
-        <div class="container1">
-            <div class="bar-container1">
-                <img src="/static/graph_images/runs_bar_plot_{{ player_name }}.png" alt="Runs Bar Plot">
-            </div>
-            <div class="line-container1">
-                <img src="/static/graph_images/runs_per_season_bar_plot_{{ player_name }}.png" alt="Runs season Plot">
-            </div>
-        </div>
-
-
-        <div class="container2">
-            <div class="bar-container2">
-                <img src="/static/graph_images/plot_runs_and_strike_rate_curve_{{ player_name }}.png" alt="Over SR Run Plot">
-            </div>
-            <div class="line-container2">
-                <img src="/static/graph_images/plot_balls_and_dismissals_{{ player_name }}.png" alt="Balls and Dismissals">
-            </div>
-        </div>
-
-        <div class="container3">
-            <div class="bar-container3">
-                <img src="/static/graph_images/plot_metrics_balls_per_bar_chart_{{ player_name }}.png" alt="Balls per Plot">
-            </div>
-            <div class="line-container3">
-                <img src="/static/graph_images/dismissal_types_bar_chart_{{ player_name }}.png" alt="Balls per Plot1">
-            </div>
-        </div>
-
-        <div class="container4">
-            <div class="bar-container4">
-                <img src="/static/graph_images/stadium_average_chart_{{ player_name }}.png" alt="Balls per Plot1">
-            </div>
-
-            <div class="line-container4">
-                <img src="/static/graph_images/opposition_average_chart_{{ player_name }}.png" alt="Balls per Plot2">
-            </div>
-        </div>
-
-        <div class="container5">
-
-            <div class="line-container5">
-                <img src="/static/graph_images/bowler_bar_plots_{{ player_name }}.png" alt="Balls per Plot3">
-            </div>
-        </div>
-
-        <div class="container6">
-            <div class="bar-container6">
-                <img src="/static/graph_images/runs_warm_{{ player_name }}.png" alt="Balls per Plot1">
-            </div>
-
-            <div class="line-container6">
-                <img src="/static/graph_images/boundaries_for_player_{{ player_name }}.png" alt="Balls per Plot2">
-            </div>
-        </div>
-
-        
-    </div>
-</div>
-
-    
-
+{% block body_class %}page-player{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='player.css') }}">
 {% endblock %}
 
+{% block content %}
+{% include "partials/breadcrumbs.html" %}
+<div class="player-page" data-player-name="{{ player_name if not unresolved else '' }}">
+  <header class="player-mast{% if not unresolved %} player-mast--profile{% endif %}">
+    {% if unresolved %}
+    <p class="player-mast__kicker">Player desk</p>
+    <h1 class="player-mast__title">Find a player</h1>
+    <p class="player-mast__lede">Search a batter or bowler for career tables and form charts.</p>
+    {% else %}
+    <div class="player-hero__portrait">
+      {% if photo_exists %}
+      <img
+        src="{{ url_for('static', filename='player_images/' + (player_name|lower|replace(' ', '_')) + '.jpeg') }}"
+        alt="{{ player_name }}"
+        width="360"
+        height="480"
+        decoding="async"
+        fetchpriority="high"
+      >
+      {% else %}
+      <span aria-hidden="true">{{ player_name[:1] }}</span>
+      {% endif %}
+    </div>
+    <div class="player-hero__content">
+      <p class="player-mast__kicker">IPL player profile</p>
+      <h1 class="player-mast__title">{{ player_name }}</h1>
+      <div class="player-hero__facts" aria-label="Player details">
+        {% if franchise_team %}
+        <a href="{{ team_url(franchise_team) }}">{{ franchise_team }}</a>
+        {% elif ipl_team != '—' %}
+        <span>{{ ipl_team }}</span>
+        {% endif %}
+        {% if country != '—' %}<span>{{ country }}</span>{% endif %}
+        {% if batting_style != '—' %}<span>{{ batting_style }}</span>{% endif %}
+        {% if debut != '—' %}<span>IPL {{ debut }}</span>{% endif %}
+      </div>
+      <div class="player-hero__summary">
+        <p class="player-hero__stats-label">{{ profile_stats_label }}</p>
+        <dl class="player-hero__stats">
+          {% for stat in profile_stats %}
+          <div class="player-hero__stat player-hero__stat--{{ stat.discipline }}">
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+    {% endif %}
+  </header>
 
+  <form class="player-search" method="get" action="{{ url_for('player') }}" role="search">
+    <label for="playerSearch">Search</label>
+    <div class="player-search__field">
+      <input
+        type="text"
+        id="playerSearch"
+        name="name"
+        placeholder="e.g. V Kohli"
+        value="{{ player_name }}"
+        autocomplete="off"
+      >
+      <input type="submit" value="Search">
+    </div>
+    <div id="suggestions" class="player-suggestions" role="listbox"></div>
+  </form>
 
+  {% if is_hub and popular_players %}
+  <section class="player-hub-popular" aria-labelledby="player-popular-heading">
+    <h2 id="player-popular-heading">Popular player profiles</h2>
+    <ul class="player-candidates">
+      {% for name in popular_players %}
+      <li><a href="{{ player_url(name) }}">{{ name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
+  {% if unresolved %}
+  {% if candidates or not is_hub|default(false) %}
+  <section class="player-unresolved">
+    {% if candidates %}
+    <h2>Did you mean?</h2>
+    <p>Multiple players match “{{ player_name }}”. Pick one:</p>
+    <ul class="player-candidates">
+      {% for name in candidates %}
+      <li><a href="{{ player_url(name) }}">{{ name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% elif not is_hub|default(false) %}
+    <h2>No player found</h2>
+    <p>No IPL profile matches “{{ player_name }}”. Try another spelling or pick from suggestions.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% else %}
 
+  <nav class="player-jump" aria-label="On this page">
+    <a href="#career">Career</a>
+    <a href="#charts">Charts</a>
+    <a href="#explore">Explore</a>
+  </nav>
+
+  <section class="player-career" id="career">
+    <header class="player-career__head">
+      <p>Career split</p>
+      <h2>Performance by innings</h2>
+    </header>
+    <div class="player-career__sheets">
+      <div class="player-stat-card">
+        <h2>Batting</h2>
+        <div class="player-table">{{ html_table | safe }}</div>
+      </div>
+      <div class="player-stat-card">
+        <h2>Bowling</h2>
+        <div class="player-table">{{ html_table1 | safe }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="player-charts" id="charts" aria-label="Player charts">
+    <header class="player-charts__head">
+      <h2>Visual breakdown</h2>
+      <p>Form, then tempo and grounds, then opposition. Open more for outs, phases, and recent innings.</p>
+    </header>
+
+    {% if charts.featured %}
+    <div class="player-chart-feature">
+      {{ player_chart_figure(charts.featured, player_name, featured=true) }}
+    </div>
+    {% endif %}
+
+    {% if charts.primary %}
+    <div class="player-chart-grid">
+      {% for chart in charts.primary %}
+        {{ player_chart_figure(chart, player_name) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if charts.spotlight %}
+    <div class="player-chart-spotlight">
+      {{ player_chart_figure(charts.spotlight, player_name) }}
+    </div>
+    {% endif %}
+
+    {% if charts.more %}
+    <details class="player-charts-more">
+      <summary>More charts <span>({{ charts.more|length }})</span></summary>
+      <div class="player-chart-grid player-chart-grid--more">
+        {% for chart in charts.more %}
+          {{ player_chart_figure(chart, player_name) }}
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </section>
+
+  <section class="player-explore" id="explore" aria-labelledby="player-explore-heading">
+    <header class="player-explore__head">
+      <h2 id="player-explore-heading">Keep exploring</h2>
+      <p>Franchise desk, league marks, and fantasy edges from the same archive.</p>
+    </header>
+
+    <div class="player-explore__desks">
+      {% if franchise_team %}
+      <a class="player-explore__desk" href="{{ team_url(franchise_team) }}">{{ franchise_team }} analytics</a>
+      {% endif %}
+      <a class="player-explore__desk" href="{{ url_for('records') }}">IPL records</a>
+      <a class="player-explore__desk" href="{{ url_for('fantasy') }}">Fantasy desk</a>
+      <a class="player-explore__desk" href="{{ url_for('blog') }}">Essays</a>
+    </div>
+
+    {% if related_teammates %}
+    <div class="player-explore__mates">
+      <h3>More from {{ franchise_team or ipl_team }}</h3>
+      <ul>
+        {% for name in related_teammates %}
+        <li><a href="{{ player_url(name) }}">{{ name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='player.js') }}"></script>
+<script src="{{ url_for('static', filename='player-charts.js') }}"></script>
+{% endblock %}

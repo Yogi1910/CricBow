@@ -1,0 +1,29 @@
+{# SEO + social meta. Override via blocks from layout.html. #}
+<title>{{ page_title }} · {{ site_name }}</title>
+<meta name="description" content="{{ page_description }}">
+<meta name="keywords" content="{{ page_keywords }}">
+<meta name="author" content="{{ site_name }}">
+<meta name="robots" content="{% if noindex %}noindex,nofollow{% else %}{{ page_robots }}{% endif %}">
+<link rel="canonical" href="{{ canonical_url }}">
+
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:title" content="{{ page_title }} · {{ site_name }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:locale" content="en_IN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }} · {{ site_name }}">
+<meta name="twitter:description" content="{{ page_description }}">
+<meta name="twitter:image" content="{{ og_image }}">
+
+<script type="application/ld+json">
+{{ structured_data | tojson }}
+</script>
+{% if breadcrumb_data %}
+<script type="application/ld+json">
+{{ breadcrumb_data | tojson }}
+</script>
+{% endif %}

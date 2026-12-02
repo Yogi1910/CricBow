@@ -1,729 +1,394 @@
-{% extends "index.html" %}
-{% block title %}IPL Winners{% endblock %}
-{% block content %}
-<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='ipl.css') }}">
+{% extends "layout.html" %}
 
-    <div class="heading-logo-container">
-        <div class="ipl-logo">
-            <img src="{{ url_for('static', filename='team_logo/ipl.jpeg') }}" alt="IPL">
-        </div>
-    </div>
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{% block body_class %}page-ipl{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='ipl.css') }}">
+{% endblock %}
 
-<h1>IPL champions through the years</h1>
+{% set live_teams = [
+  'Chennai Super Kings', 'Punjab Kings', 'Gujarat Titans',
+  'Royal Challengers Bangalore', 'Kolkata Knight Riders',
+  'Mumbai Indians', 'Sunrisers Hyderabad', 'Rajasthan Royals',
+  'Lucknow Super Giants', 'Delhi Capitals'
+] %}
+{% set ranking_links = {
+  'Chennai Super Kings': 'Chennai Super Kings',
+  'Delhi Capitals / Daredevils': 'Delhi Capitals',
+  'Kolkata Knight Riders': 'Kolkata Knight Riders',
+  'Mumbai Indians': 'Mumbai Indians',
+  'Punjab Kings / KXIP': 'Punjab Kings',
+  'Rajasthan Royals': 'Rajasthan Royals',
+  'Royal Challengers Bangalore': 'Royal Challengers Bangalore',
+  'Sunrisers Hyderabad': 'Sunrisers Hyderabad',
+  'Gujarat Titans': 'Gujarat Titans',
+  'Lucknow Super Giants': 'Lucknow Super Giants'
+} %}
 
-    <div class="logos-container">
-        <img src="{{ url_for('static', filename='team_logo/Rajasthan Royals.jpeg') }}" alt="Rajasthan Royals">
-        <div class="logo-year">2008</div>
-        <img src="{{ url_for('static', filename='team_logo/Deccan Chargers.jpeg') }}" alt="Deccan Chargers">
-        <div class="logo-year">2009</div>
-        <img src="{{ url_for('static', filename='team_logo/Chennai Super Kings.jpeg') }}" alt="Chennai Super Kings">
-        <div class="logo-year">2010</div>
-        <img src="{{ url_for('static', filename='team_logo/Chennai Super Kings.jpeg') }}" alt="Chennai Super Kings">
-        <div class="logo-year">2011</div>
-        <img src="{{ url_for('static', filename='team_logo/Kolkata Knight Riders.jpeg') }}" alt="Kolkata Knight Riders">
-        <div class="logo-year">2012</div>
-        <img src="{{ url_for('static', filename='team_logo/Mumbai Indians.jpeg') }}" alt="Mumbai Indians">
-        <div class="logo-year">2013</div>
-        <img src="{{ url_for('static', filename='team_logo/Kolkata Knight Riders.jpeg') }}" alt="Kolkata Knight Riders">
-        <div class="logo-year">2014</div>
-        <img src="{{ url_for('static', filename='team_logo/Mumbai Indians.jpeg') }}" alt="Mumbai Indians">
-        <div class="logo-year">2015</div>
-    </div>        
-    <div class="logos-container">
-        
-        <img src="{{ url_for('static', filename='team_logo/Sunrisers Hyderabad.jpeg') }}" alt="Sunrisers Hyderabad">
-        <div class="logo-year">2016</div>
-        <img src="{{ url_for('static', filename='team_logo/Mumbai Indians.jpeg') }}" alt="Mumbai Indians">
-        <div class="logo-year">2017</div>
-        <img src="{{ url_for('static', filename='team_logo/Chennai Super Kings.jpeg') }}" alt="Chennai Super Kings">
-        <div class="logo-year">2018</div>
-        <img src="{{ url_for('static', filename='team_logo/Mumbai Indians.jpeg') }}" alt="Mumbai Indians">
-        <div class="logo-year">2019</div>
-        <img src="{{ url_for('static', filename='team_logo/Mumbai Indians.jpeg') }}" alt="Mumbai Indians">
-        <div class="logo-year">2020</div>
-        <img src="{{ url_for('static', filename='team_logo/Chennai Super Kings.jpeg') }}" alt="Chennai Super Kings">
-        <div class="logo-year">2021</div>
-        <img src="{{ url_for('static', filename='team_logo/Gujarat Titans.jpeg') }}" alt="Gujarat Titans">
-        <div class="logo-year">2022</div>
-        <img src="{{ url_for('static', filename='team_logo/Chennai Super Kings.jpeg') }}" alt="Chennai Super Kings">
-        <div class="logo-year">2023</div>
-    </div>
+{% set champions = [
+  (2008, 'Rajasthan Royals'),
+  (2009, 'Deccan Chargers'),
+  (2010, 'Chennai Super Kings'),
+  (2011, 'Chennai Super Kings'),
+  (2012, 'Kolkata Knight Riders'),
+  (2013, 'Mumbai Indians'),
+  (2014, 'Kolkata Knight Riders'),
+  (2015, 'Mumbai Indians'),
+  (2016, 'Sunrisers Hyderabad'),
+  (2017, 'Mumbai Indians'),
+  (2018, 'Chennai Super Kings'),
+  (2019, 'Mumbai Indians'),
+  (2020, 'Mumbai Indians'),
+  (2021, 'Chennai Super Kings'),
+  (2022, 'Gujarat Titans'),
+  (2023, 'Chennai Super Kings'),
+  (2024, 'Kolkata Knight Riders'),
+  (2025, 'Royal Challengers Bangalore'),
+  (2026, 'Royal Challengers Bangalore')
+] %}
 
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{% set orange_cap = [
+  (2008, 'Shaun Marsh (KXIP)', 616, false),
+  (2009, 'Matthew Hayden (CSK)', 572, false),
+  (2010, 'Sachin Tendulkar (MI)', 618, false),
+  (2011, 'Chris Gayle (RCB)', 608, false),
+  (2012, 'Chris Gayle (RCB)', 733, false),
+  (2013, 'Michael Hussey (CSK)', 733, false),
+  (2014, 'Robin Uthappa (KKR)', 660, false),
+  (2015, 'David Warner (SRH)', 562, false),
+  (2016, 'Virat Kohli (RCB)', 973, true),
+  (2017, 'David Warner (SRH)', 641, false),
+  (2018, 'Kane Williamson (SRH)', 735, false),
+  (2019, 'David Warner (SRH)', 692, false),
+  (2020, 'KL Rahul (KXIP)', 670, false),
+  (2021, 'Ruturaj Gaikwad (CSK)', 635, false),
+  (2022, 'Jos Buttler (RR)', 863, false),
+  (2023, 'Shubman Gill (GT)', 890, false),
+  (2024, 'Virat Kohli (RCB)', 741, false),
+  (2025, 'Sai Sudharsan (GT)', 759, false),
+  (2026, 'Vaibhav Sooryavanshi (RR)', 776, true)
+] %}
 
-    <div style="display: flex;">
-        <div style="flex: 1; margin-right: 30px;">
-            <h3>Orange Cap Winners</h3>
-            <div style="margin-left: 10px;">
-                <img src="static/team_logo/orange_cap.jpeg" alt="Orange Cap Logo" width="100" height="100">
-            </div>
+{% set purple_cap = [
+  (2008, 'Sohail Tanvir (RR)', 22, false),
+  (2009, 'R. P. Singh (DEC)', 23, false),
+  (2010, 'Pragyan Ojha (DEC)', 21, false),
+  (2011, 'Lasith Malinga (MI)', 28, false),
+  (2012, 'Morne Morkel (DD)', 25, false),
+  (2013, 'Dwayne Bravo (CSK)', 32, true),
+  (2014, 'Mohit Sharma (CSK)', 23, false),
+  (2015, 'Dwayne Bravo (CSK)', 26, false),
+  (2016, 'Bhuvneshwar Kumar (SRH)', 23, false),
+  (2017, 'Bhuvneshwar Kumar (SRH)', 26, false),
+  (2018, 'Andrew Tye (KXIP)', 24, false),
+  (2019, 'Imran Tahir (CSK)', 26, false),
+  (2020, 'Kagiso Rabada (DC)', 30, false),
+  (2021, 'Harshal Patel (RCB)', 32, true),
+  (2022, 'Yuzvendra Chahal (RR)', 27, false),
+  (2023, 'Mohammed Shami (GT)', 28, false),
+  (2024, 'Harshal Patel (PBKS)', 24, false),
+  (2025, 'Prasidh Krishna (GT)', 25, false),
+  (2026, 'Kagiso Rabada (GT)', 29, true)
+] %}
 
-    <table class="runs-table">
-        <tr>
-            <th>Year</th>
-            <th>Player</th>
-            <th>Runs</th>
-        </tr>
-        <tr>
-            <td>2008</td>
-            <td>Shaun Marsh (KXIP)</td>
-            <td>616</td>
-        </tr>
-        <tr>
-            <td>2009</td>
-            <td>Matthew Hayden (CSK)</td>
-            <td>572</td>
-        </tr>
-        <tr>
-            <td>2010</td>
-            <td>Sachin Tendulkar (MI)</td>
-            <td>618</td>
-        </tr>
-        <tr>
-            <td>2011</td>
-            <td>Chris Gayle (RCB)</td>
-            <td>608</td>
-        </tr>
-        <tr>
-            <td>2012</td>
-            <td>Chris Gayle (RCB)</td>
-            <td>733</td>
-        </tr>
-        <tr>
-            <td>2013</td>
-            <td>Michael Hussey (CSK)</td>
-            <td>733</td>
-        </tr>
-        <tr>
-            <td>2014</td>
-            <td>Robin Uthappa (KKR)</td>
-            <td>660</td>
-        </tr>
-        <tr>
-            <td>2015</td>
-            <td>David Warner (SRH)</td>
-            <td>562</td>
-        </tr>
-        <tr>
-            <td style="font-weight: bolder; color: rgb(216, 122, 34);font-size: 13px;">2016</td>
-            <td style="font-weight: bold; color: rgb(216, 122, 34);font-size: 13px;">Virat Kohli (RCB)</td>
-            <td style="font-weight: bold; color: rgb(216, 122, 34);font-size: 13px;">973</td>
-        </tr>
-        <tr>
-            <td>2017</td>
-            <td>David Warner (SRH)</td>
-            <td>641</td>
-        </tr>
-        <tr>
-            <td>2018</td>
-            <td>Kane Williamson (SRH)</td>
-            <td>735</td>
-        </tr>
-        <tr>
-            <td>2019</td>
-            <td>David Warner (SRH)</td>
-            <td>692</td>
-        </tr>
-        <tr>
-            <td>2020</td>
-            <td>KL Rahul (KXIP)/</td>
-            <td>670</td>
-        </tr>
-        <tr>
-            <td>2021</td>
-            <td>Ruturaj Gaikwad (CSK)</td>
-            <td>635</td>
-        </tr>
-        <tr>
-            <td>2022</td>
-            <td>Jos Buttler (RR)</td>
-            <td>863</td>
-        </tr>
-        <tr>
-            <td>2023</td>
-            <td>Shubman Gill (GT)</td>
-            <td>890</td>
-        </tr>
-        </div>
+{% set ranking_years = [2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026] %}
+{% set rankings = [
+  ('Chennai Super Kings', ['RU','SF','C','C','RU','RU','PO','RU','Suspended','C','7th','C','9th','C','9th','C','5th','10th','8th']),
+  ('Deccan Chargers', ['8th','C','4th','7th','8th','–','–','–','–','–','–','–','–','–','–','–','–','–','–']),
+  ('Delhi Capitals / Daredevils', ['SF','SF','5th','10th','PO','9th','8th','7th','6th','6th','8th','PO','RU','PO','5th','9th','6th','5th','6th']),
+  ('Kolkata Knight Riders', ['6th','8th','6th','PO','C','7th','C','5th','PO','PO','PO','5th','RU','7th','7th','PO','C','8th','7th']),
+  ('Mumbai Indians', ['5th','7th','RU','PO','PO','C','PO','C','5th','C','5th','C','C','5th','10th','PO','10th','PO','9th']),
+  ('Punjab Kings / KXIP', ['SF','5th','8th','5th','6th','6th','RU','8th','8th','5th','7th','6th','6th','6th','8th','8th','9th','RU','5th']),
+  ('Rajasthan Royals', ['C','6th','7th','6th','7th','3rd','5th','4th','PO','4th','7th','8th','7th','2nd','5th','5th','PO','9th','PO']),
+  ('Royal Challengers Bangalore', ['7th','RU','3rd','RU','5th','5th','7th','PO','RU','8th','6th','8th','4th','4th','3rd','6th','PO','C','C']),
+  ('Sunrisers Hyderabad', ['–','–','–','–','–','PO','6th','6th','C','PO','RU','PO','PO','8th','8th','10th','RU','6th','PO']),
+  ('Gujarat Lions', ['–','–','–','–','–','–','–','–','PO','7th','–','–','–','–','–','–','–','–','–']),
+  ('Rising Pune Supergiant', ['–','–','–','–','–','–','–','–','7th','RU','–','–','–','–','–','–','–','–','–']),
+  ('Gujarat Titans', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','C','RU','8th','PO','RU']),
+  ('Lucknow Super Giants', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','PO','PO','7th','7th','10th'])
+] %}
 
+{% set stadiums = [
+  ('Wankhede Stadium', 'Mumbai', 'India', 132),
+  ('M Chinnaswamy Stadium', 'Bengaluru', 'India', 104),
+  ('Eden Gardens', 'Kolkata', 'India', 107),
+  ('Arun Jaitley Stadium', 'Delhi', 'India', 104),
+  ('MA Chidambaram Stadium', 'Chennai', 'India', 98),
+  ('Rajiv Gandhi International Stadium', 'Hyderabad', 'India', 90),
+  ('Punjab Cricket Association IS Bindra Stadium', 'Mohali, Chandigarh', 'India', 61),
+  ('Sawai Mansingh Stadium', 'Jaipur', 'India', 68),
+  ('Maharashtra Cricket Association Stadium', 'Pune', 'India', 51),
+  ('Dubai International Cricket Stadium', 'Dubai', 'United Arab Emirates', 46),
+  ('Dr DY Patil Sports Academy', 'Mumbai', 'India', 37),
+  ('Sheikh Zayed Stadium', 'Abu Dhabi', 'United Arab Emirates', 37),
+  ('Sharjah Cricket Stadium', 'Sharjah', 'United Arab Emirates', 28),
+  ('Narendra Modi Stadium', 'Ahmedabad', 'India', 53),
+  ('Brabourne Stadium', 'Mumbai', 'India', 27),
+  ('Kingsmead', 'Durban', 'South Africa', 15),
+  ('Barabati Stadium', 'Cuttack', 'India', 13),
+  ('Dr YS Rajasekhara Reddy Cricket Stadium', 'Visakhapatnam', 'India', 17),
+  ('Himachal Pradesh Cricket Association Stadium', 'Dharamsala', 'India', 19),
+  ('SuperSport Park', 'Centurion', 'South Africa', 12),
+  ('Saurashtra Cricket Association Stadium', 'Khandheri, Rajkot', 'India', 10),
+  ('Holkar Cricket Stadium', 'Indore', 'India', 9),
+  ('Wanderers Stadium', 'Johannesburg', 'South Africa', 8),
+  ('BRSABV Ekana Cricket Stadium', 'Lucknow', 'India', 29),
+  ('JSCA International Stadium Complex', 'Ranchi', 'India', 7),
+  ('Newlands', 'Cape Town', 'South Africa', 7),
+  ("St George's Park", 'Port Elizabeth', 'South Africa', 7),
+  ('Shaheed Veer Narayan Sing International Stadium', 'Raipur', 'India', 8),
+  ('Nehru Stadium (Kochi)', 'Kochi', 'India', 5),
+  ('Buffalo Park', 'East London', 'South Africa', 3),
+  ('Green Park', 'Kanpur', 'India', 4),
+  ('Diamond Oval', 'Kimberley', 'South Africa', 3),
+  ('Vidarbha Cricket Association Stadium', 'Nagpur', 'India', 3),
+  ('Barsapara Cricket Stadium', 'Guwahati', 'India', 15),
+  ('Mangaung Oval', 'Bloemfontein', 'South Africa', 2),
+  ('Maharaja Yadavindra Singh International Cricket Stadium', 'New Chandigarh', 'India', 17),
+  ('OUTsurance Oval', 'Bloemfontein', 'South Africa', 2)
+] %}
 
-
+{% macro honour_row(year, team) -%}
+<div class="ipl-honour__row">
+  <span class="ipl-honour__year">{{ year }}</span>
+  <img
+    src="{{ url_for('static', filename='team_logo/' + team + '.jpeg') }}"
+    alt="{{ team }}"
+    width="40"
+    height="40"
+    loading="lazy"
+  >
+  {% if team in live_teams %}
+  <a href="{{ team_url(team) }}">{{ team }}</a>
+  {% else %}
+  <span>{{ team }}</span>
+  {% endif %}
 </div>
-    </table>
-        </div>
-        <div style="flex: 1;">
-            <h3>Purple Cap Winners</h3>
-            <div style="margin-left: 10px;margin-bottom:50px;margin-top: 20px;">
-                <img src="static/team_logo/purple_cap.jpeg" alt="Orange Cap Logo" width="100" height="60">
-            </div>
+{%- endmacro %}
 
-    <table class="runs-table">
-        <tr>
-            <th>Year</th>
-            <th>Player</th>
-            <th>Wickets</th>
-        </tr>
-        <tr>
-            <td>2008</td>
-            <td>Sohail Tanvir (RR)</td>
-            <td>22</td>
-        </tr>
-        <tr>
-            <td>2009</td>
-            <td>R. P. Singh (DEC)</td>
-            <td>23</td>
-        </tr>
-        <tr>
-            <td>2010</td>
-            <td>Pragyan Ojha (DEC)</td>
-            <td>21</td>
-        </tr>
-        <tr>
-            <td>2011</td>
-            <td>Lasith Malinga (MI)</td>
-            <td>28</td>
-        </tr>
-        <tr>
-            <td>2012</td>
-            <td>Morne Morkel (DD)</td>
-            <td>25</td>
-        </tr>
-        <tr>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">2013</td>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">Dwayne Bravo (CSK)</td>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">32</td>
-        </tr>
-        <tr>
-            <td>2014</td>
-            <td>Mohit Sharma (CSK)</td>
-            <td>23</td>
-        </tr>
-        <tr>
-            <td>2015</td>
-            <td>Dwayne Bravo (CSK)</td>
-            <td>26</td>
-        </tr>
-        <tr>
-            <td>2016</td>
-            <td>Bhuvneshwar Kumar (SRH)</td>
-            <td>23</td>
-        </tr>
-        <tr>
-            <td>2017</td>
-            <td>Bhuvneshwar Kumar (SRH)</td>
-            <td>26</td>
-        </tr>
-        <tr>
-            <td>2018</td>
-            <td>Andrew Tye (KXIP)</td>
-            <td>24</td>
-        </tr>
-        <tr>
-            <td>2019</td>
-            <td>Imran Tahir (CSK)</td>
-            <td>26</td>
-        </tr>
-        <tr>
-            <td>2020</td>
-            <td>Kagiso Rabada (DC)</td>
-            <td>30</td>
-        </tr>
-        <tr>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">2021</td>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">Harshal Patel (RCB)</td>
-            <td style="font-weight: bolder; color: rgb(107, 11, 232);font-size: 13px;">32</td>
+{% macro cap_table(rows, measure) -%}
+<table class="ipl-table">
+  <thead>
+    <tr><th>Year</th><th>Player</th><th>{{ measure }}</th></tr>
+  </thead>
+  <tbody>
+    {% for year, player, value, peak in rows %}
+    <tr{% if peak %} class="is-peak is-peak--{{ 'orange' if measure == 'Runs' else 'purple' }}"{% endif %}>
+      <td>{{ year }}</td>
+      <td>{{ player }}</td>
+      <td>{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
 
-        </tr>
-        <tr>
-            <td>2022</td>
-            <td>Yuzvendra Chahal (RR)</td>
-            <td>27</td>
-        </tr>
-        <tr>
-            <td>2023</td>
-            <td>Mohammed Shami (GT)</td>
-            <td>28</td>
-        </tr>
-    </table>
-        </div>
+{% block content %}
+<div class="ipl">
+  <header class="ipl-mast">
+    <p class="ipl-mast__kicker">League desk</p>
+    <h1 class="ipl-mast__title">IPL</h1>
+    <p class="ipl-mast__lede">Champions, caps, longevity, finishes, and grounds.</p>
+  </header>
+
+  <nav class="ipl-jump" aria-label="IPL sections">
+    <a href="#champions">Champions</a>
+    <a href="#caps">Caps</a>
+    <a href="#longevity">Longevity</a>
+    <a href="#rankings">Finishes</a>
+    <a href="#stadiums">Stadiums</a>
+    <a href="#heatmap">Squad churn</a>
+  </nav>
+
+  <section class="ipl-section" id="champions">
+    <header class="ipl-section__head">
+      <h2>Champions</h2>
+      <p>CSK and Mumbai Indians lead with 5 titles each. KKR have 2. RR, Deccan, SRH, and GT have 1.</p>
+    </header>
+    <div class="ipl-honour">
+      <div>{% for year, team in champions[:8] %}{{ honour_row(year, team) }}{% endfor %}</div>
+      <div>{% for year, team in champions[8:] %}{{ honour_row(year, team) }}{% endfor %}</div>
     </div>
-    
+  </section>
 
-    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-    <div class="container1">
-        <div style="float: left; width: 50%;">
-            <h4 style="margin-bottom: 20px;">Players with the most number of matches:</h4>
-            <div class="table-container">
-                {{ most_matches | safe }}
-            </div>
+  <section class="ipl-section" id="caps">
+    <header class="ipl-section__head">
+      <h2>Orange &amp; Purple Cap</h2>
+      <p>Season leaders for runs and wickets. Peaks are marked.</p>
+    </header>
+    <div class="ipl-caps">
+      <div class="ipl-cap">
+        <h3>Orange Cap</h3>
+        <div class="ipl-table-wrap">
+          {{ cap_table(orange_cap[-8:]|reverse, 'Runs') }}
         </div>
-    
-        <div style="float: left; width: 50%;">
-            <h4  style="margin-bottom: 20px;">Players with the most number of different teams:</h4>
-            <div class="table-container">
-                {{ most_teams | safe }}
-            </div>
+        <details class="ipl-more">
+          <summary>Show earlier seasons <span>{{ orange_cap[:-8]|length }}</span></summary>
+          <div class="ipl-table-wrap">{{ cap_table(orange_cap[:-8]|reverse, 'Runs') }}</div>
+        </details>
+      </div>
+      <div class="ipl-cap">
+        <h3>Purple Cap</h3>
+        <div class="ipl-table-wrap">
+          {{ cap_table(purple_cap[-8:]|reverse, 'Wkts') }}
         </div>
-    
-        <div style="clear: both;"></div>
+        <details class="ipl-more">
+          <summary>Show earlier seasons <span>{{ purple_cap[:-8]|length }}</span></summary>
+          <div class="ipl-table-wrap">{{ cap_table(purple_cap[:-8]|reverse, 'Wkts') }}</div>
+        </details>
+      </div>
     </div>
-    
+  </section>
 
- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  <section class="ipl-section" id="longevity">
+    <header class="ipl-section__head">
+      <h2>Longevity</h2>
+      <p>Most matches played, and players who crossed the most franchises.</p>
+    </header>
+    <div class="ipl-split">
+      <article>
+        <h3>Most matches</h3>
+        <div class="ipl-table-stack">
+          <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_matches.initial | safe }}</div>
+          {% if most_matches.remaining %}
+          <details
+            class="ipl-more ipl-more--lazy"
+            data-ipl-table-url="{{ url_for('ipl_table_rows', table_key='most-matches') }}"
+            data-ipl-table-loaded="false"
+          >
+            <summary>Show {{ most_matches.remaining }} more players</summary>
+            <p class="ipl-table-status" data-ipl-table-status aria-live="polite"></p>
+            <div data-ipl-table-content></div>
+          </details>
+          {% endif %}
+        </div>
+      </article>
+      <article>
+        <h3>Most franchises</h3>
+        <div class="ipl-table-stack">
+          <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_teams.initial | safe }}</div>
+          {% if most_teams.remaining %}
+          <details
+            class="ipl-more ipl-more--lazy"
+            data-ipl-table-url="{{ url_for('ipl_table_rows', table_key='most-franchises') }}"
+            data-ipl-table-loaded="false"
+          >
+            <summary>Show {{ most_teams.remaining }} more players</summary>
+            <p class="ipl-table-status" data-ipl-table-status aria-live="polite"></p>
+            <div data-ipl-table-content></div>
+          </details>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  </section>
 
+  <section class="ipl-section" id="rankings">
+    <header class="ipl-section__head">
+      <h2>Season finishes</h2>
+      <p>C = champion · RU = runner-up · PO / SF = playoff / semi. Scroll sideways on small screens.</p>
+    </header>
+    <div class="ipl-table-wrap ipl-table-wrap--wide">
+      <table class="ipl-table ipl-table--compact">
+        <thead>
+          <tr>
+            <th>Team</th>
+            {% for y in ranking_years %}<th>{{ y }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for team, cells in rankings %}
+          <tr>
+            <th scope="row">
+              {% if team in ranking_links %}
+              <a href="{{ team_url(ranking_links[team]) }}">{{ team }}</a>
+              {% else %}
+              {{ team }}
+              {% endif %}
+            </th>
+            {% for cell in cells %}
+            <td{% if cell == 'C' %} class="is-champ"{% elif cell == 'RU' %} class="is-runner"{% elif cell == '–' %} class="is-empty"{% endif %}>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-
-    <div>
-        <h3>IPL Team Rankings</h3>
-
-       
-        <table class="team-rankings-table">
+  <section class="ipl-section" id="stadiums">
+    <header class="ipl-section__head">
+      <h2>Stadiums</h2>
+      <p>Grounds by IPL matches hosted.</p>
+    </header>
+    <div class="ipl-table-wrap">
+      <table class="ipl-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ground</th>
+            <th>City</th>
+            <th>Country</th>
+            <th>Matches</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ground, city, country, matches in stadiums[:8] %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ ground }}</td>
+            <td>{{ city }}</td>
+            <td>{{ country }}</td>
+            <td>{{ matches }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <details class="ipl-more">
+      <summary>Show {{ stadiums[8:]|length }} more grounds</summary>
+      <div class="ipl-table-wrap">
+        <table class="ipl-table">
+          <thead>
             <tr>
-                <th>Team</th>
-                <th>2008</th>
-                <th>2009</th>
-                <th>2010</th>
-                <th>2011</th>
-                <th>2012</th>
-                <th>2013</th>
-                <th>2014</th>
-                <th>2015</th>
-                <th>2016</th>
-                <th>2017</th>
-                <th>2018</th>
-                <th>2019</th>
-                <th>2020</th>
-                <th>2021</th>
-                <th>2022</th>
-                <th>2023</th>
+              <th>#</th>
+              <th>Ground</th>
+              <th>City</th>
+              <th>Country</th>
+              <th>Matches</th>
             </tr>
+          </thead>
+          <tbody>
+            {% for ground, city, country, matches in stadiums[8:] %}
             <tr>
-                <td>Chennai Super Kings</td>
-                <td>RU</td>
-                <td>SF</td>
-                <td>C</td>
-                <td>C</td>
-                <td>RU</td>
-                <td>RU</td>
-                <td>PO</td>
-                <td>RU</td>
-                <td>Suspended</td>
-                <td>C</td>
-                <td>7th</td>
-                <td>C</td>
-                <td>9th</td>
-                <td>C</td>
-                <td>9th</td>
-                <td>C</td>
+              <td>{{ loop.index + 8 }}</td>
+              <td>{{ ground }}</td>
+              <td>{{ city }}</td>
+              <td>{{ country }}</td>
+              <td>{{ matches }}</td>
             </tr>
-            <tr>
-                <td>Deccan Chargers</td>
-                <td>8th</td>
-                <td>C</td>
-                <td>4th</td>
-                <td>7th</td>
-                <td>8th</td>
-                <td>–</td>
-            </tr>
-            <tr>
-                <td>Delhi Capitals / Delhi Daredevils</td>
-                <td>SF</td>
-                <td>SF</td>
-                <td>5th</td>
-                <td>10th</td>
-                <td>PO</td>
-                <td>9th</td>
-                <td>8th</td>
-                <td>7th</td>
-                <td>6th</td>
-                <td>6th</td>
-                <td>8th</td>
-                <td>PO</td>
-                <td>RU</td>
-                <td>PO</td>
-                <td>5th</td>
-                <td>9th</td>
-            </tr>
-            <tr>
-                <td>Kolkata Knight Riders</td>
-                <td>6th</td>
-                <td>8th</td>
-                <td>6th</td>
-                <td>PO</td>
-                <td>C</td>
-                <td>7th</td>
-                <td>C</td>
-                <td>5th</td>
-                <td>PO</td>
-                <td>PO</td>
-                <td>PO</td>
-                <td>5th</td>
-                <td>RU</td>
-                <td>7th</td>
-                <td>7th</td>
-            </tr>
-            <tr>
-                <td>Mumbai Indians</td>
-                <td>5th</td>
-                <td>7th</td>
-                <td>RU</td>
-                <td>PO</td>
-                <td>PO</td>
-                <td>C</td>
-                <td>PO</td>
-                <td>C</td>
-                <td>5th</td>
-                <td>C</td>
-                <td>5th</td>
-                <td>C</td>
-                <td>C</td>
-                <td>5th</td>
-                <td>10th</td>
-            </tr>
-            <tr>
-                <td>Punjab Kings / Kings XI Punjab</td>
-                <td>SF</td>
-                <td>5th</td>
-                <td>8th</td>
-                <td>5th</td>
-                <td>6th</td>
-                <td>6th</td>
-                <td>RU</td>
-                <td>8th</td>
-                <td>8th</td>
-                <td>5th</td>
-                <td>7th</td>
-                <td>6th</td>
-                <td>6th</td>
-                <td>6th</td>
-                <td>8th</td>
-            </tr>
-            <tr>
-                <td>Rajasthan Royals</td>
-                <td>C</td>
-                <td>6th</td>
-                <td>7th</td>
-                <td>6th</td>
-                <td>7th</td>
-                <td>3rd</td>
-                <td>5th</td>
-                <td>4th</td>
-                <td>PO</td>
-                <td>4th</td>
-                <td>7th</td>
-                <td>8th</td>
-                <td>7th</td>
-                <td>2nd</td>
-                <td>5th</td>
-                <td>–</td>
-            </tr>
-            <tr>
-                <td>Royal Challengers Bangalore</td>
-                <td>7th</td>
-                <td>RU</td>
-                <td>3rd</td>
-                <td>RU</td>
-                <td>5th</td>
-                <td>5th</td>
-                <td>7th</td>
-                <td>PO</td>
-                <td>RU</td>
-                <td>8th</td>
-                <td>6th</td>
-                <td>8th</td>
-                <td>4th</td>
-                <td>4th</td>
-                <td>3rd</td>
-                <td>6th</td>
-            </tr>
-            <tr>
-                <td>Sunrisers Hyderabad</td>
-                <td>–</td>
-                <td>PO</td>
-                <td>6th</td>
-                <td>6th</td>
-                <td>C</td>
-                <td>PO</td>
-                <td>RU</td>
-                <td>PO</td>
-                <td>PO</td>
-                <td>8th</td>
-                <td>8th</td>
-                <td>10th</td>
-                <td>–</td>
-                <td>–</td>
-                <td>–</td>
-                <td>–</td>
-            </tr>
-            <tr>
-                <td>Gujarat Lions</td>
-                <td>–</td>
-                <td>PO</td>
-                <td>7th</td>
-                <td>–</td>
-            </tr>
-            <tr>
-                <td>Rising Pune Supergiant</td>
-                <td>–</td>
-                <td>7th</td>
-                <td>RU</td>
-                <td>–</td>
-            </tr>
-            <tr>
-                <td>Gujarat Titans</td>
-                <td>–</td>
-                <td>C</td>
-                <td>RU</td>
-            </tr>
-            <tr>
-                <td>Lucknow Super Giants</td>
-                <td>–</td>
-                <td>PO</td>
-                <td>PO</td>
-            </tr>
+            {% endfor %}
+          </tbody>
         </table>
-    </div>
+      </div>
+    </details>
+  </section>
 
+  <section class="ipl-section" id="heatmap">
+    <header class="ipl-section__head">
+      <h2>Squad churn</h2>
+      <p>Unique players used by each franchise across seasons.</p>
+    </header>
+    <figure class="ipl-heat">
+      <img
+        src="{{ url_for('ipl_squad_churn_chart') }}"
+        alt="Unique players per team by season"
+        loading="lazy"
+      >
+    </figure>
+  </section>
+</div>
+{% endblock %}
 
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-    <div>
-        <h3>Cricket Stadiums</h3>
-        <div class="stadium-table-container">   
-        <table class="stadium-table">
-            <tr>
-                <th>Ground</th>
-                <th>City</th>
-                <th>Country</th>
-                <th>Match Hosted</th>
-            </tr>
-            <tr>
-                <td>Wankhede Stadium</td>
-                <td>Mumbai</td>
-                <td>India</td>
-                <td>109</td>
-            </tr>
-            <tr>
-                <td>M Chinnaswamy Stadium</td>
-                <td>Bengaluru</td>
-                <td>India</td>
-                <td>88</td>
-            </tr>
-            <tr>
-                <td>Eden Gardens</td>
-                <td>Kolkata</td>
-                <td>India</td>
-                <td>86</td>
-            </tr>
-            <tr>
-                <td>Arun Jaitley Stadium</td>
-                <td>Delhi</td>
-                <td>India</td>
-                <td>84</td>
-            </tr>
-            <tr>
-                <td>MA Chidambaram Stadium</td>
-                <td>Chennai</td>
-                <td>India</td>
-                <td>76</td>
-            </tr>
-            <tr>
-                <td>Rajiv Gandhi International Stadium</td>
-                <td>Hyderabad</td>
-                <td>India</td>
-                <td>71</td>
-            </tr>
-            <tr>
-                <td>Punjab Cricket Association IS Bindra Stadium</td>
-                <td>Mohali, Chandigarh</td>
-                <td>India</td>
-                <td>60</td>
-            </tr>
-            <tr>
-                <td>Sawai Mansingh Stadium</td>
-                <td>Jaipur</td>
-                <td>India</td>
-                <td>52</td>
-            </tr>
-            <tr>
-                <td>Maharashtra Cricket Association Stadium</td>
-                <td>Pune</td>
-                <td>India</td>
-                <td>51</td>
-            </tr>
-            <tr>
-                <td>Dubai International Cricket Stadium</td>
-                <td>Dubai</td>
-                <td>United Arab Emirates</td>
-                <td>46</td>
-            </tr>
-            <tr>
-                <td>Dr DY Patil Sports Academy</td>
-                <td>Mumbai</td>
-                <td>India</td>
-                <td>37</td>
-            </tr>
-            <tr>
-                <td>Sheikh Zayed Stadium</td>
-                <td>Abu Dhabi</td>
-                <td>United Arab Emirates</td>
-                <td>37</td>
-            </tr>
-            <tr>
-                <td>Sharjah Cricket Stadium</td>
-                <td>Sharjah</td>
-                <td>United Arab Emirates</td>
-                <td>28</td>
-            </tr>
-            <tr>
-                <td>Narendra Modi Stadium</td>
-                <td>Ahmedabad</td>
-                <td>India</td>
-                <td>27</td>
-            </tr>
-            <tr>
-                <td>Brabourne Stadium</td>
-                <td>Mumbai</td>
-                <td>India</td>
-                <td>26</td>
-            </tr>
-            <tr>
-                <td>Kingsmead</td>
-                <td>Durban</td>
-                <td>South Africa</td>
-                <td>15</td>
-            </tr>
-            <tr>
-                <td>Barabati Stadium</td>
-                <td>Cuttack</td>
-                <td>India</td>
-                <td>13</td>
-            </tr>
-            <tr>
-                <td>Dr YS Rajasekhara Reddy Cricket Stadium</td>
-                <td>Visakhapatnam</td>
-                <td>India</td>
-                <td>13</td>
-            </tr>
-            <tr>
-                <td>Himachal Pradesh Cricket Association Stadium</td>
-                <td>Dharamsala</td>
-                <td>India</td>
-                <td>11</td>
-            </tr>
-            <tr>
-                <td>SuperSport Park</td>
-                <td>Centurion</td>
-                <td>South Africa</td>
-                <td>11</td>
-            </tr>
-            <tr>
-                <td>Saurashtra Cricket Association Stadium</td>
-                <td>Khandheri, Rajkot</td>
-                <td>India</td>
-                <td>10</td>
-            </tr>
-            <tr>
-                <td>Holkar Cricket Stadium</td>
-                <td>Indore</td>
-                <td>India</td>
-                <td>9</td>
-            </tr>
-            <tr>
-                <td>Wanderers Stadium</td>
-                <td>Johannesburg</td>
-                <td>South Africa</td>
-                <td>8</td>
-            </tr>
-            <tr>
-                <td>BRSABV Ekana Cricket Stadium</td>
-                <td>Lucknow</td>
-                <td>India</td>
-                <td>7</td>
-            </tr>
-            <tr>
-                <td>JSCA International Stadium Complex</td>
-                <td>Ranchi</td>
-                <td>India</td>
-                <td>7</td>
-            </tr>
-            <tr>
-                <td>Newlands</td>
-                <td>Cape Town</td>
-                <td>South Africa</td>
-                <td>7</td>
-            </tr>
-            <tr>
-                <td>St George's Park</td>
-                <td>Port Elizabeth</td>
-                <td>South Africa</td>
-                <td>7</td>
-            </tr>
-            <tr>
-                <td>Shaheed Veer Narayan Sing International Stadium</td>
-                <td>Raipur</td>
-                <td>India</td>
-                <td>6</td>
-            </tr>
-            <tr>
-                <td>Nehru Stadium (Kochi)</td>
-                <td>Kochi</td>
-                <td>India</td>
-                <td>5</td>
-            </tr>
-            <tr>
-                <td>Buffalo Park</td>
-                <td>East London</td>
-                <td>South Africa</td>
-                <td>4</td>
-            </tr>
-            <tr>
-                <td>Green Park</td>
-                <td>Kanpur</td>
-                <td>India</td>
-                <td>4</td>
-            </tr>
-            <tr>
-                <td>Diamond Oval</td>
-                <td>Kimberley</td>
-                <td>South Africa</td>
-                <td>3</td>
-            </tr>
-            <tr>
-                <td>Vidarbha Cricket Association Stadium</td>
-                <td>Nagpur</td>
-                <td>India</td>
-                <td>3</td>
-            </tr>
-            <tr>
-                <td>Barsapara Cricket Stadium</td>
-                <td>Guwahati</td>
-                <td>India</td>
-                <td>2</td>
-            </tr>
-            <tr>
-                <td>Mangaung Oval</td>
-                <td>Bloemfontein</td>
-                <td>South Africa</td>
-                <td>2</td>
-            </tr>
-        </table>
-        </div>
-    </div>
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-    <div class="container2">
-        <div class="heat-map-unique">
-            <img src="{{ url_for('static', filename='graph_images/total_unique_players_for_team_by_season.png') }}" alt="IPL">
-        </div>
-    </div>
-
-
-
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-    {% endblock %}
-
+{% block scripts %}
+<script src="{{ url_for('static', filename='ipl.js') }}"></script>
+{% endblock %}

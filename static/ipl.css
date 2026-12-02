@@ -1,304 +1,284 @@
-/* ipl.css */
+/* IPL — honour board, same restraint as Team */
 
-.content{
-    background-color: white;
+.page-ipl .cb-main {
+  width: min(1120px, calc(100% - 2rem));
 }
 
-.heading-logo-container {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-    
+.ipl {
+  color: var(--cb-ink);
+  padding-bottom: 1.5rem;
 }
 
-.ipl-logo img {
-    max-width: 150px;
-    max-height: 100px;
-    margin-left: 20px;
+.ipl-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin: 0 0 2rem;
 }
 
-/* Rest of your CSS styles */
-
-
-.winners-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    
+.ipl-jump a {
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: var(--cb-mute);
 }
 
-.winners-list {
-    list-style-type: none;
-    padding: 0;
+.ipl-jump a:hover {
+  color: var(--cb-signal-deep);
 }
 
-.winners-list li {
-    font-size: 18px;
-    margin: 10px;
+.ipl-section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
-.logos-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    border-color: black;
-    border-width: 5px;
-    
+.ipl-section__head {
+  margin-bottom: 0.95rem;
 }
 
-
-.logos-container img {
-    max-width: 100px;
-    margin: 0 0px;
+.ipl-section__head h2 {
+  font-family: var(--cb-font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.3rem;
 }
 
-.logo {
-    text-align: center;
-    margin: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.ipl-section__head p {
+  margin: 0;
+  color: var(--cb-mute);
+  font-size: 0.94rem;
+  font-weight: 600;
+  max-width: 58ch;
 }
 
-.logo img {
-    max-width: 50px;
-    max-height: 100px;
+.ipl-honour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+  border-top: 1px solid var(--cb-line);
 }
 
-.logo-year {
-    font-size: 14px;
-    margin-top: 5px;
+.ipl-honour__row {
+  display: grid;
+  grid-template-columns: 3.4rem 2.1rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--cb-line);
 }
 
-
-/* ipl.css */
-
-.runs-table {
-    width: 95%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 12px;
-    margin-bottom: 20px;
+.ipl-honour__year {
+  font-family: var(--cb-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.runs-table th, .runs-table td {
-    border: 1px solid #ddd;
-    padding: 6px;
-    text-align: center;
+.ipl-honour__row img {
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
 }
 
-.runs-table th {
-    background-color: darkgreen;
-    color: white;
-}
-.runs-table img {
-    max-width: 80px; /* Adjust the size as needed */
-    max-height: 40px;
-    border-radius: 50%; /* To make the image circular */
+.ipl-honour__row a,
+.ipl-honour__row span:last-child {
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
 }
 
-
-.container1 {
-    height:250px;
-    font-size: 10px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-
+.ipl-honour__row a:hover {
+  color: var(--cb-signal-deep);
 }
 
-
-.table-container {
-    height:350px;
-    overflow-x: auto;
-    padding: 1px;
-    box-sizing: border-box;
-    /* Style the table */
-    border-collapse: collapse;
-    width: 100%;
-    
+.ipl-caps,
+.ipl-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
-/* Table styles */
-.table-container table {
-    border-collapse: collapse;
-    width: 95%;
-    
+.ipl-cap h3,
+.ipl-split h3 {
+  font-family: var(--cb-font-display);
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.65rem;
 }
 
-/* Table cell styles */
-.table-container th,
-.table-container td {
-    padding: 12px;
-    border-bottom: 3px solid #ddd;
-    border-radius: 5px;
+.ipl-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--cb-line);
+  background: #fff;
 }
 
-/* Header cell styles */
-.table-container th {
-    text-align: center; /* Center horizontally */
-    vertical-align: middle; /* Center vertically */
-    padding: 12px;
-    border-bottom: 3px solid #ddd;
-    border-radius: 5px;
-    background-color:darkgreen;
-    color: #f7f7f7;
-    font-weight: bold;
+.ipl-table-stack {
+  display: grid;
+  gap: 0.55rem;
 }
 
-/* Hover effect for rows */
-.table-container tr:hover {
-    background-color: #f5f5f5;
-    transition: background-color 0.2s ease-in-out;
+.ipl-more {
+  margin-top: 0.55rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--cb-line);
 }
 
-/* Sticky header */
-.table-container thead {
-    position: sticky;
-    top: 0;
-    background-color: darkgreen;
-    z-index: 1;
-    text-align: center; 
-    align-items: center;
-    width:90px;
+.ipl-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cb-signal-deep);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 750;
+  list-style: none;
 }
 
-
-
-.team-rankings-table {
-    width: 95%;
-    border-collapse: collapse;
-    margin-top: 10px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    overflow: hidden;
-    font-size: 12px;
-}
-.team-rankings-table th,
-.team-rankings-table td {
-    border: 1px solid #ddd;
-    padding: 6px;
-    text-align: center;
-    font-weight: lighter;
-}
-.team-rankings-table th {
-    background-color:darkgreen;
-    color: white;
-    font-weight: bold;
-}
-.team-rankings-table tr:nth-child(even) {
-    background-color: #f7f7f7;
-}
-.team-rankings-table tr:hover {
-    background-color: #e0e0e0;
+.ipl-more summary::-webkit-details-marker {
+  display: none;
 }
 
-
-.stadium-table-container {
-    max-height: 250px;
-    overflow-y: auto;
-    margin-bottom: 20px;
-    position: relative;
-}
-.stadium-table {
-    width: 95%;
-    border-collapse: collapse;
-    margin-top: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-}
-.stadium-table th,
-.stadium-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: center;
-    font-size: 12px;
-    
-}
-.stadium-table th {
-    background-color:darkgreen;
-    color: white;
-    font-weight: bold;
-    position: sticky; /* Add position sticky */
-    top: 0; /* Stick to the top of the container */
-    z-index: 1; /* Ensure the header is above the table body */
+.ipl-more summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
-.stadium-table tr:nth-child(even) {
-    background-color: #f7f7f7;
-}
-.stadium-table tr:hover {
-    background-color: #e0e0e0;
+.ipl-more[open] summary::before {
+  content: "−";
 }
 
-.stadium-cell:first-child {
-    background-color: #333;
-    color: white;
-    font-weight: bold;
-    position:fixed;
+.ipl-more summary span {
+  color: var(--cb-mute);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
-
-.hat-trick-container {
-    max-height: 400px;
-    overflow-y: auto;
-    
+.ipl-more[open] .ipl-table-wrap {
+  margin-top: 0.55rem;
 }
 
-.hat-trick-table {
-    display: flex;
-    flex-direction: row;
-    background-color: white;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
-    overflow: hidden;
-    width: 97%;
-    margin-top: 20px;
-    height: 300px;
-    overflow: auto;
-    
+.ipl-table-status {
+  margin: 0.55rem 0;
+  color: var(--cb-mute);
+  font-size: 0.8rem;
+  font-weight: 650;
 }
 
-.hat-trick-row {
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid #ddd;
-    padding: 8px 0;
+.ipl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
 }
 
-.hat-trick-cell {
-    padding: 8px 12px;
-    text-align: center;
-    font-size: 11px;
+.ipl-table th,
+.ipl-table td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cb-line);
+  white-space: nowrap;
 }
 
-.hat-trick-cell:nth-child(odd) {
-    background-color: #f7f7f7;
+.ipl-table thead th {
+  background: var(--cb-surface-2);
+  font-weight: 750;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cb-mute);
 }
 
-.hat-trick-cell:hover {
-    background-color: #e0e0e0;
+.ipl-table tbody tr:last-child td,
+.ipl-table tbody tr:last-child th {
+  border-bottom: none;
 }
 
-.hat-trick-cell:first-child {
-    background-color: #3e41ce;
-    color: white;
-    font-weight: bold;
+.ipl-table tbody th {
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 1;
 }
 
-.container2 {
-    height: 550px;
-    font-size: 10px;
-    margin-top: 15px;
-    margin-bottom: 15px;
+.ipl-table tbody th a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.heat-map-unique img {
-    max-width: 100%; /* Ensure the image doesn't exceed the container's width */
-    max-height: 100%; /* Ensure the image doesn't exceed the container's height */
-    display: block; /* Remove any extra spacing around the image */
-    margin: 0 auto; /* Center the image horizontally within the container */
+.ipl-table tbody th a:hover {
+  color: var(--cb-signal-deep);
+}
+
+.ipl-table--compact th,
+.ipl-table--compact td {
+  padding: 0.4rem 0.42rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.ipl-table--compact th:first-child,
+.ipl-table--compact tbody th {
+  text-align: left;
+}
+
+.is-peak--orange {
+  font-weight: 750;
+  background: #fff4e8;
+}
+
+.is-peak--purple {
+  font-weight: 750;
+  background: #f3eefc;
+}
+
+.is-champ {
+  color: var(--cb-signal-deep);
+  font-weight: 800;
+}
+
+.is-runner {
+  font-weight: 700;
+}
+
+.is-empty {
+  color: rgba(20, 26, 46, 0.28);
+}
+
+.ipl-table-wrap--html table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.ipl-table-wrap--html th,
+.ipl-table-wrap--html td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--cb-line);
+  text-align: left;
+}
+
+.ipl-heat {
+  margin: 0;
+}
+
+.ipl-heat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--cb-line);
+}
+
+@media (max-width: 760px) {
+  .ipl-honour,
+  .ipl-caps,
+  .ipl-split {
+    grid-template-columns: 1fr;
+  }
 }

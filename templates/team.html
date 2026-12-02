@@ -1,109 +1,241 @@
-{% extends "index.html" %}
+{% extends "layout.html" %}
+{% from "macros/ui.html" import team_chart_figure %}
 
-{% block title %}Home Page{% endblock %}
-{% block heading %}CricSense{% endblock %}
+{% set ipl_teams = [
+  ('Chennai Super Kings', 'CSK', '#f7c600', '#121612'),
+  ('Punjab Kings', 'PBKS', '#d3122a', '#f6f8f5'),
+  ('Gujarat Titans', 'GT', '#1c2c4a', '#f6f8f5'),
+  ('Royal Challengers Bangalore', 'RCB', '#c41e24', '#f6f8f5'),
+  ('Kolkata Knight Riders', 'KKR', '#3b215d', '#f6f8f5'),
+  ('Mumbai Indians', 'MI', '#004ba0', '#f6f8f5'),
+  ('Sunrisers Hyderabad', 'SRH', '#e85d04', '#f6f8f5'),
+  ('Rajasthan Royals', 'RR', '#e11d74', '#f6f8f5'),
+  ('Lucknow Super Giants', 'LSG', '#1c6bba', '#f6f8f5'),
+  ('Delhi Capitals', 'DC', '#174ea6', '#f6f8f5')
+] %}
+{% set ns = namespace(short='CSK', accent='#f7c600', ink='#121612') %}
+{% for name, short, accent, ink in ipl_teams %}
+  {% if team_name == name %}
+    {% set ns.short = short %}
+    {% set ns.accent = accent %}
+    {% set ns.ink = ink %}
+  {% endif %}
+{% endfor %}
 
-{% block content %}
+{% block body_class %}page-team{% endblock %}
+{% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='team.css') }}">
-    <!-- Specific content for the page -->
-
-    
-    <div class="team-buttons">  
-        <h3 style="margin-bottom: 10px;">Select an IPL Team 👇</h3>
-            <!-- <button id="rpsg-button" class="team-button">Rising Pune Supergiant</button>
-            <button id="pw-button" class="team-button">Pune Warriors</button>
-            <button id="ktk-button" class="team-button">Kochi Tuskers Kerala</button> -->
-            <button id="csk-button" class="team-button">Chennai Super Kings</button>
-            <button id="pbks-button" class="team-button">Punjab Kings</button>
-            <button id="gt-button" class="team-button">Gujarat Titans</button>
-            <button id="rcb-button" class="team-button">Royal Challengers Bangalore</button>
-            <button id="kkr-button" class="team-button">Kolkata Knight Riders</button>
-            <button id="mi-button" class="team-button">Mumbai Indians</button>
-            <button id="srh-button" class="team-button">Sunrisers Hyderabad</button>
-            <button id="rr-button" class="team-button">Rajasthan Royals</button>
-            <button id="lsg-button" class="team-button">Lucknow Super Giants</button>
-            <button id="dc-button" class="team-button">Delhi Capitals</button>
-            <!-- <button id="gc-button" class="team-button">Gujarat Lions</button> -->
-            <!-- <button id="dch-button" class="team-button">Deccan Chargers</button> -->
-        
-        <!-- Add more buttons for other teams as needed -->
-
-        <!-- Add more buttons for other teams -->
-            
-        
-        <div class="container">
-
-            <div class="profile-container">
-                <img src="/static/team_logo/{{team_name}}.jpeg" alt="{{ team_name}}">
-           </div>
-
-            <div class="table-container">
-                {{ html1 | safe }}
-            </div>
-            
-        </div>
-
-
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-<h3 style="text-align: left; margin-left: 20px;">{{team_name}}: Players with most matches with franchise</h3>
-    <div class="table-container">
-        {{ html2 | safe }}
-    </div>
-
-<h3 style="text-align: left; margin-left: 20px;">{{team_name}}: Players with most seasons franchise</h3>
-
-    <div class="table-container">
-        {{ html3 | safe }}
-    </div>
-
-
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-        
-<h3 style="text-align: left; margin-left: 20px;">{{team_name}}: Avergae runs by the franchise each season</h3>
-
-        <div class="container1">
-            <img src="/static/graph_images_team/ave_runs_per_season_{{ team_name }}.png" alt="Runs Bar Plot">
-        </div>
-
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-<h3 style="text-align: left; margin-left: 20px;">{{team_name}}: Dismissals and wickets as per periods</h3>
-
-
-        <div class="container2">
-                <img src="/static/graph_images_team/avg_runs_per_period_{{ team_name }}.png" alt="Over SR Run Plot">
-        </div>
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-        <h3 style="text-align: left; margin-left: 20px;">{{team_name}}: Boxplots for runs across all seasons</h3>
-        <div class="container3">
-            <img src="/static/graph_images_team/boxplot_per_season_{{ team_name }}.png" alt="Balls per Plot">
-        </div>
-
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-        <div class="container3">
-                
-        </div>
-
-
-        <div class="container4">
-            <div class="bar-container4">
-                <img src="/static/graph_images/stadium_average_chart_{{ team_name }}.png" alt="Balls per Plot1">
-            </div>
-
-            <div class="line-container4">
-                <img src="/static/graph_images/opposition_average_chart_{{ team_name }}.png" alt="Balls per Plot2">
-            </div>
-        </div>
-
-    <script src="{{ url_for('static', filename='team.js') }}"></script> <!-- Link to your teams.js file -->
+<style>
+  .page-team { --team-accent: {{ ns.accent }}; --team-ink: {{ ns.ink }}; }
+</style>
 {% endblock %}
 
-    
+{% block main %}
+<main class="team-shell">
+  {% include "partials/breadcrumbs.html" %}
+  <header class="team-kit">
+    <nav class="team-picker" aria-label="Select franchise">
+      {% for name, short, accent, ink in ipl_teams %}
+      <a
+        class="team-pick{% if team_name == name %} is-active{% endif %}"
+        href="{{ team_url(name) }}"
+        data-team="{{ name }}"
+        data-slug="{{ name|lower|replace(' ', '-') }}"
+        {% if team_name == name %}aria-current="page"{% endif %}
+      >
+        <img
+          src="{{ url_for('static', filename='team_logo/' + name + '.jpeg') }}"
+          alt="{{ name }}"
+          width="40"
+          height="40"
+        >
+        <span>{{ short }}</span>
+      </a>
+      {% endfor %}
+    </nav>
 
+    <div class="team-kit__identity">
+      <img
+        class="team-kit__crest"
+        src="{{ url_for('static', filename='team_logo/' + team_name + '.jpeg') }}"
+        alt="{{ team_name }} logo"
+        width="128"
+        height="128"
+      >
+      <div>
+        <p class="team-kit__code">{{ ns.short }}</p>
+        <h1 class="team-kit__name">{{ team_name }}</h1>
+        {% if team_peaks %}
+        <dl class="team-kit__peaks" aria-label="Franchise season records">
+          <div>
+            <dt>Most runs in a season</dt>
+            <dd>
+              <a href="{{ player_url(team_peaks.batting.batter) }}">{{ team_peaks.batting.batter }}</a>
+              <span>{{ '{:,}'.format(team_peaks.batting.runs) }} runs · {{ team_peaks.batting.season }}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Most wickets in a season</dt>
+            <dd>
+              <a href="{{ player_url(team_peaks.bowling.bowler) }}">{{ team_peaks.bowling.bowler }}</a>
+              <span>{{ team_peaks.bowling.wickets }} wickets · {{ team_peaks.bowling.season }}</span>
+            </dd>
+          </div>
+        </dl>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="team-body">
+    <nav class="team-jump" aria-label="On this page">
+      <a href="#carriers">Carriers</a>
+      <a href="#honours">Honours</a>
+      <a href="#scoring">Charts</a>
+    </nav>
+
+    <section class="team-block" id="carriers">
+      <header class="team-block__head">
+        <h2>Season carriers</h2>
+        <p>Each row is that year’s leading run-scorer and wicket-taker in this jersey — the two names that carried the season.</p>
+      </header>
+
+      {% if season_leaders %}
+      <div class="team-scorebook" role="table" aria-label="Season leading batter and bowler">
+        <div class="team-scorebook__head" role="row">
+          <span>Season</span>
+          <span>Bat</span>
+          <span>Runs</span>
+          <span>Ball</span>
+          <span>Wkts</span>
+        </div>
+        {% for row in season_leaders %}
+        <div class="team-scorebook__row" role="row">
+          <span class="team-scorebook__year">{{ row.season }}</span>
+          <a class="team-scorebook__name" href="{{ player_url(row.batter) }}">{{ row.batter }}</a>
+          <span class="team-scorebook__num">{{ row.runs }}</span>
+          <a class="team-scorebook__name" href="{{ player_url(row.bowler) }}">{{ row.bowler }}</a>
+          <span class="team-scorebook__num">{{ row.wickets }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="team-empty">No season leaders for this franchise yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="team-block" id="honours">
+      <header class="team-block__head">
+        <h2>Honours XI</h2>
+        <p>The eleven who appeared most often, and the eleven who stayed the most seasons — a dressing-room board, not a dump of every squad member.</p>
+      </header>
+
+      <div class="team-honours">
+        <article class="team-board">
+          <h3>Most appearances</h3>
+          <ol>
+            {% for item in most_matches[:11] %}
+            <li>
+              <span class="team-board__rank">{{ '%02d'|format(loop.index) }}</span>
+              <a href="{{ player_url(item.player) }}">{{ item.player }}</a>
+              <span class="team-board__stat">{{ item.matches }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+          {% if most_matches|length > 11 %}
+          <details class="team-more">
+            <summary>Full appearance list</summary>
+            <ol start="12">
+              {% for item in most_matches[11:] %}
+              <li>
+                <span class="team-board__rank">{{ '%02d'|format(loop.index + 11) }}</span>
+                <a href="{{ player_url(item.player) }}">{{ item.player }}</a>
+                <span class="team-board__stat">{{ item.matches }}</span>
+              </li>
+              {% endfor %}
+            </ol>
+          </details>
+          {% endif %}
+        </article>
+
+        <article class="team-board">
+          <h3>Longest in the squad</h3>
+          <ol>
+            {% for item in longest_stints[:11] %}
+            <li>
+              <span class="team-board__rank">{{ '%02d'|format(loop.index) }}</span>
+              <a href="{{ player_url(item.player) }}">{{ item.player }}</a>
+              <span class="team-board__stat">{{ item.seasons }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+          {% if longest_stints|length > 11 %}
+          <details class="team-more">
+            <summary>Full tenure list</summary>
+            <ol start="12">
+              {% for item in longest_stints[11:] %}
+              <li>
+                <span class="team-board__rank">{{ '%02d'|format(loop.index + 11) }}</span>
+                <a href="{{ player_url(item.player) }}">{{ item.player }}</a>
+                <span class="team-board__stat">{{ item.seasons }}</span>
+              </li>
+              {% endfor %}
+            </ol>
+          </details>
+          {% endif %}
+        </article>
+      </div>
+    </section>
+
+    <section class="team-charts" id="scoring" aria-label="Team charts">
+      <header class="team-charts__head">
+        <h2>How they score</h2>
+        <p>Season totals first — then phase runs and wickets. Consistency sits underneath.</p>
+      </header>
+
+      {% if charts and charts.featured %}
+      <div class="team-chart-feature">
+        {{ team_chart_figure(charts.featured, team_name, featured=true) }}
+      </div>
+      {% endif %}
+
+      {% if charts and charts.primary %}
+      <div class="team-chart-grid">
+        {% for chart in charts.primary %}
+          {{ team_chart_figure(chart, team_name) }}
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if charts and charts.more %}
+      <details class="team-charts-more">
+        <summary>More charts <span>({{ charts.more|length }})</span></summary>
+        <div class="team-chart-grid team-chart-grid--more">
+          {% for chart in charts.more %}
+            {{ team_chart_figure(chart, team_name) }}
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    </section>
+
+    <section class="team-explore" aria-labelledby="team-explore-heading">
+      <header class="team-explore__head">
+        <h2 id="team-explore-heading">Keep exploring</h2>
+        <p>League marks, fantasy edges, and essays from the same desk.</p>
+      </header>
+      <div class="team-explore__desks">
+        <a href="{{ url_for('player') }}">Players</a>
+        <a href="{{ url_for('records') }}">IPL records</a>
+        <a href="{{ url_for('fantasy') }}">Fantasy desk</a>
+        <a href="{{ url_for('ipl') }}">IPL lens</a>
+        <a href="{{ url_for('blog') }}">Essays</a>
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='team.js') }}"></script>
+{% endblock %}

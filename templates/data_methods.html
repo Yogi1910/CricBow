@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block body_class %}page-data-methods{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='data-methods.css') }}">
+{% endblock %}
+
+{% block content %}
+{% include "partials/breadcrumbs.html" %}
+<article class="data-methods">
+  <header class="data-methods__head">
+    <p class="data-methods__kicker">The archive</p>
+    <h1>Data &amp; methods</h1>
+    <p class="data-methods__lede">Where CricBow's IPL numbers come from, what they count, and how current the archive is.</p>
+  </header>
+
+  <dl class="data-methods__coverage" aria-label="Current archive coverage">
+    <div><dt>Seasons</dt><dd>{{ first_season }}–{{ last_season }}</dd></div>
+    <div><dt>Season labels</dt><dd>{{ season_count }}</dd></div>
+    <div><dt>Matches</dt><dd>{{ '{:,}'.format(match_count) }}</dd></div>
+    <div><dt>Deliveries</dt><dd>{{ '{:,}'.format(delivery_count) }}</dd></div>
+    <div><dt>Latest match</dt><dd>{{ latest_match_date }}</dd></div>
+  </dl>
+
+  <section class="data-methods__section">
+    <h2>Source and coverage</h2>
+    <p>CricBow's player, team, and record statistics are built from the <a href="https://cricsheet.org/downloads/" rel="external">Cricsheet IPL JSON archive</a>. Raw match files are transformed into delivery-level and match-level datasets, then the site's derived tables are rebuilt from those files.</p>
+    <p>The season range and totals above describe the processed files currently serving this site. Cricsheet labels the delayed 2020 IPL as <code>2020/21</code>; CricBow assigns those matches to IPL 2020 and keeps the 2021 season separate.</p>
+  </section>
+
+  <section class="data-methods__section">
+    <h2>How to read the numbers</h2>
+    <p>Batting career runs sum runs credited to the batter; extras are not included in that figure. Match and team totals include extras. Boundary counts count deliveries where the batter scored four or six.</p>
+    <p>Season carriers show the leading batter and bowler for a franchise in each season, based on the player records in that team's matches. Each record board names its metric and any eligibility threshold; wicket totals follow the dismissal exclusions used by that statistic.</p>
+    <p>Team and venue spellings are normalized across historical names so records can be compared consistently. Ties, abandoned matches, incomplete scorecards, and source corrections may affect individual aggregates.</p>
+  </section>
+
+  <section class="data-methods__section">
+    <h2>Updates</h2>
+    <p>The archive is refreshed from Cricsheet JSON when the project data is rebuilt. The latest match date above is a better freshness signal than the page build date; newly published source files are not included until a rebuild is run.</p>
+  </section>
+</article>
+{% endblock %}

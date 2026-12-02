@@ -1,0 +1,41 @@
+<header class="cb-nav" role="banner">
+  <a class="cb-nav__brand" href="{{ url_for('home') }}" aria-label="{{ site_name }} home">
+    <img
+      src="{{ url_for('static', filename='team_logo/cricbow-mark.svg') }}"
+      alt=""
+      class="cb-nav__logo"
+      width="56"
+      height="56"
+    >
+    <span class="cb-nav__wordmark">{{ site_name }}</span>
+  </a>
+
+  <button
+    type="button"
+    class="cb-nav__toggle"
+    aria-expanded="false"
+    aria-controls="cb-nav-links"
+    data-nav-toggle
+  >
+    <span class="cb-nav__toggle-bars" aria-hidden="true"></span>
+    <span class="cb-nav__toggle-label">Menu</span>
+  </button>
+
+  <nav class="cb-nav__links" id="cb-nav-links" aria-label="Primary" data-nav-links>
+    {% set items = [
+      ('home', 'Home'),
+      ('player', 'Players'),
+      ('team', 'Teams'),
+      ('ipl', 'IPL'),
+      ('fantasy', 'Fantasy'),
+      ('records', 'Records'),
+      ('blog', 'Blog')
+    ] %}
+    {% for endpoint, label in items %}
+      <a
+        class="cb-nav__link{% if request.endpoint == endpoint %} is-active{% endif %}"
+        href="{{ url_for(endpoint) }}"
+      >{{ label }}</a>
+    {% endfor %}
+  </nav>
+</header>

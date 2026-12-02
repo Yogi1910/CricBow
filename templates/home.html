@@ -1,0 +1,242 @@
+{% extends "layout.html" %}
+{% from "macros/ui.html" import btn %}
+
+{% block body_class %}page-home{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home.css', v=asset_v) }}">
+{% endblock %}
+
+{% block main %}
+<main class="hm" data-home>
+
+  {# ---------- Hero ---------- #}
+  <section class="hm-hero" aria-labelledby="hm-title">
+    <div class="hm-hero__media" aria-hidden="true">
+      <img
+        src="{{ url_for('static', filename='home/hero-pitch.jpg') }}"
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      >
+    </div>
+    <div class="hm-hero__grid" aria-hidden="true"></div>
+    <div class="hm-hero__glow" aria-hidden="true"></div>
+
+    <div class="hm-hero__inner">
+      <div class="hm-hero__copy">
+        <p class="hm-kicker"><span class="hm-kicker__dot" aria-hidden="true"></span>{{ site_name }} &middot; IPL analytics desk</p>
+        <h1 class="hm-title" id="hm-title">
+          <span class="hm-title__line">Every ball.</span>
+          <span class="hm-title__line hm-title__line--hot">Every edge.</span>
+        </h1>
+        <p class="hm-lede">Ball-by-ball intelligence on every player, franchise and fantasy call in the IPL archive.</p>
+
+        <form class="hm-search" method="get" action="{{ url_for('player') }}" role="search" data-hm-search>
+          <label class="hm-search__label" for="hm-q">Search any player</label>
+          <div class="hm-search__field">
+            <svg class="hm-search__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input
+              id="hm-q"
+              type="search"
+              name="name"
+              placeholder="Kohli, Bumrah, Dhoni&hellip;"
+              autocomplete="off"
+              spellcheck="false"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="hm-suggest"
+              aria-autocomplete="list"
+              data-hm-input
+            >
+            <kbd class="hm-search__hint" aria-hidden="true">/</kbd>
+            <button type="submit" class="hm-search__go">Analyse</button>
+          </div>
+          <ul class="hm-suggest" id="hm-suggest" role="listbox" hidden data-hm-suggest></ul>
+        </form>
+
+        <p class="hm-chips" aria-label="Popular players">
+          <span class="hm-chips__label">Trending</span>
+          <a href="{{ player_url('V Kohli') }}">V Kohli</a>
+          <a href="{{ player_url('JJ Bumrah') }}">JJ Bumrah</a>
+          <a href="{{ player_url('MS Dhoni') }}">MS Dhoni</a>
+          <a href="{{ player_url('RG Sharma') }}">RG Sharma</a>
+        </p>
+      </div>
+
+      {% if highlights %}
+      <aside class="hm-board" aria-label="Record holders">
+        <header class="hm-board__head">
+          <span class="hm-board__live"><i aria-hidden="true"></i>Record holders</span>
+          <a href="{{ url_for('records') }}">All records</a>
+        </header>
+        <ul class="hm-board__rows">
+          {% for h in highlights %}
+          <li>
+            <a class="hm-board__row" data-accent="{{ h.accent }}" href="{{ url_for('records') }}#{{ h.id }}">
+              <span class="hm-board__cap">{{ h.caption }}</span>
+              <span class="hm-board__num" data-count="{{ h.raw }}">{{ h.value }}</span>
+              <span class="hm-board__who">{{ h.name }}<small>{{ h.unit or h.sub }}</small></span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ---------- Archive counters ---------- #}
+  {% if stats %}
+  <section class="hm-stats" aria-label="The archive in numbers">
+    <div class="hm-shell hm-stats__row">
+      {% for s in stats %}
+      <div class="hm-stat">
+        <span class="hm-stat__n" data-count="{{ s.value }}">{{ '{:,}'.format(s.value) }}</span>
+        <span class="hm-stat__l">{{ s.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {# ---------- Desks (bento) ---------- #}
+  <section class="hm-desks" id="tools" aria-labelledby="hm-desks-title">
+    <div class="hm-shell">
+      <header class="hm-sec" data-reveal>
+        <p class="hm-sec__kicker">Six desks</p>
+        <h2 id="hm-desks-title">One archive. Every angle.</h2>
+      </header>
+
+      <div class="hm-bento">
+        <a class="hm-tile hm-tile--players" data-accent="bat" data-reveal data-spot href="{{ url_for('player') }}">
+          <span class="hm-tile__no">01</span>
+          <svg class="hm-tile__art" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="hmg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 96 L30 78 L62 88 L96 54 L130 66 L166 30 L200 44 L236 18 L270 34 L320 8 L320 120 L0 120Z" fill="url(#hmg1)"/>
+            <path d="M0 96 L30 78 L62 88 L96 54 L130 66 L166 30 L200 44 L236 18 L270 34 L320 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          <h3>Players</h3>
+          <p>Career tables, season curves, venues and matchups for every name in the archive.</p>
+          <span class="hm-tile__go">Open a player</span>
+        </a>
+
+        <a class="hm-tile hm-tile--teams" data-accent="team" data-reveal data-spot href="{{ url_for('team') }}">
+          <span class="hm-tile__no">02</span>
+          <h3>Teams</h3>
+          <p>Season carriers, honours XI and innings by phase.</p>
+          <span class="hm-tile__go">Browse franchises</span>
+        </a>
+
+        <a class="hm-tile hm-tile--fantasy" data-accent="field" data-reveal data-spot href="{{ url_for('fantasy') }}">
+          <span class="hm-tile__no">03</span>
+          <h3>Fantasy</h3>
+          <p>H2H, grounds and last-five form &mdash; your edge before lock.</p>
+          <span class="hm-tile__go">Open the desk</span>
+        </a>
+
+        <a class="hm-tile hm-tile--records" data-accent="bowl" data-reveal data-spot href="{{ url_for('records') }}">
+          <span class="hm-tile__no">04</span>
+          <svg class="hm-tile__art hm-tile__art--bars" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="0" y="6" width="160" height="9" opacity=".9"/>
+              <rect x="0" y="22" width="124" height="9" opacity=".6"/>
+              <rect x="0" y="38" width="96" height="9" opacity=".4"/>
+              <rect x="0" y="54" width="66" height="9" opacity=".25"/>
+            </g>
+          </svg>
+          <h3>Records</h3>
+          <p>{% if total_boards %}{{ total_boards }} leaderboards{% else %}Leaderboards{% endif %} for runs, wickets, scores and fielding.</p>
+          <span class="hm-tile__go">Read the book</span>
+        </a>
+
+        <a class="hm-tile hm-tile--ipl" data-accent="bat" data-reveal data-spot href="{{ url_for('ipl') }}">
+          <span class="hm-tile__no">05</span>
+          <h3>IPL lens</h3>
+          <p>Champions, caps, longevity and grounds.</p>
+          <span class="hm-tile__go">Enter the lens</span>
+        </a>
+
+        <a class="hm-tile hm-tile--blog" data-accent="team" data-reveal data-spot href="{{ url_for('blog') }}">
+          <span class="hm-tile__no">06</span>
+          <h3>Blog</h3>
+          <p>Evergreen essays on format, fielding and the game&rsquo;s bigger arcs.</p>
+          <span class="hm-tile__go">Start reading</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Franchise rail ---------- #}
+  {% if franchises %}
+  <section class="hm-teams" aria-labelledby="hm-teams-title">
+    <div class="hm-shell">
+      <header class="hm-sec hm-sec--row" data-reveal>
+        <div>
+          <p class="hm-sec__kicker">Franchises</p>
+          <h2 id="hm-teams-title">Pick a side.</h2>
+        </div>
+        <a class="hm-link" href="{{ url_for('team') }}">All teams</a>
+      </header>
+    </div>
+    <div class="hm-rail" data-rail>
+      <ul class="hm-rail__track">
+        {% for pass in (0, 1) %}
+        {% for f in franchises %}
+        <li class="hm-rail__item"{% if pass %} aria-hidden="true"{% endif %}>
+          <a href="{{ f.url }}"{% if pass %} tabindex="-1"{% endif %}>
+            <img src="{{ url_for('static', filename=f.logo) }}" alt="" width="64" height="64" loading="lazy">
+            <span>{{ f.name }}</span>
+          </a>
+        </li>
+        {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {# ---------- Proof ---------- #}
+  <section class="hm-proof" id="sample" aria-labelledby="hm-proof-title">
+    <div class="hm-shell hm-proof__grid">
+      <div class="hm-proof__copy" data-reveal>
+        <p class="hm-sec__kicker">See the product</p>
+        <h2 id="hm-proof-title">Charts, not a wall of tables.</h2>
+        <p>Every player page turns raw deliveries into season form, venue reads and matchup edges you can act on.</p>
+        <div class="hm-proof__actions">
+          {{ btn(player_url('V Kohli'), 'View V Kohli', 'primary') }}
+          {{ btn(team_url('Mumbai Indians'), 'View a franchise', 'quiet') }}
+        </div>
+      </div>
+      <figure class="hm-window" data-reveal>
+        <div class="hm-window__bar" aria-hidden="true"><i></i><i></i><i></i><span>cricbow / player / v-kohli</span></div>
+        <img
+          src="{{ url_for('static', filename='graph_images/runs_per_season_bar_plot_V Kohli.png') }}"
+          alt="Sample chart: V Kohli runs by season"
+          width="900"
+          height="480"
+          loading="lazy"
+        >
+        <figcaption>Sample &mdash; V Kohli runs by season</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {# ---------- Closing CTA ---------- #}
+  <section class="hm-cta" aria-labelledby="hm-cta-title">
+    <div class="hm-cta__glow" aria-hidden="true"></div>
+    <div class="hm-shell hm-cta__inner" data-reveal>
+      <h2 id="hm-cta-title">Start with a name.</h2>
+      <p>Pick a player, a franchise or a record &mdash; the archive does the rest.</p>
+      <div class="hm-cta__actions">
+        {{ btn(url_for('player'), 'Open a player', 'primary') }}
+        {{ btn(url_for('records'), 'Browse records', 'quiet') }}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='home.js', v=asset_v) }}"></script>
+{% endblock %}

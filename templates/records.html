@@ -1,169 +1,147 @@
+{% extends "layout.html" %}
 
-<!-- static/others.html -->
+{% block body_class %}page-records{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='records.css', v=asset_v) }}">
+{% endblock %}
 
-{% extends "index2.html" %}
+{% block main %}
+<main class="rb" data-records>
 
-{% block title %}Others Page{% endblock %}
-{% block heading %}CricSense - Records{% endblock %}
+  <section class="rb-hero" aria-labelledby="rb-title">
+    <div class="rb-hero__grid" aria-hidden="true"></div>
+    <div class="rb-hero__glow" aria-hidden="true"></div>
 
-{% block content %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='records.css') }}">
-    <h1>Records</h1>
-        
-    <!-- Button sections for IPL, ODI, and Test Matches -->
-    <div class="button-section">
-        <button onclick="showIPL()" style="background-color: rgb(154, 154, 175); font-weight: bold;"">IPL</button>
-        <button id="odiButton" onclick="showODI()">ODI</button>
-        <button onclick="showTestMatches()">Test Matches</button>
+    <div class="rb-hero__inner">
+      <div class="rb-hero__copy">
+        <p class="rb-brand">CricBow</p>
+        <h1 class="rb-title" id="rb-title">Records</h1>
+        <p class="rb-lede">{{ total_boards }} leaderboards from every ball in the archive.</p>
+        <label class="rb-search">
+          <span class="rb-search__label">Search</span>
+          <span class="rb-search__field">
+            <input type="search" placeholder="Kohli, Mumbai, hat-trick…" autocomplete="off" data-rb-search>
+            <kbd class="rb-search__hint" aria-hidden="true">/</kbd>
+          </span>
+        </label>
+      </div>
+
+      <div class="rb-stage" data-rb-stage data-accent="{{ stage[0].accent if stage else 'bat' }}">
+        {% for s in stage %}
+        <a
+          class="rb-stage__slide{% if loop.first %} is-on{% endif %}"
+          data-accent="{{ s.accent }}"
+          href="#{{ s.id }}"
+          data-slide="{{ loop.index0 }}"
+          {% if not loop.first %}aria-hidden="true" tabindex="-1"{% endif %}
+        >
+          <span class="rb-stage__caption">{{ s.caption }}</span>
+          <span class="rb-stage__num" data-raw="{{ s.raw }}">{{ s.value }}</span>
+          <span class="rb-stage__meta">
+            <span class="rb-stage__unit">{{ s.unit or 'mark' }}</span>
+            <span class="rb-stage__who">{{ s.name }}{% if s.sub %}<small>{{ s.sub }}</small>{% endif %}</span>
+          </span>
+        </a>
+        {% endfor %}
+        <div class="rb-stage__dots" role="tablist" aria-label="Featured records">
+          {% for s in stage %}
+          <button
+            type="button"
+            class="rb-dot{% if loop.first %} is-on{% endif %}"
+            data-accent="{{ s.accent }}"
+            data-dot="{{ loop.index0 }}"
+            aria-label="{{ s.caption }}"
+          ></button>
+          {% endfor %}
+        </div>
+      </div>
     </div>
-    
-    
-    <div class="containers-wrapper1">
+  </section>
 
-       
-        <!-- First container for existing tables -->
-        <div class="table-container">
-            <h3>Batting Records</h3>
-    
-            <h4 id="#most-runs">Most Runs</h4>
-            <div class="table-wrapper">
-                {{ most_runs_html | safe }}
-            </div>
-    
-            <h4>Highest Scores</h4>
-            <div class="table-wrapper" id="#highest-individual-score">           
-                {{ highest_scores_html | safe }}
-            </div>
-    
-            <h4>Most Hundreds</h4>
-            <div class="table-wrapper" id="#most-centuries"> 
-                {{ most_hundreds_html | safe }}
-            </div>
-    
-            <h4>Fastest Fifty</h4>
-            <div class="table-wrapper" id="#fastest-fifty">            
-                {{ fastest_fifty_html | safe }}
-            </div>
-    
-            <h4>Most Fours</h4>
-            <div class="table-wrapper" id="#most-fours">            
-                {{ most_fours_html | safe }}
-            </div>
-            
-            <h4 id="#most-sixes">Most Sixes</h4>
-            <div class="table-wrapper" >            
-                {{ most_sixes_html | safe }}
-            </div>
-        </div>
-
-        <!-- Second container -->
-        <div class="table-container">
-            <h3>Bowling Records</h3>
-    
-            <h4 id="#most-wickets">Most Wickets</h4>
-            <div class="table-wrapper">
-                {{ most_wickets_html | safe }}
-            </div>
-    
-            <h4 id = "#best-bowling">Best Bowling Figures</h4>
-            <div class="table-wrapper">           
-                {{ best_figures_html | safe }}
-            </div>
-    
-            <h4 id="#best-bowling-average">Best Bowling Averages</h4>
-            <div class="table-wrapper" > 
-                {{ best_bowling_averages_html | safe }}
-            </div>
-    
-            <h4 id="best-bowling-sr">Best Bowling SR</h4>
-            <div class="table-wrapper" >            
-                {{ best_bowling_sr_html | safe }}
-            </div>
-            
-            <h4 id="best-bowling-economy">Best Bowling Economy</h4>
-            <div class="table-wrapper" >            
-                {{ best_bowling_economy_html | safe }}
-            </div>
-
-            <h4 id="#four-plus-wickets">Most 4+ wicket hauls</h4>
-            <div class="table-wrapper" >            
-                {{ four_plus_wickets_html | safe }}
-            </div>
-
-            <h4 id="#hat-tricks">Hat tricks</h4>
-            <div class="table-wrapper" >            
-                {{ hat_tricks_html | safe }}
-            </div>
-    
-            
-        </div>
+  <nav class="rb-telemetry" aria-label="Record disciplines">
+    <div class="rb-telemetry__inner">
+      <span class="rb-telemetry__stat">
+        <span class="rb-telemetry__n">{{ total_boards }}</span>
+        <span class="rb-telemetry__l">boards</span>
+      </span>
+      <span class="rb-telemetry__sep" aria-hidden="true"></span>
+      {% for g in groups %}
+      <a class="rb-telemetry__link" data-accent="{{ g.accent }}" href="#{{ g.id }}">{{ g.title }}</a>
+      {% endfor %}
     </div>
+  </nav>
 
-
-
-    <div class="containers-wrapper2">
-        <!-- Third container -->
-        <div class="table-container">
-            <h3>Team Records</h3>
-    
-            <h4 id="#highest-innings-total">Highest Innings Total</h4>
-            <div class="table-wrapper">
-                {{ highest_innings_totals_html | safe }}
-            </div>
-
-            <h4 id="#teams-with-most-matchesl">Teams with most matches</h4>
-            <div class="table-wrapper">
-                {{ most_matches_teams_html | safe }}
-            </div>
-
-            <h4 id="#most-matches-against">Most matches between teams</h4>
-            <div class="table-wrapper">
-                {{ most_head_to_head_html | safe }}
-            </div>
-
-            <h4 id="#biggest-victories">Biggest victory margins (runs)</h4>
-            <div class="table-wrapper">
-                {{ biggest_victories_html | safe }}
-            </div>
-
-            <h4 id="#best-win-per-teams">Best win percentage</h4>
-            <div class="table-wrapper">
-                {{ best_win_per_html | safe }}
-            </div>
-    
-        
+  <div class="rb-wrap">
+    <aside class="rb-rail" aria-label="Jump to a record">
+      <p class="rb-rail__label">Index</p>
+      <div class="rb-rail__inner">
+        {% for g in groups %}
+        <div class="rb-rail__group" data-accent="{{ g.accent }}">
+          <a class="rb-rail__head" href="#{{ g.id }}" data-spy="{{ g.id }}">{{ g.title }}</a>
+          <ul>
+            {% for b in g.boards %}
+            <li><a href="#{{ b.id }}" data-spy="{{ b.id }}">{{ b.title }}</a></li>
+            {% endfor %}
+          </ul>
         </div>
+        {% endfor %}
+      </div>
+    </aside>
 
+    <div class="rb-content">
+      <p class="rb-empty" data-rb-empty hidden>No records match that search.</p>
 
-        <div class="table-container">
-            <h3>Fielding Records</h3>
-    
-            <h4 id="#most-catches">Most catches taken by fielders</h4>
-            <div class="table-wrapper">
-                {{ most_catches_html | safe }}
-            </div>
+      {% for g in groups %}
+      <section class="rb-group" id="{{ g.id }}" data-accent="{{ g.accent }}" data-group data-reveal>
+        <header class="rb-group__head">
+          <span class="rb-group__no">{{ '%02d' % loop.index }}</span>
+          <div class="rb-group__copy">
+            <h2>{{ g.title }}</h2>
+            <p>{{ g.blurb }}</p>
+          </div>
+        </header>
 
+        <div class="rb-boards">
+          {% for b in g.boards %}
+          <article class="rb-board" id="{{ b.id }}" data-board data-reveal>
+            <header class="rb-board__head">
+              <h3>{{ b.title }}</h3>
+              <span class="rb-board__meta">{{ 'Lower is better' if b.lower else 'Top ' ~ b.total }}</span>
+            </header>
 
-            <h4 id="#most-stumped">Most stumped players</h4>
-            <div class="table-wrapper">
-                {{ most_stumped_html | safe }}
-            </div>
+            <ol class="rb-rows">
+              {% for r in b.rows %}
+              <li
+                class="rb-row{% if r.rank == 1 %} is-champ{% endif %}{% if r.hidden %} is-extra{% endif %}"
+                data-row
+                data-text="{{ (r.name ~ ' ' ~ r.sub) | lower }}"
+                {% if r.width is not none %}style="--w: {{ r.width }}%"{% endif %}
+              >
+                <span class="rb-row__rank">{{ '%02d' % r.rank }}</span>
+                <span class="rb-row__who">
+                  {% if r.href %}<a href="{{ r.href }}">{{ r.name }}</a>{% else %}<span>{{ r.name }}</span>{% endif %}
+                  {% if r.sub %}<small>{{ r.sub }}</small>{% endif %}
+                </span>
+                <span class="rb-row__val">{{ r.value }}</span>
+              </li>
+              {% endfor %}
+            </ol>
 
-            <h4 id="#most-stumped">Most stumpings by wicket Keepers</h4>
-            <div class="table-wrapper">
-                {{ most_stumping_html | safe }}
-            </div>
-
-            <h4 id="#most-run-out">Most run out players</h4>
-            <div class="table-wrapper">
-                {{ most_run_out_html | safe }}
-            </div>
-    
+            {% if b.hidden_count %}
+            <button type="button" class="rb-more" data-more aria-expanded="false">
+              <span data-more-label>Show all {{ b.total }}</span>
+            </button>
+            {% endif %}
+          </article>
+          {% endfor %}
         </div>
-
-
-        
+      </section>
+      {% endfor %}
     </div>
+  </div>
+</main>
+{% endblock %}
 
-    <script src="{{ url_for('static', filename='records.js') }}"></script>
+{% block scripts %}
+<script src="{{ url_for('static', filename='records.js', v=asset_v) }}"></script>
 {% endblock %}
