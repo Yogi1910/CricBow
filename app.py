@@ -1,7 +1,9 @@
-from flask import Flask, render_template, request, jsonify, Response, url_for, redirect, abort
+from flask import Flask, render_template, request, jsonify, Response, url_for, redirect, abort, send_file
 import logging
 import os
 import re
+from pathlib import Path
+from copy import deepcopy
 from bs4 import BeautifulSoup
 from urllib.parse import quote
 
@@ -36,7 +38,7 @@ from data_preparation import plot_runs_warm,plot_boundaries_for_player, generate
 from data_preparation import plotly_runs_by_season_figure, season_runs_insight
 
 
-from ipl import get_top_players, get_players_df_with_most_teams
+from ipl import get_top_players, get_players_df_with_most_teams, generate_squad_churn_chart
 
 from team import generate_top_players_table, get_players_df_with_most_seasons_for_team, get_top_players_for_team
 
@@ -73,16 +75,15 @@ SEO_PAGES = {
     "home": {
         "page_title": "IPL stats, fantasy edges & records",
         "page_description": (
-            "CricBow is an IPL analytics desk built from ball-by-ball data: "
-            "player careers, team season patterns, fantasy matchups, stadium leanings, "
-            "and all-time records — without the clutter."
+            "Explore IPL ball-by-ball stats, player careers, team trends, fantasy matchups, "
+            "and league records in one cricket analytics desk."
         ),
     },
     "player": {
         "page_title": "IPL player statistics",
         "page_description": (
-            "Explore IPL batting and bowling careers, venue splits, opposition "
-            "matchups, and form charts for every tracked player."
+            "Search IPL player stats, career splits, season charts, venues, and opposition "
+            "matchups. Browse profiles from every season in the archive."
         ),
     },
     "team": {
@@ -113,6 +114,13 @@ SEO_PAGES = {
         "page_title": "Cricket blog & essays",
         "page_description": (
             "Evergreen cricket essays from the CricBow desk — lasting ideas, not match-day noise."
+        ),
+    },
+    "data_methods": {
+        "page_title": "IPL data and methods",
+        "page_description": (
+            "Learn how CricBow sources IPL ball-by-ball data, defines statistics, "
+            "and updates player, team, and record pages."
         ),
     },
 }
@@ -365,6 +373,50 @@ def home():
     )
 
 
+@app.route("/data-methods")
+def data_methods():
+    deliveries = get_all_matches()
+    match_info = get_all_match_info()
+    seasons = sorted(
+        {str(match.get("season")) for match in match_info.values() if match.get("season")},
+        key=int,
+    )
+    dates = [str(value) for value in deliveries["start_date"].dropna() if str(value)]
+    latest_match_date = max(dates) if dates else "Unavailable"
+    canonical = url_for("data_methods", _external=True)
+    description = SEO_PAGES["data_methods"]["page_description"]
+    crumbs, crumb_ld = make_breadcrumbs(
+        ("Home", url_for("home", _external=True)),
+        ("Data & methods", canonical),
+    )
+    return render_template(
+        "data_methods.html",
+        first_season=seasons[0] if seasons else "Unavailable",
+        last_season=seasons[-1] if seasons else "Unavailable",
+        season_count=len(seasons),
+        match_count=len(match_info),
+        delivery_count=len(deliveries),
+        latest_match_date=latest_match_date,
+        page_title=SEO_PAGES["data_methods"]["page_title"],
+        page_description=description,
+        canonical_url=canonical,
+        breadcrumbs=crumbs,
+        breadcrumb_data=crumb_ld,
+        structured_data={
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "IPL data and methods",
+            "description": description,
+            "url": canonical,
+            "about": {
+                "@type": "Dataset",
+                "name": "CricBow IPL ball-by-ball archive",
+                "isBasedOn": "Cricsheet IPL JSON",
+            },
+        },
+    )
+
+
 @app.route('/robots.txt')
 def robots_txt():
     root = request.url_root.rstrip("/")
@@ -387,6 +439,7 @@ def sitemap_xml():
         f"{root}/fantasy",
         f"{root}/records",
         f"{root}/blog",
+        f"{root}/data-methods",
     ]
     for slug in _player_slug_maps()[0].values():
         locs.append(f"{root}/player/{quote(slug, safe='-')}")
@@ -709,6 +762,7 @@ def _render_player_hub():
         player_name="",
         unresolved=True,
         is_hub=True,
+        popular_players=("V Kohli", "RG Sharma", "JJ Bumrah", "MS Dhoni", "S Dhawan", "YS Chahal"),
         candidates=[],
         html_table="",
         html_table1="",
@@ -750,9 +804,51 @@ def _render_player_unresolved(raw_name: str, candidates):
     )
 
 
+def _career_total_values(table_html):
+    table = BeautifulSoup(table_html, "html.parser").find("table")
+    if table is None:
+        return {}
+
+    headers = [cell.get_text(" ", strip=True) for cell in table.select("thead th")]
+    for row in table.select("tbody tr"):
+        cells = row.find_all(["th", "td"], recursive=False)
+        if cells and cells[0].get_text(" ", strip=True).lower() == "total":
+            return {
+                header: cell.get_text(" ", strip=True)
+                for header, cell in zip(headers[1:], cells[1:])
+                if header
+            }
+    return {}
+
+
 def _render_player_profile(player_name: str):
     html_table = _batsmen_html(player_name)
     html_table1 = _bowler_html(player_name)
+    batting_totals = _career_total_values(html_table)
+    bowling_totals = _career_total_values(html_table1)
+
+    try:
+        batting_runs = int(float(batting_totals.get("Runs", 0)))
+        bowling_wickets = int(float(bowling_totals.get("Wkts", 0)))
+    except (TypeError, ValueError):
+        batting_runs = bowling_wickets = 0
+
+    if batting_runs >= bowling_wickets:
+        profile_stats_label = "Batting career"
+        profile_stats = [
+            {"label": "Runs", "value": f"{batting_runs:,}", "discipline": "bat"},
+            {"label": "Average", "value": batting_totals.get("Avg", "0"), "discipline": "bat"},
+            {"label": "Strike rate", "value": batting_totals.get("SR", "0"), "discipline": "bat"},
+            {"label": "100s", "value": batting_totals.get("100+", "0"), "discipline": "bat"},
+        ]
+    else:
+        profile_stats_label = "Bowling career"
+        profile_stats = [
+            {"label": "Wickets", "value": str(bowling_wickets), "discipline": "bowl"},
+            {"label": "Economy", "value": bowling_totals.get("Econ", "0"), "discipline": "bowl"},
+            {"label": "Average", "value": bowling_totals.get("Avg", "0"), "discipline": "bowl"},
+            {"label": "5-wicket hauls", "value": bowling_totals.get("5W", "0"), "discipline": "bowl"},
+        ]
 
     players = get_all_players()
     player_info = players[players["player"] == player_name]
@@ -796,6 +892,8 @@ def _render_player_profile(player_name: str):
         debut=debut,
         charts=charts,
         photo_exists=photo_exists,
+        profile_stats_label=profile_stats_label,
+        profile_stats=profile_stats,
         related_teammates=related,
         page_title=f"{player_name} IPL statistics",
         page_description=(
@@ -1010,6 +1108,11 @@ def team_profile(slug):
         return redirect(url_for("team_profile", slug=canonical_slug), code=301)
 
     season_leaders, most_matches, longest_stints = _cached_team_page(team_name)
+    peak_batting = max(season_leaders, key=lambda row: row["runs"], default=None)
+    peak_bowling = max(season_leaders, key=lambda row: row["wickets"], default=None)
+    team_peaks = None
+    if peak_batting and peak_bowling:
+        team_peaks = {"batting": peak_batting, "bowling": peak_bowling}
     canonical = team_url(team_name, external=True)
     crumbs, crumb_ld = make_breadcrumbs(
         ("Home", url_for("home", _external=True)),
@@ -1019,6 +1122,7 @@ def team_profile(slug):
     return render_template(
         "team.html",
         season_leaders=season_leaders,
+        team_peaks=team_peaks,
         team_name=team_name,
         most_matches=most_matches,
         longest_stints=longest_stints,
@@ -1045,10 +1149,56 @@ def team_profile(slug):
 
 
 
+def _split_html_table(table_html: str, visible_rows: int = 8, *, include_more: bool = True):
+    soup = BeautifulSoup(table_html, "html.parser")
+    table = soup.find("table")
+    if table is None:
+        return {"initial": table_html, "more": "", "remaining": 0}
+
+    tbody = table.find("tbody")
+    if tbody is None:
+        return {"initial": str(table), "more": "", "remaining": 0}
+
+    rows = tbody.find_all("tr", recursive=False)
+    if len(rows) <= visible_rows:
+        return {"initial": str(table), "more": "", "remaining": 0}
+
+    more_html = ""
+    if include_more:
+        more_table = deepcopy(table)
+        more_rows = more_table.select("tbody > tr")
+        for row in more_rows[:visible_rows]:
+            row.decompose()
+        more_html = str(more_table)
+
+    for row in rows[visible_rows:]:
+        row.extract()
+
+    return {
+        "initial": str(table),
+        "more": more_html,
+        "remaining": len(rows) - visible_rows,
+    }
+
+
+@app.route("/ipl/table/<table_key>")
+def ipl_table_rows(table_key):
+    table_loaders = {
+        "most-matches": get_top_players,
+        "most-franchises": get_players_df_with_most_teams,
+    }
+    loader = table_loaders.get(table_key)
+    if loader is None:
+        abort(404)
+
+    table = _split_html_table(loader())
+    return Response(table["more"], mimetype="text/html")
+
+
 @app.route('/ipl')
 def ipl():
-    most_matches = get_top_players()
-    most_teams = get_players_df_with_most_teams()
+    most_matches = _split_html_table(get_top_players(), include_more=False)
+    most_teams = _split_html_table(get_players_df_with_most_teams(), include_more=False)
     return render_template(
         'ipl.html',
         most_matches=most_matches,
@@ -1059,6 +1209,25 @@ def ipl():
             "season finishes, and stadiums on CricBow."
         ),
     )
+
+
+@app.route("/ipl/squad-churn.png")
+def ipl_squad_churn_chart():
+    chart_path = (
+        Path(app.root_path)
+        / "static"
+        / "graph_images"
+        / "total_unique_players_for_team_by_season.png"
+    )
+    if not chart_path.is_file():
+        if not GENERATE_CHARTS_ON_REQUEST:
+            abort(404)
+        try:
+            generate_squad_churn_chart(chart_path)
+        except Exception:
+            log.exception("Squad churn chart generation failed")
+            abort(500)
+    return send_file(chart_path, mimetype="image/png", max_age=86400)
 
 
 def _name_arg(key: str, default: str) -> str:
@@ -1157,8 +1326,8 @@ def _extract_html_body(content: str) -> str:
     body = soup.body
     if body is None:
         return content
-    # Drop meta/title chrome already shown by the page template
-    for node in body.select("title"):
+    # Drop chrome rendered by the page template instead.
+    for node in body.select("title, .article-summary"):
         node.decompose()
     return body.decode_contents().strip()
 

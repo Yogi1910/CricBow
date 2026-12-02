@@ -9,7 +9,8 @@ Chennai Super Kings,2014,DR Smith,566,MM Sharma,23
 Chennai Super Kings,2015,BB McCullum,436,DJ Bravo,26
 Chennai Super Kings,2018,AT Rayudu,602,SN Thakur,16
 Chennai Super Kings,2019,MS Dhoni,416,Imran Tahir,26
-Chennai Super Kings,2021,F du Plessis,1082,SN Thakur,31
+Chennai Super Kings,2020,F du Plessis,449,SM Curran,13
+Chennai Super Kings,2021,RD Gaikwad,635,SN Thakur,21
 Chennai Super Kings,2022,RD Gaikwad,368,DJ Bravo,16
 Chennai Super Kings,2023,DP Conway,672,TU Deshpande,21
 Chennai Super Kings,2024,RD Gaikwad,583,TU Deshpande,17
@@ -32,7 +33,8 @@ Delhi Capitals,2016,Q de Kock,445,A Mishra,13
 Delhi Capitals,2017,SV Samson,386,PJ Cummins,15
 Delhi Capitals,2018,RR Pant,684,TA Boult,18
 Delhi Capitals,2019,S Dhawan,521,K Rabada,26
-Delhi Capitals,2021,S Dhawan,1205,K Rabada,47
+Delhi Capitals,2020,S Dhawan,618,K Rabada,32
+Delhi Capitals,2021,S Dhawan,587,Avesh Khan,24
 Delhi Capitals,2022,DA Warner,432,Kuldeep Yadav,21
 Delhi Capitals,2023,DA Warner,516,MR Marsh,12
 Delhi Capitals,2024,RR Pant,446,KK Ahmed,17
@@ -58,7 +60,8 @@ Kolkata Knight Riders,2016,G Gambhir,501,AD Russell,15
 Kolkata Knight Riders,2017,G Gambhir,498,CR Woakes,17
 Kolkata Knight Riders,2018,KD Karthik,498,Kuldeep Yadav,17
 Kolkata Knight Riders,2019,AD Russell,514,AD Russell,11
-Kolkata Knight Riders,2021,Shubman Gill,918,CV Varun,35
+Kolkata Knight Riders,2020,Shubman Gill,440,CV Varun,17
+Kolkata Knight Riders,2021,Shubman Gill,478,CV Varun,18
 Kolkata Knight Riders,2022,SS Iyer,401,AD Russell,17
 Kolkata Knight Riders,2023,RK Singh,474,CV Varun,20
 Kolkata Knight Riders,2024,SP Narine,488,CV Varun,21
@@ -81,7 +84,8 @@ Mumbai Indians,2016,RG Sharma,489,MJ McClenaghan,17
 Mumbai Indians,2017,KA Pollard,395,JJ Bumrah,20
 Mumbai Indians,2018,SA Yadav,512,HH Pandya,18
 Mumbai Indians,2019,Q de Kock,529,JJ Bumrah,20
-Mumbai Indians,2021,Q de Kock,803,JJ Bumrah,50
+Mumbai Indians,2020,Ishan Kishan,516,JJ Bumrah,29
+Mumbai Indians,2021,RG Sharma,381,JJ Bumrah,21
 Mumbai Indians,2022,Ishan Kishan,418,JJ Bumrah,15
 Mumbai Indians,2023,SA Yadav,605,PP Chawla,22
 Mumbai Indians,2024,RG Sharma,417,JJ Bumrah,20
@@ -102,7 +106,8 @@ Punjab Kings,2016,M Vijay,453,Sandeep Sharma,15
 Punjab Kings,2017,HM Amla,420,Sandeep Sharma,17
 Punjab Kings,2018,KL Rahul,659,AJ Tye,24
 Punjab Kings,2019,KL Rahul,593,Mohammed Shami,19
-Punjab Kings,2021,KL Rahul,1302,Mohammed Shami,39
+Punjab Kings,2020,KL Rahul,676,Mohammed Shami,20
+Punjab Kings,2021,KL Rahul,626,Mohammed Shami,19
 Punjab Kings,2022,S Dhawan,460,K Rabada,23
 Punjab Kings,2023,S Dhawan,373,Arshdeep Singh,17
 Punjab Kings,2024,Shashank Singh,354,HV Patel,24
@@ -118,7 +123,8 @@ Rajasthan Royals,2014,AM Rahane,339,PV Tambe,15
 Rajasthan Royals,2015,AM Rahane,540,CH Morris,14
 Rajasthan Royals,2018,JC Buttler,548,JC Archer,15
 Rajasthan Royals,2019,AM Rahane,393,S Gopal,20
-Rajasthan Royals,2021,SV Samson,859,JC Archer,20
+Rajasthan Royals,2020,SV Samson,375,JC Archer,20
+Rajasthan Royals,2021,SV Samson,484,CH Morris,15
 Rajasthan Royals,2022,JC Buttler,863,YS Chahal,27
 Rajasthan Royals,2023,YBK Jaiswal,625,YS Chahal,21
 Rajasthan Royals,2024,R Parag,573,Avesh Khan,19
@@ -138,7 +144,8 @@ Royal Challengers Bangalore,2016,V Kohli,973,YS Chahal,21
 Royal Challengers Bangalore,2017,V Kohli,308,P Negi,16
 Royal Challengers Bangalore,2018,V Kohli,530,UT Yadav,20
 Royal Challengers Bangalore,2019,V Kohli,464,YS Chahal,18
-Royal Challengers Bangalore,2021,D Padikkal,884,YS Chahal,39
+Royal Challengers Bangalore,2020,D Padikkal,473,YS Chahal,21
+Royal Challengers Bangalore,2021,GJ Maxwell,513,HV Patel,32
 Royal Challengers Bangalore,2022,F du Plessis,468,PWH de Silva,26
 Royal Challengers Bangalore,2023,F du Plessis,730,Mohammed Siraj,19
 Royal Challengers Bangalore,2024,V Kohli,741,Mohammed Siraj,15
@@ -151,7 +158,8 @@ Sunrisers Hyderabad,2016,DA Warner,848,B Kumar,23
 Sunrisers Hyderabad,2017,DA Warner,641,B Kumar,26
 Sunrisers Hyderabad,2018,KS Williamson,735,Rashid Khan,21
 Sunrisers Hyderabad,2019,DA Warner,692,KK Ahmed,19
-Sunrisers Hyderabad,2021,DA Warner,745,Rashid Khan,38
+Sunrisers Hyderabad,2020,DA Warner,548,Rashid Khan,20
+Sunrisers Hyderabad,2021,MK Pandey,292,Rashid Khan,18
 Sunrisers Hyderabad,2022,Abhishek Sharma,426,Umran Malik,22
 Sunrisers Hyderabad,2023,H Klaasen,448,B Kumar,16
 Sunrisers Hyderabad,2024,TM Head,567,T Natarajan,19

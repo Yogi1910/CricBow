@@ -65,7 +65,24 @@
       <div>
         <p class="team-kit__code">{{ ns.short }}</p>
         <h1 class="team-kit__name">{{ team_name }}</h1>
-        <p class="team-kit__lede">Who carried each season. Who stayed. How the innings are built.</p>
+        {% if team_peaks %}
+        <dl class="team-kit__peaks" aria-label="Franchise season records">
+          <div>
+            <dt>Most runs in a season</dt>
+            <dd>
+              <a href="{{ player_url(team_peaks.batting.batter) }}">{{ team_peaks.batting.batter }}</a>
+              <span>{{ '{:,}'.format(team_peaks.batting.runs) }} runs · {{ team_peaks.batting.season }}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Most wickets in a season</dt>
+            <dd>
+              <a href="{{ player_url(team_peaks.bowling.bowler) }}">{{ team_peaks.bowling.bowler }}</a>
+              <span>{{ team_peaks.bowling.wickets }} wickets · {{ team_peaks.bowling.season }}</span>
+            </dd>
+          </div>
+        </dl>
+        {% endif %}
       </div>
     </div>
   </header>

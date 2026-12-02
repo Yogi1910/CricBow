@@ -359,6 +359,8 @@
 /* ---------- Jump nav ---------- */
 
 .fx-jump {
+  position: relative;
+  z-index: 901;
   display: flex;
   gap: 0.35rem;
   margin: 0 0 0.5rem;

@@ -86,6 +86,19 @@ def rebuild_teams(names: list[str]) -> None:
                 print(f"FAIL ({exc})")
 
 
+def rebuild_squad_churn() -> bool:
+    from ipl import generate_squad_churn_chart
+
+    try:
+        print("\n== IPL squad churn")
+        path = generate_squad_churn_chart(ROOT / "static" / "graph_images" / "total_unique_players_for_team_by_season.png")
+        print(f"  saved {path.relative_to(ROOT)}")
+        return True
+    except Exception as exc:
+        print(f"  FAIL ({exc})")
+        return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clear-only", action="store_true", help="Delete cached PNGs and exit")
@@ -107,6 +120,8 @@ def main() -> None:
         rebuild_players(players)
     if teams:
         rebuild_teams(teams)
+    if not rebuild_squad_churn():
+        raise SystemExit(1)
     print("\nDone.")
 
 

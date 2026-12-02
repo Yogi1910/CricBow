@@ -40,7 +40,10 @@
   (2020, 'Mumbai Indians'),
   (2021, 'Chennai Super Kings'),
   (2022, 'Gujarat Titans'),
-  (2023, 'Chennai Super Kings')
+  (2023, 'Chennai Super Kings'),
+  (2024, 'Kolkata Knight Riders'),
+  (2025, 'Royal Challengers Bangalore'),
+  (2026, 'Royal Challengers Bangalore')
 ] %}
 
 {% set orange_cap = [
@@ -59,7 +62,10 @@
   (2020, 'KL Rahul (KXIP)', 670, false),
   (2021, 'Ruturaj Gaikwad (CSK)', 635, false),
   (2022, 'Jos Buttler (RR)', 863, false),
-  (2023, 'Shubman Gill (GT)', 890, false)
+  (2023, 'Shubman Gill (GT)', 890, false),
+  (2024, 'Virat Kohli (RCB)', 741, false),
+  (2025, 'Sai Sudharsan (GT)', 759, false),
+  (2026, 'Vaibhav Sooryavanshi (RR)', 776, true)
 ] %}
 
 {% set purple_cap = [
@@ -78,62 +84,67 @@
   (2020, 'Kagiso Rabada (DC)', 30, false),
   (2021, 'Harshal Patel (RCB)', 32, true),
   (2022, 'Yuzvendra Chahal (RR)', 27, false),
-  (2023, 'Mohammed Shami (GT)', 28, false)
+  (2023, 'Mohammed Shami (GT)', 28, false),
+  (2024, 'Harshal Patel (PBKS)', 24, false),
+  (2025, 'Prasidh Krishna (GT)', 25, false),
+  (2026, 'Kagiso Rabada (GT)', 29, true)
 ] %}
 
-{% set ranking_years = [2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023] %}
+{% set ranking_years = [2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026] %}
 {% set rankings = [
-  ('Chennai Super Kings', ['RU','SF','C','C','RU','RU','PO','RU','Suspended','C','7th','C','9th','C','9th','C']),
-  ('Deccan Chargers', ['8th','C','4th','7th','8th','–','–','–','–','–','–','–','–','–','–','–']),
-  ('Delhi Capitals / Daredevils', ['SF','SF','5th','10th','PO','9th','8th','7th','6th','6th','8th','PO','RU','PO','5th','9th']),
-  ('Kolkata Knight Riders', ['6th','8th','6th','PO','C','7th','C','5th','PO','PO','PO','5th','RU','7th','7th','PO']),
-  ('Mumbai Indians', ['5th','7th','RU','PO','PO','C','PO','C','5th','C','5th','C','C','5th','10th','PO']),
-  ('Punjab Kings / KXIP', ['SF','5th','8th','5th','6th','6th','RU','8th','8th','5th','7th','6th','6th','6th','8th','8th']),
-  ('Rajasthan Royals', ['C','6th','7th','6th','7th','3rd','5th','4th','PO','4th','7th','8th','7th','2nd','5th','5th']),
-  ('Royal Challengers Bangalore', ['7th','RU','3rd','RU','5th','5th','7th','PO','RU','8th','6th','8th','4th','4th','3rd','6th']),
-  ('Sunrisers Hyderabad', ['–','–','–','–','–','PO','6th','6th','C','PO','RU','PO','PO','8th','8th','10th']),
-  ('Gujarat Lions', ['–','–','–','–','–','–','–','–','PO','7th','–','–','–','–','–','–']),
-  ('Rising Pune Supergiant', ['–','–','–','–','–','–','–','–','7th','RU','–','–','–','–','–','–']),
-  ('Gujarat Titans', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','C','RU']),
-  ('Lucknow Super Giants', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','PO','PO'])
+  ('Chennai Super Kings', ['RU','SF','C','C','RU','RU','PO','RU','Suspended','C','7th','C','9th','C','9th','C','5th','10th','8th']),
+  ('Deccan Chargers', ['8th','C','4th','7th','8th','–','–','–','–','–','–','–','–','–','–','–','–','–','–']),
+  ('Delhi Capitals / Daredevils', ['SF','SF','5th','10th','PO','9th','8th','7th','6th','6th','8th','PO','RU','PO','5th','9th','6th','5th','6th']),
+  ('Kolkata Knight Riders', ['6th','8th','6th','PO','C','7th','C','5th','PO','PO','PO','5th','RU','7th','7th','PO','C','8th','7th']),
+  ('Mumbai Indians', ['5th','7th','RU','PO','PO','C','PO','C','5th','C','5th','C','C','5th','10th','PO','10th','PO','9th']),
+  ('Punjab Kings / KXIP', ['SF','5th','8th','5th','6th','6th','RU','8th','8th','5th','7th','6th','6th','6th','8th','8th','9th','RU','5th']),
+  ('Rajasthan Royals', ['C','6th','7th','6th','7th','3rd','5th','4th','PO','4th','7th','8th','7th','2nd','5th','5th','PO','9th','PO']),
+  ('Royal Challengers Bangalore', ['7th','RU','3rd','RU','5th','5th','7th','PO','RU','8th','6th','8th','4th','4th','3rd','6th','PO','C','C']),
+  ('Sunrisers Hyderabad', ['–','–','–','–','–','PO','6th','6th','C','PO','RU','PO','PO','8th','8th','10th','RU','6th','PO']),
+  ('Gujarat Lions', ['–','–','–','–','–','–','–','–','PO','7th','–','–','–','–','–','–','–','–','–']),
+  ('Rising Pune Supergiant', ['–','–','–','–','–','–','–','–','7th','RU','–','–','–','–','–','–','–','–','–']),
+  ('Gujarat Titans', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','C','RU','8th','PO','RU']),
+  ('Lucknow Super Giants', ['–','–','–','–','–','–','–','–','–','–','–','–','–','–','PO','PO','7th','7th','10th'])
 ] %}
 
 {% set stadiums = [
-  ('Wankhede Stadium', 'Mumbai', 'India', 109),
-  ('M Chinnaswamy Stadium', 'Bengaluru', 'India', 88),
-  ('Eden Gardens', 'Kolkata', 'India', 86),
-  ('Arun Jaitley Stadium', 'Delhi', 'India', 84),
-  ('MA Chidambaram Stadium', 'Chennai', 'India', 76),
-  ('Rajiv Gandhi International Stadium', 'Hyderabad', 'India', 71),
-  ('Punjab Cricket Association IS Bindra Stadium', 'Mohali, Chandigarh', 'India', 60),
-  ('Sawai Mansingh Stadium', 'Jaipur', 'India', 52),
+  ('Wankhede Stadium', 'Mumbai', 'India', 132),
+  ('M Chinnaswamy Stadium', 'Bengaluru', 'India', 104),
+  ('Eden Gardens', 'Kolkata', 'India', 107),
+  ('Arun Jaitley Stadium', 'Delhi', 'India', 104),
+  ('MA Chidambaram Stadium', 'Chennai', 'India', 98),
+  ('Rajiv Gandhi International Stadium', 'Hyderabad', 'India', 90),
+  ('Punjab Cricket Association IS Bindra Stadium', 'Mohali, Chandigarh', 'India', 61),
+  ('Sawai Mansingh Stadium', 'Jaipur', 'India', 68),
   ('Maharashtra Cricket Association Stadium', 'Pune', 'India', 51),
   ('Dubai International Cricket Stadium', 'Dubai', 'United Arab Emirates', 46),
   ('Dr DY Patil Sports Academy', 'Mumbai', 'India', 37),
   ('Sheikh Zayed Stadium', 'Abu Dhabi', 'United Arab Emirates', 37),
   ('Sharjah Cricket Stadium', 'Sharjah', 'United Arab Emirates', 28),
-  ('Narendra Modi Stadium', 'Ahmedabad', 'India', 27),
-  ('Brabourne Stadium', 'Mumbai', 'India', 26),
+  ('Narendra Modi Stadium', 'Ahmedabad', 'India', 53),
+  ('Brabourne Stadium', 'Mumbai', 'India', 27),
   ('Kingsmead', 'Durban', 'South Africa', 15),
   ('Barabati Stadium', 'Cuttack', 'India', 13),
-  ('Dr YS Rajasekhara Reddy Cricket Stadium', 'Visakhapatnam', 'India', 13),
-  ('Himachal Pradesh Cricket Association Stadium', 'Dharamsala', 'India', 11),
-  ('SuperSport Park', 'Centurion', 'South Africa', 11),
+  ('Dr YS Rajasekhara Reddy Cricket Stadium', 'Visakhapatnam', 'India', 17),
+  ('Himachal Pradesh Cricket Association Stadium', 'Dharamsala', 'India', 19),
+  ('SuperSport Park', 'Centurion', 'South Africa', 12),
   ('Saurashtra Cricket Association Stadium', 'Khandheri, Rajkot', 'India', 10),
   ('Holkar Cricket Stadium', 'Indore', 'India', 9),
   ('Wanderers Stadium', 'Johannesburg', 'South Africa', 8),
-  ('BRSABV Ekana Cricket Stadium', 'Lucknow', 'India', 7),
+  ('BRSABV Ekana Cricket Stadium', 'Lucknow', 'India', 29),
   ('JSCA International Stadium Complex', 'Ranchi', 'India', 7),
   ('Newlands', 'Cape Town', 'South Africa', 7),
   ("St George's Park", 'Port Elizabeth', 'South Africa', 7),
-  ('Shaheed Veer Narayan Sing International Stadium', 'Raipur', 'India', 6),
+  ('Shaheed Veer Narayan Sing International Stadium', 'Raipur', 'India', 8),
   ('Nehru Stadium (Kochi)', 'Kochi', 'India', 5),
-  ('Buffalo Park', 'East London', 'South Africa', 4),
+  ('Buffalo Park', 'East London', 'South Africa', 3),
   ('Green Park', 'Kanpur', 'India', 4),
   ('Diamond Oval', 'Kimberley', 'South Africa', 3),
   ('Vidarbha Cricket Association Stadium', 'Nagpur', 'India', 3),
-  ('Barsapara Cricket Stadium', 'Guwahati', 'India', 2),
-  ('Mangaung Oval', 'Bloemfontein', 'South Africa', 2)
+  ('Barsapara Cricket Stadium', 'Guwahati', 'India', 15),
+  ('Mangaung Oval', 'Bloemfontein', 'South Africa', 2),
+  ('Maharaja Yadavindra Singh International Cricket Stadium', 'New Chandigarh', 'India', 17),
+  ('OUTsurance Oval', 'Bloemfontein', 'South Africa', 2)
 ] %}
 
 {% macro honour_row(year, team) -%}
@@ -152,6 +163,23 @@
   <span>{{ team }}</span>
   {% endif %}
 </div>
+{%- endmacro %}
+
+{% macro cap_table(rows, measure) -%}
+<table class="ipl-table">
+  <thead>
+    <tr><th>Year</th><th>Player</th><th>{{ measure }}</th></tr>
+  </thead>
+  <tbody>
+    {% for year, player, value, peak in rows %}
+    <tr{% if peak %} class="is-peak is-peak--{{ 'orange' if measure == 'Runs' else 'purple' }}"{% endif %}>
+      <td>{{ year }}</td>
+      <td>{{ player }}</td>
+      <td>{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
 {%- endmacro %}
 
 {% block content %}
@@ -191,40 +219,22 @@
       <div class="ipl-cap">
         <h3>Orange Cap</h3>
         <div class="ipl-table-wrap">
-          <table class="ipl-table">
-            <thead>
-              <tr><th>Year</th><th>Player</th><th>Runs</th></tr>
-            </thead>
-            <tbody>
-              {% for year, player, runs, peak in orange_cap %}
-              <tr{% if peak %} class="is-peak is-peak--orange"{% endif %}>
-                <td>{{ year }}</td>
-                <td>{{ player }}</td>
-                <td>{{ runs }}</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+          {{ cap_table(orange_cap[-8:]|reverse, 'Runs') }}
         </div>
+        <details class="ipl-more">
+          <summary>Show earlier seasons <span>{{ orange_cap[:-8]|length }}</span></summary>
+          <div class="ipl-table-wrap">{{ cap_table(orange_cap[:-8]|reverse, 'Runs') }}</div>
+        </details>
       </div>
       <div class="ipl-cap">
         <h3>Purple Cap</h3>
         <div class="ipl-table-wrap">
-          <table class="ipl-table">
-            <thead>
-              <tr><th>Year</th><th>Player</th><th>Wkts</th></tr>
-            </thead>
-            <tbody>
-              {% for year, player, wickets, peak in purple_cap %}
-              <tr{% if peak %} class="is-peak is-peak--purple"{% endif %}>
-                <td>{{ year }}</td>
-                <td>{{ player }}</td>
-                <td>{{ wickets }}</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+          {{ cap_table(purple_cap[-8:]|reverse, 'Wkts') }}
         </div>
+        <details class="ipl-more">
+          <summary>Show earlier seasons <span>{{ purple_cap[:-8]|length }}</span></summary>
+          <div class="ipl-table-wrap">{{ cap_table(purple_cap[:-8]|reverse, 'Wkts') }}</div>
+        </details>
       </div>
     </div>
   </section>
@@ -237,11 +247,37 @@
     <div class="ipl-split">
       <article>
         <h3>Most matches</h3>
-        <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_matches | safe }}</div>
+        <div class="ipl-table-stack">
+          <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_matches.initial | safe }}</div>
+          {% if most_matches.remaining %}
+          <details
+            class="ipl-more ipl-more--lazy"
+            data-ipl-table-url="{{ url_for('ipl_table_rows', table_key='most-matches') }}"
+            data-ipl-table-loaded="false"
+          >
+            <summary>Show {{ most_matches.remaining }} more players</summary>
+            <p class="ipl-table-status" data-ipl-table-status aria-live="polite"></p>
+            <div data-ipl-table-content></div>
+          </details>
+          {% endif %}
+        </div>
       </article>
       <article>
         <h3>Most franchises</h3>
-        <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_teams | safe }}</div>
+        <div class="ipl-table-stack">
+          <div class="ipl-table-wrap ipl-table-wrap--html">{{ most_teams.initial | safe }}</div>
+          {% if most_teams.remaining %}
+          <details
+            class="ipl-more ipl-more--lazy"
+            data-ipl-table-url="{{ url_for('ipl_table_rows', table_key='most-franchises') }}"
+            data-ipl-table-loaded="false"
+          >
+            <summary>Show {{ most_teams.remaining }} more players</summary>
+            <p class="ipl-table-status" data-ipl-table-status aria-live="polite"></p>
+            <div data-ipl-table-content></div>
+          </details>
+          {% endif %}
+        </div>
       </article>
     </div>
   </section>
@@ -296,7 +332,7 @@
           </tr>
         </thead>
         <tbody>
-          {% for ground, city, country, matches in stadiums %}
+          {% for ground, city, country, matches in stadiums[:8] %}
           <tr>
             <td>{{ loop.index }}</td>
             <td>{{ ground }}</td>
@@ -308,6 +344,33 @@
         </tbody>
       </table>
     </div>
+    <details class="ipl-more">
+      <summary>Show {{ stadiums[8:]|length }} more grounds</summary>
+      <div class="ipl-table-wrap">
+        <table class="ipl-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ground</th>
+              <th>City</th>
+              <th>Country</th>
+              <th>Matches</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ground, city, country, matches in stadiums[8:] %}
+            <tr>
+              <td>{{ loop.index + 8 }}</td>
+              <td>{{ ground }}</td>
+              <td>{{ city }}</td>
+              <td>{{ country }}</td>
+              <td>{{ matches }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
   </section>
 
   <section class="ipl-section" id="heatmap">
@@ -317,11 +380,15 @@
     </header>
     <figure class="ipl-heat">
       <img
-        src="{{ url_for('static', filename='graph_images/total_unique_players_for_team_by_season.png') }}"
+        src="{{ url_for('ipl_squad_churn_chart') }}"
         alt="Unique players per team by season"
         loading="lazy"
       >
     </figure>
   </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='ipl.js') }}"></script>
 {% endblock %}

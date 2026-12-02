@@ -92,6 +92,8 @@ def normalize_season(season) -> str:
     if season is None:
         return ""
     text = str(season).strip()
+    if text == "2020/21":
+        return "2020"
     if "/" in text:
         left, right = text.split("/", 1)
         if len(right) == 2 and len(left) >= 2:

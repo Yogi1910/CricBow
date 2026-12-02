@@ -9,14 +9,51 @@
 {% block content %}
 {% include "partials/breadcrumbs.html" %}
 <div class="player-page" data-player-name="{{ player_name if not unresolved else '' }}">
-  <header class="player-mast">
-    <p class="player-mast__kicker">Player desk</p>
+  <header class="player-mast{% if not unresolved %} player-mast--profile{% endif %}">
     {% if unresolved %}
+    <p class="player-mast__kicker">Player desk</p>
     <h1 class="player-mast__title">Find a player</h1>
     <p class="player-mast__lede">Search a batter or bowler for career tables and form charts.</p>
     {% else %}
-    <h1 class="player-mast__title">{{ player_name }}</h1>
-    <p class="player-mast__lede">Career sheet first. Season form and splits below.</p>
+    <div class="player-hero__portrait">
+      {% if photo_exists %}
+      <img
+        src="{{ url_for('static', filename='player_images/' + (player_name|lower|replace(' ', '_')) + '.jpeg') }}"
+        alt="{{ player_name }}"
+        width="360"
+        height="480"
+        decoding="async"
+        fetchpriority="high"
+      >
+      {% else %}
+      <span aria-hidden="true">{{ player_name[:1] }}</span>
+      {% endif %}
+    </div>
+    <div class="player-hero__content">
+      <p class="player-mast__kicker">IPL player profile</p>
+      <h1 class="player-mast__title">{{ player_name }}</h1>
+      <div class="player-hero__facts" aria-label="Player details">
+        {% if franchise_team %}
+        <a href="{{ team_url(franchise_team) }}">{{ franchise_team }}</a>
+        {% elif ipl_team != '—' %}
+        <span>{{ ipl_team }}</span>
+        {% endif %}
+        {% if country != '—' %}<span>{{ country }}</span>{% endif %}
+        {% if batting_style != '—' %}<span>{{ batting_style }}</span>{% endif %}
+        {% if debut != '—' %}<span>IPL {{ debut }}</span>{% endif %}
+      </div>
+      <div class="player-hero__summary">
+        <p class="player-hero__stats-label">{{ profile_stats_label }}</p>
+        <dl class="player-hero__stats">
+          {% for stat in profile_stats %}
+          <div class="player-hero__stat player-hero__stat--{{ stat.discipline }}">
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
     {% endif %}
   </header>
 
@@ -36,7 +73,19 @@
     <div id="suggestions" class="player-suggestions" role="listbox"></div>
   </form>
 
+  {% if is_hub and popular_players %}
+  <section class="player-hub-popular" aria-labelledby="player-popular-heading">
+    <h2 id="player-popular-heading">Popular player profiles</h2>
+    <ul class="player-candidates">
+      {% for name in popular_players %}
+      <li><a href="{{ player_url(name) }}">{{ name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   {% if unresolved %}
+  {% if candidates or not is_hub|default(false) %}
   <section class="player-unresolved">
     {% if candidates %}
     <h2>Did you mean?</h2>
@@ -51,6 +100,7 @@
     <p>No IPL profile matches “{{ player_name }}”. Try another spelling or pick from suggestions.</p>
     {% endif %}
   </section>
+  {% endif %}
   {% else %}
 
   <nav class="player-jump" aria-label="On this page">
@@ -60,51 +110,10 @@
   </nav>
 
   <section class="player-career" id="career">
-    <div class="player-identity">
-      {% if photo_exists %}
-      <img
-        src="{{ url_for('static', filename='player_images/' + (player_name|lower|replace(' ', '_')) + '.jpeg') }}"
-        alt="{{ player_name }}"
-        class="player-identity__photo"
-        width="360"
-        height="480"
-        decoding="async"
-        fetchpriority="high"
-      >
-      {% else %}
-      <div class="player-identity__photo player-identity__photo--empty" aria-hidden="true">{{ player_name[:1] }}</div>
-      {% endif %}
-
-      <dl class="player-meta">
-        <div>
-          <dt>Country</dt>
-          <dd>{{ country }}</dd>
-        </div>
-        <div>
-          <dt>IPL team</dt>
-          <dd>
-            {% if franchise_team %}
-            <a href="{{ team_url(franchise_team) }}">{{ franchise_team }}</a>
-            {% else %}
-            {{ ipl_team }}
-            {% endif %}
-          </dd>
-        </div>
-        <div>
-          <dt>Batting</dt>
-          <dd>{{ batting_style }}</dd>
-        </div>
-        <div>
-          <dt>Age</dt>
-          <dd>{% if age != '—' %}{{ age }}y{% else %}—{% endif %}</dd>
-        </div>
-        <div>
-          <dt>Debut</dt>
-          <dd>{{ debut }}</dd>
-        </div>
-      </dl>
-    </div>
-
+    <header class="player-career__head">
+      <p>Career split</p>
+      <h2>Performance by innings</h2>
+    </header>
     <div class="player-career__sheets">
       <div class="player-stat-card">
         <h2>Batting</h2>

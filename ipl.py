@@ -107,9 +107,9 @@ def total_unique_players_for_team_by_season(team_name):
 
     return unique_players_by_season, total_unique_players_count, total_players_all_seasons, average_unique_players_per_season
 
-if __name__ == "__main__":
-    # Offline heatmap script (not needed to serve the app)
-    # List of teams
+def generate_squad_churn_chart(output_path=None):
+    from pathlib import Path
+
     teams = [
         "Chennai Super Kings",
         "Punjab Kings",
@@ -120,70 +120,53 @@ if __name__ == "__main__":
         "Sunrisers Hyderabad",
         "Rajasthan Royals",
         "Lucknow Super Giants",
-        "Delhi Capitals"
+        "Delhi Capitals",
     ]
-
-    # Create an empty dictionary to store DataFrames for each team
-    team_dfs = {}
-
-    # Define the desired order of "Season" values (excluding 'All_teams')
-    desired_season_order = [
-        "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015",
-        "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023",
-        "Average", "Total"
-    ]
-
-    # Iterate through the teams and create DataFrames for each team
+    team_counts = {}
     for team_name in teams:
-        (unique_players_by_season, total_unique_players_count, total_players_all_seasons, average_unique_players_per_season) = total_unique_players_for_team_by_season(team_name)
+        players_by_season, _, _, _ = total_unique_players_for_team_by_season(team_name)
+        team_counts[team_name] = {
+            str(season): len(players)
+            for season, players in players_by_season.items()
+        }
 
-        # Create a list of dictionaries for each season
-        table_data = [{'Season': season, 'Total Players': len(players)} for season, players in unique_players_by_season.items()]
+    seasons = sorted(
+        {season for counts in team_counts.values() for season in counts},
+        key=int,
+    )
+    if not seasons:
+        raise ValueError("No IPL season data is available for the squad churn chart")
 
-        # Add a row for the total and average
-        table_data.append({'Season': 'Total', 'Total Players': int(total_unique_players_count)})
-        table_data.append({'Season': 'Average', 'Total Players': int(average_unique_players_per_season)})
+    frame = pd.DataFrame.from_dict(team_counts, orient="index").reindex(columns=seasons)
+    output = Path(output_path) if output_path else (
+        Path(__file__).resolve().parent
+        / "static"
+        / "graph_images"
+        / "total_unique_players_for_team_by_season.png"
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
 
-        # Create a DataFrame for the current team
-        df = pd.DataFrame(table_data)
+    figure, axis = plt.subplots(figsize=(12, 5.2), constrained_layout=True)
+    sns.heatmap(
+        frame,
+        annot=True,
+        fmt=".0f",
+        cmap=sns.color_palette("coolwarm", as_cmap=True),
+        linewidths=0.5,
+        linecolor="#ffffff",
+        cbar_kws={"label": "Players"},
+        annot_kws={"fontsize": 8},
+        ax=axis,
+    )
+    axis.set_title("Unique players used by franchise each season", loc="left", pad=12)
+    axis.set_xlabel("IPL season")
+    axis.set_ylabel("")
+    axis.set_xticklabels(axis.get_xticklabels(), rotation=45, ha="right")
+    axis.set_yticklabels(axis.get_yticklabels(), rotation=0)
+    figure.savefig(output, dpi=160, bbox_inches="tight")
+    plt.close(figure)
+    return output
 
-        # Transpose the DataFrame
-        df_transposed = df.T
 
-        # Set the 'Season' values as the header (top row) and reorder the columns
-        df_transposed.columns = df_transposed.iloc[0]
-        df_transposed = df_transposed.iloc[1:]
-    
-        # Reindex the columns to match the desired order
-        df_transposed = df_transposed.reindex(columns=desired_season_order)
-
-        # Store the DataFrame for the current team in the dictionary
-        team_dfs[team_name] = df_transposed
-
-    # Concatenate all DataFrames into a single MultiIndex DataFrame
-    result_df = pd.concat(team_dfs.values(), keys=team_dfs.keys())
-    result_df_filtered = result_df.loc[:, result_df.columns != 'Total']
-
-    # Reorder the columns to match the desired season order
-    result_df_filtered = result_df_filtered[desired_season_order[:-2]]  # Exclude 'Average' and 'Total' columns
-
-    # Replace empty strings with NaN values
-    result_df_filtered = result_df_filtered.replace('', np.nan)
-
-    # Convert the data to float
-    result_df_float = result_df_filtered.astype(float)
-
-    cmap = sns.color_palette("coolwarm", as_cmap=True)
-    vmin, vmax = result_df_float.min().min(), result_df_float.max().max()
-
-    # Create the heatmap with custom color thresholds
-    plt.figure(figsize=(2, 2))
-    sns.set(font_scale=0.8)  # Adjust the font scale for smaller fonts
-    sns.heatmap(result_df_float, annot=True, cmap=cmap, fmt=".0f", linewidths=.5, cbar=False, vmin=vmin, vmax=vmax)
-
-    # Customize the plot
-    plt.title("Total Unique Players by Season for IPL Teams (Excluding 'Total')")
-    plt.xticks(rotation=45, ha='right')  # Rotate x-axis labels for better visibility
-
-    # plt.savefig("static/graph_images/total_unique_players_for_team_by_season.png", bbox_inches='tight', pad_inches=0)
-    # plt.close()
+if __name__ == "__main__":
+    print(generate_squad_churn_chart())

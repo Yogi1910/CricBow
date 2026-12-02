@@ -28,7 +28,8 @@
     >
   </noscript>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='team_logo/favicon.ico') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='team_logo/cricbow-mark.svg') }}">
+  <link rel="alternate icon" type="image/x-icon" href="{{ url_for('static', filename='team_logo/favicon.ico') }}">
   {% block extra_css %}{% endblock %}
 </head>
 <body class="cb-body {% block body_class %}{% endblock %}">

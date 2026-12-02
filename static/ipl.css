@@ -112,6 +112,64 @@
   background: #fff;
 }
 
+.ipl-table-stack {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ipl-more {
+  margin-top: 0.55rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--cb-line);
+}
+
+.ipl-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cb-signal-deep);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 750;
+  list-style: none;
+}
+
+.ipl-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ipl-more summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.ipl-more[open] summary::before {
+  content: "−";
+}
+
+.ipl-more summary span {
+  color: var(--cb-mute);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ipl-more[open] .ipl-table-wrap {
+  margin-top: 0.55rem;
+}
+
+.ipl-table-status {
+  margin: 0.55rem 0;
+  color: var(--cb-mute);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
 .ipl-table {
   width: 100%;
   border-collapse: collapse;
